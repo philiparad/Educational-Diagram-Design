@@ -66,7 +66,51 @@ function linked(data,o={}){
  return s;
  });
 }
-function render(type,data,o={}){if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+function automata(d,o={}){
+ const states=d?.states,edges=d?.edges,accept=d?.accept;
+ if(!Array.isArray(states)||!states.length||states.length>12||states.some(s=>typeof s!=='string'||!s||s.length>12)||new Set(states).size!==states.length||!states.includes(d.start)||!Array.isArray(accept)||accept.some(s=>!states.includes(s))||!Array.isArray(edges)||edges.length>60)throw Error('Invalid automaton');
+ const groups=new Map();
+ for(const e of edges){
+ if(!Array.isArray(e)||e.length!==3||!states.includes(e[0])||!states.includes(e[1])||typeof e[2]!=='string'||!e[2].trim()||e[2].length>24||/[εϵ]/.test(e[2]))throw Error('Invalid transition');
+ const a=states.indexOf(e[0]),b=states.indexOf(e[1]),key=a+':'+b;
+ if(!groups.has(key))groups.set(key,{a,b,labels:[]});
+ groups.get(key).labels.push(e[2]);
+ }
+ const radius=Math.max(32,...states.map(s=>s.length*6+12)),spacing=2*radius+160;
+ const X=i=>radius+100+i*spacing;
+ const routed=[...groups.values()].filter(e=>e.a!==e.b),loops=[...groups.values()].filter(e=>e.a===e.b);
+ const upper=routed.filter(e=>e.a<e.b),lower=routed.filter(e=>e.a>e.b);
+ const height=2*radius+250+(upper.length+lower.length)*42,Y=radius+125+upper.length*42,W=X(states.length-1)+radius+100;
+ return frame(W,height,o.title||'Finite automaton',id=>{
+ let s=line(X(states.indexOf(d.start))-radius-65,Y,X(states.indexOf(d.start))-radius-5,Y,id);
+ function route(e,i,sign){const a=X(e.a),b=X(e.b),y=Y+sign*radius,rail=Y+sign*(radius+110+i*42),text=e.labels.join(', ');return '<path d="M'+a+' '+y+' V'+rail+' H'+b+' V'+(y+sign*5)+'" stroke="'+T.muted+'" fill="none" marker-end="url(#'+id+'-arrow)"/>'+label((a+b)/2,rail-8,text,14);}
+ upper.forEach((e,i)=>s+=route(e,i,-1));lower.forEach((e,i)=>s+=route(e,i,1));
+ for(const e of loops){const x=X(e.a),y=Y-radius;s+='<path d="M'+(x-18)+' '+(y+5)+' C'+(x-85)+' '+(y-95)+' '+(x+85)+' '+(y-95)+' '+(x+18)+' '+(y+5)+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>'+label(x,y-76,e.labels.join(', '),14);}
+ states.forEach((name,i)=>{const x=X(i),active=o.activeId===i;s+='<circle cx="'+x+'" cy="'+Y+'" r="'+radius+'" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>';if(accept.includes(name))s+='<circle cx="'+x+'" cy="'+Y+'" r="'+(radius-6)+'" fill="none" stroke="'+T.ink+'"/>';s+=label(x,Y+5,name);});
+ return s;
+ });
+}
+function uml(d,o={}){
+ const classes=d?.classes,relations=d?.relations??[];
+ if(!Array.isArray(classes)||!classes.length||classes.length>12||!Array.isArray(relations)||relations.length>24)throw Error('Invalid UML model');
+ const ids=new Set();
+ for(const c of classes){if(!c||typeof c.name!=='string'||!c.name||c.name.length>40||ids.has(c.name)||!Array.isArray(c.fields)||!Array.isArray(c.methods)||[...c.fields,...c.methods].some(v=>typeof v!=='string'||v.length>80)||c.fields.length+c.methods.length>20)throw Error('Invalid UML class');ids.add(c.name);}
+ const parent=new Map();
+ for(const e of relations){if(!e||!ids.has(e.child)||!ids.has(e.parent)||e.child===e.parent||parent.has(e.child))throw Error('Invalid inheritance');parent.set(e.child,e.parent);}
+ function depth(name){let n=0,seen=new Set();while(parent.has(name)){if(seen.has(name))throw Error('Inheritance cycle');seen.add(name);name=parent.get(name);n++;}return n;}
+ const levels=new Map();classes.forEach(c=>{const k=depth(c.name);if(!levels.has(k))levels.set(k,[]);levels.get(k).push(c);});
+ const w=Math.max(220,...classes.flatMap(c=>[c.name,...c.fields,...c.methods]).map(s=>Array.from(s).length*14+36));
+ const rowH=Math.max(...classes.map(c=>80+26*(c.fields.length+c.methods.length)))+110;
+ const W=Math.max(...[...levels.values()].map(a=>a.length))*(w+70)+70,H=(Math.max(...levels.keys())+1)*rowH+30;
+ const positions=new Map();for(const [k,a] of levels)a.forEach((c,i)=>positions.set(c.name,{x:W/2+(i-(a.length-1)/2)*(w+70),y:40+k*rowH,h:80+26*(c.fields.length+c.methods.length)}));
+ return frame(W,H,o.title||'UML inheritance',()=>{
+ let s='';
+ for(const e of relations){const a=positions.get(e.child),b=positions.get(e.parent),end=b.y+b.h,rail=end+45;s+='<path d="M'+a.x+' '+a.y+' V'+rail+' H'+b.x+' V'+(end+16)+'" fill="none" stroke="'+T.muted+'"/><path d="M'+b.x+' '+end+' l-10 16 h20 Z" fill="white" stroke="'+T.ink+'"/>';}
+ classes.forEach((c,i)=>{const p=positions.get(c.name),x=p.x-w/2,y=p.y;s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+p.h+'" rx="5" fill="white" stroke="'+T.ink+'"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(w-2)+'" height="38" fill="'+(o.activeId===i?T.highlight:T.selected)+'"/>'+label(p.x,y+25,c.name,18)+line(x,y+40,x+w,y+40);let yy=y+62;for(const v of c.fields){s+=label(p.x,yy,v);yy+=26;}s+=line(x,yy-12,x+w,yy-12);yy+=12;for(const v of c.methods){s+=label(p.x,yy,v);yy+=26;}});
+ return s;
+ });
+}
+function render(type,data,o={}){if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);
