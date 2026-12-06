@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+const V=require('../src/visual-foundation.js');
+const data={value:8,left:{value:4,right:{value:6}},right:{value:12,left:{value:10}}};
+const g=V.tree(data);
+assert.equal(g.nodes.length,5);
+assert.equal(g.edges.length,4);
+for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to];assert.ok(e.side==='L'?b.x<a.x:b.x>a.x);}
+for(const a of g.nodes)for(const b of g.nodes)if(a.id<b.id&&a.depth===b.depth)assert.ok(Math.abs(a.x-b.x)>=(a.width+b.width)/2+V.tokens.gap);
+assert.deepEqual(V.traversal(data).map(n=>n.label),['4','6','8','10','12']);
+assert.deepEqual(V.traversal(data,'preorder').map(n=>n.label),['8','4','6','12','10']);
+assert.deepEqual(V.traversal(data,'postorder').map(n=>n.label),['6','4','10','12','8']);
+assert.match(V.renderTree({value:'<script>'}),/&lt;script&gt;/);
+assert.match(V.renderTree(data,{activeId:0}),/#f6ded3/);
+const cycle={value:1};cycle.left=cycle;assert.throws(()=>V.tree(cycle));
+assert.equal(V.linearSearch([4,8,2],8).index,1);
+assert.equal(V.linearSearch([],8).index,-1);
+const p=V.probability({label:'Start',children:[{label:'A',p:.6,children:[{label:'B',p:.7},{label:'C',p:.3}]},{label:'D',p:.4}]});
+assert.equal(p.nodes.length,5);assert.ok(Math.abs(p.nodes[2].weight-.42)<1e-9);
+assert.throws(()=>V.probability({label:'Start',children:[{label:'A',p:.2}]}));
+console.log('V2 foundation assertions passed');
