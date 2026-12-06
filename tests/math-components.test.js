@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),M=require('../src/math-components');
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10, a+' != '+b);
+let q=M.quadratic(1,-4,3);assert.deepEqual(q.vertex,[2,-1]);assert.deepEqual(q.roots,[1,3]);near(q.f(2),-1);
+assert.deepEqual(M.quadratic(1,0,1).roots,[]);
+assert.equal(M.quadratic(1,-2,1).roots.length,1);
+assert.throws(()=>M.quadratic(0,1,2));
+near(M.integral(1,0,0,0,3),9);
+near(M.integral(0,1,0,-1,1),0);
+near(M.integral(0,0,-2,0,3),-6);
+assert.throws(()=>M.integral(1,0,0,2,1));
+const p=M.circle(Math.PI/3);near(p.x,.5);near(p.y,Math.sqrt(3)/2);near(p.x*p.x+p.y*p.y,1);
+assert.throws(()=>M.circle(Infinity));
+console.log('Mathematical component calculations passed');
