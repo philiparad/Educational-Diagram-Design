@@ -37,3 +37,11 @@ assert.deepEqual(F.simulateAutomaton(nfa,'1').steps[1].ids,[0,1]);
 const flow={nodes:[{id:'s',label:'Start',kind:'start',row:0,col:0},{id:'d',label:'x > 0',kind:'decision',row:1,col:0}],edges:[{from:'s',to:'d'}]};
 assert.match(R.render('flowchart',flow),/x &gt; 0/);
 assert.throws(()=>R.render('flowchart',{...flow,edges:[{from:'s',to:'missing'}]}));
+
+const M=require('../src/math-gallery');
+const fit=F.regression([[1,3],[2,5],[3,7]]);assert.equal(fit.slope,2);assert.equal(fit.intercept,1);assert.equal(fit.r,1);
+assert.equal(F.regression([[1,2],[2,2]]).r,null);assert.throws(()=>F.regression([[1,2],[1,3]]));
+assert.match(R.render('scatter',{points:[[1,3],[2,5],[3,7]]}),/r = 1/);
+assert.match(R.render('bar-chart',{items:[{label:'A',value:0},{label:'B',value:5}]}),/data-edd-style="gallery"/);
+assert.throws(()=>R.render('bar-chart',{items:[{label:'A',value:-1}]}));
+assert.equal(M.options({axes:false}).point.size,0);assert.equal(M.options().point.size,2);assert.equal(M.options().text.useMathJax,true);assert.throws(()=>M.options({boundingbox:[5,5,-5,-5]}));
