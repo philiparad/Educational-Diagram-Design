@@ -60,5 +60,23 @@ function operations(type,initial,commands){
  steps.push({values:a.slice(),label,id});
  }return steps;
 }
-const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+// Deterministic instructional traces, not arbitrary code execution.
+function recursion(kind,n){
+ if(!['factorial','sum','fibonacci'].includes(kind)||!Number.isInteger(n)||n<0||n>(kind==='fibonacci'?8:18))throw Error('Invalid recursion example');
+ const stack=[],steps=[];let id=0;
+ const name={factorial:'Factorial',sum:'Sum',fibonacci:'Fib'}[kind];
+ function snap(phase,frame,result){steps.push({phase,id:0,values:stack.map(f=>f.call),label:phase==='call'?frame.call:phase==='base'?frame.call+' — base case':frame.call+' = '+result, result});}
+ function visit(k){
+ const frame={id:id++,call:name+'('+k+')'};stack.unshift(frame);snap('call',frame);
+ let result;
+ if(k===0||(kind==='fibonacci'&&k===1)){result=kind==='factorial'?1:k;snap('base',frame,result);}
+ else if(kind==='factorial')result=k*visit(k-1);
+ else if(kind==='sum')result=k+visit(k-1);
+ else result=visit(k-1)+visit(k-2);
+ snap('return',frame,result);stack.shift();return result;
+ }
+ const result=visit(n);steps.push({phase:'complete',id:null,values:[],label:name+'('+n+') = '+result,result});
+ return {steps,result};
+}
+const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);
