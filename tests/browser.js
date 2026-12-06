@@ -119,4 +119,39 @@ await page.pdf({path:'evidence/v2-gallery-a4.pdf',preferCSSPageSize:true});
 assert.deepEqual(errors,[]);
 console.log('V2 Gallery browser QA passed');
 
+
+await page.emulateMedia({media:'screen'});
+await page.setViewportSize({width:1280,height:900});
+// Serve pinned dependencies locally in CI rather than depending on CDN availability.
+await page.route('https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/**',async route=>{
+ const file=route.request().url().split('/').at(-1);
+ if(!['jsxgraph.css','jsxgraphcore.js'].includes(file))return route.abort();
+ await route.fulfill({path:'node_modules/jsxgraph/distrib/'+file,contentType:file.endsWith('.css')?'text/css':'application/javascript'});
+});
+await page.route('https://cdn.jsdelivr.net/npm/mathjax@3.2.2/**',async route=>{
+ const path=route.request().url().split('mathjax@3.2.2/')[1];
+ if(!path||path.includes('..')||!fs.existsSync('node_modules/mathjax/'+path))return route.abort();
+ await route.fulfill({path:'node_modules/mathjax/'+path,contentType:'application/javascript'});
+});
+await page.goto('http://127.0.0.1:8765/examples/math-gallery/');
+await page.locator('[data-type][data-ready="true"]').last().waitFor();
+assert.equal(await page.locator('[data-type][data-ready="true"]').count(),3);
+assert.equal(await page.locator('[data-error]').count(),0);
+for(const type of ['quadratic','integral','unit-circle']){
+ const section=page.locator('[data-type="'+type+'"]');
+ assert.ok(await section.locator('.jxgbox svg').count()>0);
+ await section.locator('button[data-action="zoomIn"]').click();
+ await section.locator('button[data-action="reset"]').click();
+ await section.locator('.jxgbox').screenshot({path:'evidence/math-'+type+'.png'});
+}
+assert.match(await page.locator('#integral output').textContent(),/9/);
+await page.setViewportSize({width:375,height:812});
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.screenshot({path:'evidence/math-mobile.png',fullPage:true});
+await page.emulateMedia({media:'print'});
+assert.equal(await page.locator('#quadratic .controls').isVisible(),false);
+await page.pdf({path:'evidence/math-a4.pdf',preferCSSPageSize:true});
+assert.deepEqual(errors,[]);
+console.log('JSXGraph mathematical gallery browser QA passed');
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
