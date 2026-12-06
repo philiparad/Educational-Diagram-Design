@@ -193,6 +193,37 @@ await page.setViewportSize({width:375,height:812});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await page.screenshot({path:'evidence/studio-mobile.png',fullPage:true});
 assert.deepEqual(errors,[]);
+
+await page.setViewportSize({width:1280,height:900});
+await page.fill('#project-name','QA tree');
+await page.click('#save-project');
+assert.equal(await page.locator('#project-list').inputValue(),'QA tree');
+await page.reload();
+await page.locator('#preview edu-visual[data-ready="true"]').waitFor();
+await page.selectOption('#project-list','QA tree');
+await page.click('#load-project');
+assert.match(await page.locator('#preview svg').textContent(),/43/);
+const projectDownload=page.waitForEvent('download');
+await page.click('#export-project');
+const projectFile=await projectDownload;
+await projectFile.saveAs('evidence/studio-project.json');
+assert.equal(JSON.parse(fs.readFileSync('evidence/studio-project.json','utf8')).data.value,43);
+await page.setInputFiles('#project-file','evidence/studio-project.json');
+await page.locator('#status').filter({hasText:'Rendered successfully'}).waitFor();
+await page.click('#a4');
+assert.equal(await page.locator('#a4-dialog').isVisible(),true);
+assert.match(await page.locator('#paper-visual svg').textContent(),/43/);
+assert.ok(await page.locator('#paper').evaluate(e=>Math.abs(e.clientWidth/e.clientHeight-210/297)<.03));
+await page.screenshot({path:'evidence/studio-a4-preview.png',fullPage:true});
+await page.click('#close-a4');
+await page.emulateMedia({media:'print'});
+await page.pdf({path:'evidence/studio-a4.pdf',preferCSSPageSize:true});
+await page.emulateMedia({media:'screen'});
+page.once('dialog',d=>d.accept());
+await page.click('#delete-project');
+assert.equal(await page.locator('#project-list option').count(),0);
+assert.deepEqual(errors,[]);
+
 console.log('V2 Studio browser QA passed');
 
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
