@@ -164,6 +164,7 @@ await page.fill('#search','binary-tree');
 assert.equal(await page.locator('#templates button').count(),1);
 await page.locator('#templates button').click();
 assert.match(await page.locator('#embed').inputValue(),/type="binary-tree"/);
+await page.locator('#advanced summary').click();
 await page.fill('#data','{invalid');await page.click('#render');
 assert.equal(await page.locator('#svg').isDisabled(),true);
 await page.click('#reset');assert.equal(await page.locator('#svg').isEnabled(),true);
@@ -174,6 +175,18 @@ for(const ext of ['svg','png','html']){
  assert.equal(dl.suggestedFilename(),'educational-visual.'+ext);
  await dl.saveAs('evidence/studio.'+ext);assert.ok(fs.statSync('evidence/studio.'+ext).size>50);
 }
+await page.locator('#fields input[aria-label="value"]').fill('43');
+await page.locator('#fields input[aria-label="value"]').press('Tab');
+assert.match(await page.locator('#preview svg').textContent(),/43/);
+await page.click('#compare');
+assert.equal(await page.locator('#comparison').isVisible(),true);
+assert.equal(await page.locator('#original-preview edu-visual[data-ready="true"]').count(),1);
+await page.click('#compare');
+await page.click('#ui-language');
+assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+await page.screenshot({path:'evidence/studio-hebrew.png',fullPage:true});
+await page.click('#ui-language');
+assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
 await page.fill('#search','');
 await page.screenshot({path:'evidence/studio-desktop.png',fullPage:true});
 await page.setViewportSize({width:375,height:812});
