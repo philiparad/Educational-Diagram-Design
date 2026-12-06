@@ -9,23 +9,41 @@ function tree(data){
  if(n==null)return null;
  if(typeof n!=='object'||seen.has(n)||depth>30||nodes.length>=255||!Object.hasOwn(n,'value'))throw Error('Invalid or oversized tree');
  seen.add(n);const id=nodes.length,label=String(n.value);if(label.length>60)throw Error('Label too long');
- const p={id,label,depth,x:0,y:70+depth*100};nodes.push(p);maxDepth=Math.max(maxDepth,depth);
+ const p={id,label,depth,x:0,y:70+depth*100,width:Math.max(80,Array.from(label).length*16+28)};nodes.push(p);maxDepth=Math.max(maxDepth,depth);
  if(parent!=null)edges.push({from:parent,to:id,side});
- const l=walk(n.left,depth+1,id,'L'),r=walk(n.right,depth+1,id,'R');
- p.x=l&&r?(l.x+r.x)/2:l?l.x+60:r?r.x-60:leaf++*140+80;
+ walk(n.left,depth+1,id,'L');
+ p.x=leaf+p.width/2;leaf+=p.width+tokens.gap;
+ walk(n.right,depth+1,id,'R');
  return p;
  }
  if(!walk(data,0,null,null))throw Error('Empty tree');
- const min=Math.min(...nodes.map(n=>n.x)),max=Math.max(...nodes.map(n=>n.x));
+ const min=Math.min(...nodes.map(n=>n.x-n.width/2)),max=Math.max(...nodes.map(n=>n.x+n.width/2));
  nodes.forEach(n=>n.x+=100-min);
  return {nodes,edges,width:Math.max(320,max-min+200),height:160+maxDepth*100};
 }
 function renderTree(data,opts={}){
  const g=tree(data);let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+escape(opts.title||'Binary tree')+'" viewBox="0 0 '+g.width+' '+g.height+'" data-edd-style="gallery" font-family="'+tokens.font+'"><rect width="100%" height="100%" fill="'+tokens.paper+'"/>';
  for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to];svg+='<path d="M'+a.x+' '+(a.y+24)+' L'+b.x+' '+(b.y-24)+'" stroke="'+tokens.muted+'" fill="none"/>';}
- for(const n of g.nodes){const active=opts.activeId===n.id;svg+='<rect x="'+(n.x-55)+'" y="'+(n.y-24)+'" width="110" height="48" rx="6" fill="'+(active?tokens.highlight:'white')+'" stroke="'+(active?tokens.active:tokens.ink)+'"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="16" fill="'+tokens.ink+'" direction="ltr">'+escape(n.label)+'</text>';}
+ for(const n of g.nodes){const active=opts.activeId===n.id;svg+='<rect x="'+(n.x-n.width/2)+'" y="'+(n.y-24)+'" width="'+n.width+'" height="48" rx="6" fill="'+(active?tokens.highlight:'white')+'" stroke="'+(active?tokens.active:tokens.ink)+'"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="16" fill="'+tokens.ink+'" direction="ltr" unicode-bidi="plaintext">'+escape(n.label)+'</text>';}
  return svg+'</svg>';
 }
 function linearSearch(values,target){if(!Array.isArray(values))throw Error('Expected array');const steps=[];for(let i=0;i<values.length;i++){const found=Object.is(values[i],target);steps.push({index:i,value:values[i],found,comparisons:i+1});if(found) return {steps,index:i};}return {steps,index:-1};}
-const api={tokens,tree,renderTree,linearSearch};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+function probability(data){
+ const nodes=[],edges=[];let leaf=0,depthMax=0;
+ function visit(n,depth,parent,weight){
+ if(!n||typeof n.label!=='string'||n.label.length>40||depth>8||nodes.length>=255)throw Error('Invalid probability node');
+ const id=nodes.length,p={id,label:n.label,x:100+depth*240,y:0,weight};nodes.push(p);depthMax=Math.max(depthMax,depth);
+ if(parent!==null)edges.push({from:parent,to:id,p:n.p});
+ const kids=n.children||[];if(!Array.isArray(kids))throw Error('Invalid children');
+ if(kids.length){if(kids.some(k=>!k||!Number.isFinite(k.p)||k.p<0||k.p>1)||Math.abs(kids.reduce((a,k)=>a+k.p,0)-1)>1e-9)throw Error('Branch probabilities must sum to 1');const children=kids.map(k=>visit(k,depth+1,id,weight*k.p));p.y=(children[0].y+children.at(-1).y)/2;}else p.y=60+leaf++*100;
+ return p;
+ }
+ visit(data,0,null,1);return {nodes,edges,width:240+depthMax*240,height:Math.max(160,leaf*100+40)};
+}
+function traversal(data,order='inorder'){
+ if(!['inorder','preorder','postorder'].includes(order))throw Error('Unknown traversal');
+ const g=tree(data),children=new Map();for(const e of g.edges){if(!children.has(e.from))children.set(e.from,{});children.get(e.from)[e.side]=e.to;}
+ const ids=[];function walk(id){if(id===undefined)return;const c=children.get(id)||{};if(order==='preorder')ids.push(id);walk(c.L);if(order==='inorder')ids.push(id);walk(c.R);if(order==='postorder')ids.push(id);}walk(0);return ids.map(id=>({id,label:g.nodes[id].label}));
+}
+const api={tokens,tree,renderTree,linearSearch,probability,traversal};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);
