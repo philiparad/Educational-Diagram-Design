@@ -18,3 +18,11 @@ console.log('V2 renderer and operation assertions passed');
 
 for(const [kind,n,result] of [['factorial',4,24],['sum',4,10],['fibonacci',6,8],['factorial',0,1]]){const t=F.recursion(kind,n);assert.equal(t.result,result);assert.equal(t.steps.at(-1).phase,'complete');assert.deepEqual(t.steps.at(-1).values,[]);assert.ok(t.steps.some(s=>s.phase==='base'));assert.match(R.render('recursion',t.steps[0].values),/data-edd-style="gallery"/);}
 assert.throws(()=>F.recursion('factorial',-1));
+
+const automaton={states:['q0','q1'],start:'q0',accept:['q1'],edges:[['q0','q1','1'],['q1','q0','0'],['q0','q0','0']]};
+assert.match(R.render('automata',automaton),/marker-end/);
+assert.equal((R.render('automata',automaton).match(/<circle /g)||[]).length,4);
+assert.throws(()=>R.render('automata',{...automaton,edges:[['q0','q1','ε']]}));
+const classes=[{name:'A',fields:[],methods:['+ F()']},{name:'B',fields:['- x: int'],methods:[]}];
+assert.match(R.render('uml',{classes,relations:[{child:'B',parent:'A'}]}),/l-10 16 h20 Z/);
+assert.throws(()=>R.render('uml',{classes,relations:[{child:'B',parent:'A'},{child:'A',parent:'B'}]}));
