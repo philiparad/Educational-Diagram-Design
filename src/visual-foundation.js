@@ -45,5 +45,20 @@ function traversal(data,order='inorder'){
  const g=tree(data),children=new Map();for(const e of g.edges){if(!children.has(e.from))children.set(e.from,{});children.get(e.from)[e.side]=e.to;}
  const ids=[];function walk(id){if(id===undefined)return;const c=children.get(id)||{};if(order==='preorder')ids.push(id);walk(c.L);if(order==='inorder')ids.push(id);walk(c.R);if(order==='postorder')ids.push(id);}walk(0);return ids.map(id=>({id,label:g.nodes[id].label}));
 }
-const api={tokens,tree,renderTree,linearSearch,probability,traversal};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+function operations(type,initial,commands){
+ if(!['queue','stack'].includes(type)||!Array.isArray(initial)||!Array.isArray(commands)||initial.length>60||commands.length>120)throw Error('Invalid operation trace');
+ const scalar=x=>['string','number','boolean'].includes(typeof x)&&String(x).length<=60;
+ if(!initial.every(scalar))throw Error('Invalid initial value');
+ const a=initial.slice(),steps=[{values:a.slice(),label:'Initial',id:null}];
+ for(const c of commands){
+ if(!c||typeof c!=='object')throw Error('Invalid command');
+ const op=c.op,insert=type==='queue'?'Insert':'Push',remove=type==='queue'?'Remove':'Pop',peek=type==='queue'?'Head':'Peek';
+ let label,id=null;
+ if(op===insert){if(!scalar(c.value)||a.length>=60)throw Error('Invalid insertion');if(type==='queue'){a.push(c.value);id=a.length-1;}else{a.unshift(c.value);id=0;}label=op+'('+String(c.value)+')';}
+ else if(op===remove||op===peek){if(!a.length)throw Error(op+' on empty '+type);const v=op===remove?a.shift():a[0];label=op+'() = '+String(v);if(op===peek)id=0;}
+ else throw Error('Unknown operation: '+op);
+ steps.push({values:a.slice(),label,id});
+ }return steps;
+}
+const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);
