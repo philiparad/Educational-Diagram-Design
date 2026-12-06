@@ -24,6 +24,7 @@ class EduVisual extends HTMLElement{
  if(mode==='search'&&type==='array'){const target=JSON.parse(this.getAttribute('target')??'null');trace=F.linearSearch(data,target).steps.map(s=>({id:s.index,label:(he?'השוואה ':'Comparison ')+s.comparisons+(s.found?(he?' — נמצא':' — Found'):'')}));}
  if(mode==='traversal'&&type==='binary-tree')trace=F.traversal(data,this.getAttribute('order')||'inorder');
  if(mode==='operations'&&['queue','stack'].includes(type))trace=F.operations(type,data,JSON.parse(this.getAttribute('operations')||'[]'));
+ if(type==='recursion'){trace=F.recursion(data.kind,data.n).steps;}
  if(trace){this.step=Math.max(0,Math.min(this.step,trace.length-1));opts.activeId=trace[this.step]?.id;displayData=trace[this.step]?.values??data;this.controls.hidden=false;this.prev.disabled=this.step===0;this.reset.disabled=this.step===0;this.next.disabled=this.step>=trace.length-1;this.status.textContent=trace.length?(this.step+1)+' / '+trace.length+' — '+trace[this.step].label:(he?'אין צעדים':'No steps');}
  const doc=new DOMParser().parseFromString(R.render(type,displayData,opts),'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('Invalid SVG');
  const svg=document.importNode(doc.documentElement,true);this.viewport.style.setProperty('--edd-width',Math.ceil(svg.viewBox.baseVal.width)+'px');this.viewport.replaceChildren(svg);this.removeAttribute('data-error');this.setAttribute('data-ready','true');
