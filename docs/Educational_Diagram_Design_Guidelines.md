@@ -1,0 +1,19 @@
+# Educational Diagram Design Guidelines — V1.2
+Status: release candidate until current CI and manual visual gates pass.
+## Technology selection
+Use EDD for static conceptual and data structure diagrams. Use JSXGraph for mathematical plots and interactive geometry; MathJax for mathematical notation. Mermaid remains appropriate for declarative automata and complex logical diagrams. Do not invent a diagram merely for decoration.
+## Required integration
+Use the immutable-by-policy distribution path `dist/v1.2.0/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
+```html
+<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v1.2.0/educational-diagrams.js"></script>
+<edu-diagram type="array" data="4,8,2,9" title="מערך חד־ממדי" rtl></edu-diagram>
+```
+Use JSON in single-quoted attributes for structured diagrams, escaping apostrophes and HTML special characters. Use setAttribute for dynamic input; never interpolate untrusted HTML. Keep source data and diagram output together.
+## Visual rules
+White background, dark blue text, pastel blue structures, peach focus, no shadows, 2px outlines where appropriate. Use the institutional icon policy. Hebrew labels RTL, code/indices/math LTR. Keep logical traversal order independent of document direction. Default screen mode scrolls internally at readable scale; fit="contain" is allowed only after checking label size. A4 print fits within the page, and every printed page must be inspected; split crowded diagrams.
+## Template limits
+12 types; binary tree is complete level-order max 7; probability is one-stage; flowchart linear; UML single class; automata 2–5 states, no epsilon transitions, combine parallel edges. Do not use these templates for unsupported semantics. Verify all labels, values, links, directions, probabilities, states, and relationships against the question. Do not infer correctness from a successful render.
+## QA release contract
+For each document check version path or local bundle, successful initialization, unique identifiers in each SVG scope, no error elements, no page overflow, readable labels, correct RTL and LTR, accessible name, print and export fidelity, and semantic agreement with source. Browser regression is necessary but does not replace visual/semantic review. Block student publication when any required gate fails or evidence is missing.
+## Existing guideline integration
+Add a reference to this file in Unified_HTML_Technical_Guideline.md, Deep_Research_Math_Lesson_Guidelines.md, Deep_Research_Math_Exercise_Selection_Guidelines.md, Computer_Science_Content_Quality_Assurance_Guidelines.md, Mathematical_Content_Quality_Assurance_Guidelines.md and Automated_Educational_HTML_QA_Execution_Guidelines.md. This repository does not modify those external files automatically.

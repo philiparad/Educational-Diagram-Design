@@ -1,4 +1,4 @@
-# Educational Diagram Design V1.1
+# Educational Diagram Design V1.2 — Universal Educational Integration
 
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). No upstream code copied. No API keys, npm packages, or server required for the browser application.
 
@@ -16,3 +16,6 @@ Run `node tests/test.js`. GitHub Actions runs the same dependency-free unit test
 
 ## Publish
 Create a repository named `Educational-Diagram-Design`, upload the contents of this folder (including `.github`), then enable GitHub Pages from `main` / root. Or use `gh repo create Educational-Diagram-Design --private --source=. --push` after initializing and committing locally. Choose repository visibility intentionally; verify GitHub Pages eligibility for the chosen plan.
+
+## V1.2 universal integration
+Load the versioned single-file browser bundle from `https://philiparad.github.io/Educational-Diagram-Design/dist/v1.2.0/educational-diagrams.js` or copy it locally for offline use. Use `<edu-diagram type="array" data="4,8,2,9" title="מערך" rtl></edu-diagram>` with a deferred script. The component updates when attributes change. API: `EducationalDiagramIntegration.mount`, `toSVG`, `toPNG`, `toHTML`, `render`; element methods `exportSVG`, `exportPNG`, `exportHTML`. See [integration examples](examples/integration.html), [guidelines](docs/Educational_Diagram_Design_Guidelines.md), and [QA adapter](qa/diagram-audit.js). The versioned distribution is immutable by project policy, not by GitHub enforcement. Runtime remains client-only. V1.2 is a release candidate pending current CI and visual review.

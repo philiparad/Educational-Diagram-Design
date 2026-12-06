@@ -11,6 +11,9 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/test.js
+      - run: node --check dist/v1.2.0/educational-diagrams.js
+      - run: node --check qa/diagram-audit.js
+      - run: node --check tests/browser.js
   browser:
     runs-on: ubuntu-24.04
     steps:

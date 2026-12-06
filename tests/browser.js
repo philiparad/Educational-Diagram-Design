@@ -22,4 +22,29 @@ assert.ok(fs.readFileSync('evidence/diagram.png').subarray(0,8).equals(Buffer.fr
 await page.screenshot({path:'evidence/hebrew-desktop.png',fullPage:true});await page.emulateMedia({media:'print'});assert.equal(await page.locator('#controls').isVisible(),false);await page.pdf({path:'evidence/a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
 await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth>e.clientWidth));await page.screenshot({path:'evidence/mobile-hebrew.png',fullPage:true});
 await page.fill('#data','');await page.click('#generate');assert.ok(await page.locator('#svg').isDisabled());assert.deepEqual(errors,[]);console.log('Browser QA passed');
+
+await page.setViewportSize({width:1200,height:900});
+await page.goto('http://127.0.0.1:8765/examples/integration.html');
+await page.locator('#array[data-ready="true"]').waitFor();
+assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
+assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.2.0');
+assert.equal(await page.locator('#array svg text').first().getAttribute('direction'),'rtl');
+await page.fill('#values','21,42');await page.click('#update');
+assert.ok(await page.locator('#array svg').textContent().then(t=>t.includes('42')));
+await page.fill('#values','');await page.click('#update');assert.equal(await page.locator('#array').getAttribute('data-error'),'true');
+await page.fill('#values','4,8,2,9');await page.click('#update');assert.equal(await page.locator('#array').getAttribute('data-ready'),'true');
+assert.ok(await page.evaluate(()=>document.querySelector('#array').exportSVG().includes('<svg')));
+assert.ok(await page.evaluate(()=>document.querySelector('#array').exportHTML().includes('<!doctype html>')));
+const dlp=page.waitForEvent('download');await page.click('#download');const dl=await dlp;await dl.saveAs('evidence/integration.png');
+assert.ok(fs.readFileSync('evidence/integration.png').subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
+await page.addScriptTag({url:'http://127.0.0.1:8765/qa/diagram-audit.js'});
+assert.equal(await page.evaluate(()=>EducationalDiagramQA.audit().status),'PASS');
+await page.screenshot({path:'evidence/integration-desktop.png',fullPage:true});
+await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth>e.clientWidth));
+await page.screenshot({path:'evidence/integration-mobile.png',fullPage:true});
+await page.emulateMedia({media:'print'});await page.pdf({path:'evidence/integration-a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
+await page.goto('file://'+process.cwd()+'/examples/integration.html');await page.locator('#array[data-ready="true"]').waitFor();assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
+assert.deepEqual(errors,[]);console.log('V1.2 integration QA passed');
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
