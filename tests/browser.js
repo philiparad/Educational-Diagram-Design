@@ -117,6 +117,17 @@ await page.emulateMedia({media:'print'});
 assert.equal(await rec.locator('.controls').isVisible(),false);
 await page.pdf({path:'evidence/v2-gallery-a4.pdf',preferCSSPageSize:true});
 assert.deepEqual(errors,[]);
+
+await page.emulateMedia({media:'screen'});
+await page.addScriptTag({url:'http://127.0.0.1:8765/qa/diagram-audit.js'});
+const audit=await page.evaluate(()=>EducationalDiagramQA.audit());
+assert.equal(audit.count,12);assert.equal(audit.status,'PASS');assert.equal(audit.releaseStatus,'NEEDS_REVIEW');
+const broken=await page.evaluate(()=>{const n=document.querySelector('edu-visual');const svg=n.shadowRoot.querySelector('svg');svg.removeAttribute('data-edd-style');const result=EducationalDiagramQA.audit();svg.setAttribute('data-edd-style','gallery');return result;});
+assert.equal(broken.status,'FAIL');assert.ok(broken.findings.some(f=>f.code==='EDD-STYLE'));
+const missing=await page.evaluate(()=>{const svg=document.querySelector('edu-visual').shadowRoot.querySelector('svg');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('marker-end','url(#missing)');svg.append(p);const result=EducationalDiagramQA.audit();p.remove();return result;});
+assert.ok(missing.findings.some(f=>f.code==='EDD-REF'));
+fs.writeFileSync('evidence/v2-host-audit.json',JSON.stringify(audit,null,2));
+
 console.log('V2 Gallery browser QA passed');
 
 
