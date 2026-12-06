@@ -4,7 +4,7 @@
 const R=root.EducationalVisualRenderer,F=root.EducationalVisualFoundation;
 if(!R||!F)throw Error('Load V2 foundation and renderer first');
 class EduVisual extends HTMLElement{
- static get observedAttributes(){return ['type','data','title','lang','mode','target','order','active-id']}
+ static get observedAttributes(){return ['type','data','title','lang','mode','target','order','active-id','operations']}
  constructor(){
  super();this.attachShadow({mode:'open'});this.step=0;
  const style=document.createElement('style');style.textContent=':host{display:block;min-width:0;color:#2d3142}figure{margin:0;break-inside:avoid}figcaption{font:600 18px system-ui;margin:.5rem 0}.viewport{overflow:auto;max-width:100%;direction:ltr}svg{display:block;width:100%;height:auto;min-width:var(--edd-width,0px)}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.controls[hidden]{display:none}button{font:inherit;padding:8px;border:1px solid #4f5d75;border-radius:5px;background:white;color:#2d3142;cursor:pointer}button:disabled{opacity:.5}button:focus-visible{outline:2px solid #bf4520}@media print{.controls{display:none!important}.viewport{overflow:visible}svg{min-width:0;max-height:245mm}}';
@@ -20,11 +20,12 @@ class EduVisual extends HTMLElement{
  this.caption.textContent=title;this.caption.dir=he?'rtl':'ltr';this.controls.dir=he?'rtl':'ltr';this.prev.textContent=he?'הקודם':'Previous';this.next.textContent=he?'הבא':'Next';this.reset.textContent=he?'איפוס':'Reset';this.controls.hidden=true;
  try{
  const raw=this.getAttribute('data')||'[]',data=JSON.parse(raw),opts={title};if(this.hasAttribute('active-id'))opts.activeId=Number(this.getAttribute('active-id'));
- let trace=null,mode=this.getAttribute('mode');
+ let trace=null,displayData=data,mode=this.getAttribute('mode');
  if(mode==='search'&&type==='array'){const target=JSON.parse(this.getAttribute('target')??'null');trace=F.linearSearch(data,target).steps.map(s=>({id:s.index,label:(he?'השוואה ':'Comparison ')+s.comparisons+(s.found?(he?' — נמצא':' — Found'):'')}));}
  if(mode==='traversal'&&type==='binary-tree')trace=F.traversal(data,this.getAttribute('order')||'inorder');
- if(trace){this.step=Math.max(0,Math.min(this.step,trace.length-1));opts.activeId=trace[this.step]?.id;this.controls.hidden=false;this.prev.disabled=this.step===0;this.reset.disabled=this.step===0;this.next.disabled=this.step>=trace.length-1;this.status.textContent=trace.length?(this.step+1)+' / '+trace.length+' — '+trace[this.step].label:(he?'אין צעדים':'No steps');}
- const doc=new DOMParser().parseFromString(R.render(type,data,opts),'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('Invalid SVG');
+ if(mode==='operations'&&['queue','stack'].includes(type))trace=F.operations(type,data,JSON.parse(this.getAttribute('operations')||'[]'));
+ if(trace){this.step=Math.max(0,Math.min(this.step,trace.length-1));opts.activeId=trace[this.step]?.id;displayData=trace[this.step]?.values??data;this.controls.hidden=false;this.prev.disabled=this.step===0;this.reset.disabled=this.step===0;this.next.disabled=this.step>=trace.length-1;this.status.textContent=trace.length?(this.step+1)+' / '+trace.length+' — '+trace[this.step].label:(he?'אין צעדים':'No steps');}
+ const doc=new DOMParser().parseFromString(R.render(type,displayData,opts),'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('Invalid SVG');
  const svg=document.importNode(doc.documentElement,true);this.viewport.style.setProperty('--edd-width',Math.ceil(svg.viewBox.baseVal.width)+'px');this.viewport.replaceChildren(svg);this.removeAttribute('data-error');this.setAttribute('data-ready','true');
  }catch(e){this.removeAttribute('data-ready');this.setAttribute('data-error','true');this.controls.hidden=true;const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=e.message;this.viewport.replaceChildren(p);}
  }
