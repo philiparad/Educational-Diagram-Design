@@ -26,3 +26,14 @@ assert.throws(()=>R.render('automata',{...automaton,edges:[['q0','q1','ε']]}));
 const classes=[{name:'A',fields:[],methods:['+ F()']},{name:'B',fields:['- x: int'],methods:[]}];
 assert.match(R.render('uml',{classes,relations:[{child:'B',parent:'A'}]}),/l-10 16 h20 Z/);
 assert.throws(()=>R.render('uml',{classes,relations:[{child:'B',parent:'A'},{child:'A',parent:'B'}]}));
+
+const dfa={states:['q0','q1'],start:'q0',accept:['q1'],edges:[['q0','q0','0'],['q0','q1','1'],['q1','q0','0'],['q1','q1','1']]};
+assert.equal(F.simulateAutomaton(dfa,'101').accepted,true);
+assert.equal(F.simulateAutomaton(dfa,'100').accepted,false);
+assert.equal(F.simulateAutomaton(dfa,'').accepted,false);
+assert.equal(F.simulateAutomaton(dfa,'x').accepted,false);
+const nfa={states:['a','b'],start:'a',accept:['b'],edges:[['a','a','1'],['a','b','1']]};
+assert.deepEqual(F.simulateAutomaton(nfa,'1').steps[1].ids,[0,1]);
+const flow={nodes:[{id:'s',label:'Start',kind:'start',row:0,col:0},{id:'d',label:'x > 0',kind:'decision',row:1,col:0}],edges:[{from:'s',to:'d'}]};
+assert.match(R.render('flowchart',flow),/x &gt; 0/);
+assert.throws(()=>R.render('flowchart',{...flow,edges:[{from:'s',to:'missing'}]}));
