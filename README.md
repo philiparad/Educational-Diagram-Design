@@ -31,3 +31,23 @@ Open [Gallery style](https://philiparad.github.io/Educational-Diagram-Design/exa
 For repeatable authoring, start with the matching gallery template, retain its geometry and styles, and replace the example's data and accessible description. Recompute numeric scales and guide lines from the real data; never reuse illustration coordinates as measurements. This pilot supports the upstream four-entity layout and a bounded scatter plot; it does not auto-convert existing documents. Keep JSXGraph for interactive mathematical plots. See the [source and license notes](examples/gallery-style/SOURCES.md).
 
 **Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
+
+
+## V2.0.0-alpha.1 (development only)
+
+The versioned browser bundle is available on the `v2-visual-system` branch at `dist/v2.0.0-alpha.1/educational-diagrams.js`. It has not been promoted to GitHub Pages or approved for production use. Copy this file beside an experimental HTML document and load it with a deferred script:
+
+```html
+<script defer src="educational-diagrams.js"></script>
+<edu-visual type="queue" data="[10,20]" mode="operations"
+  operations='[{"op":"Insert","value":30},{"op":"Remove"},{"op":"Head"}]'
+  lang="he" title="תור"></edu-visual>
+```
+
+The bundle retains the legacy API and adds EducationalVisualFoundation, EducationalVisualRenderer, EducationalMathGallery, EducationalMathComponents and the edu-visual element. Math graphs still require separately loaded JSXGraph and MathJax. Node is required only for development tests and bundle generation, not in the browser.
+
+- [V2 component gallery](examples/v2-gallery/index.html)
+- [Mathematical gallery](examples/math-gallery/index.html)
+- [Visual Component Studio](examples/visual-studio/index.html)
+
+Verify the bundle using `node scripts/build-v2.js --check`. Generate a development copy with `node scripts/build-v2.js`; preserve approved distribution versions and publish later source changes under a new version. Existing production documents must retain their pinned versions until migration QA and release approval are complete.
