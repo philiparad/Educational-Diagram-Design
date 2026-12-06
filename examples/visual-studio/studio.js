@@ -5,7 +5,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  let chosen=templates[0],current=null,valid=false;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  function status(msg,error=false){$('status').textContent=msg;$('status').classList.toggle('error',error);}
- function enable(ok){valid=ok;for(const id of ['svg','png','html','print','copy'])$(id).disabled=!ok;}
+ function enable(ok){valid=ok;for(const id of ['svg','png','html','print','copy','a4','save-project','export-project'])$(id).disabled=!ok;}
  function render(){
   try{
    const data=JSON.stringify(JSON.parse($('data').value)),extra=JSON.parse($('extra').value||'{}');
@@ -20,7 +20,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   }catch(e){enable(false);$('embed').value='';status(e.message,true);}
  }
  let he=false;
- const translations={heading:'סטודיו לתרשימים לימודיים',subtitle:'גרסת פיתוח V2 · סגנון הגלריה',math:'גלריה מתמטית',templates:'תבניות',search:'חיפוש רכיב',preview:'תצוגה מקדימה',copy:'העתקת קוד הטמעה',fullscreen:'מסך מלא',exit:'יציאה ממסך מלא',compare:'השוואה למקור',original:'תבנית מקורית',properties:'מאפיינים',title:'כותרת',language:'שפת התרשים',fields:'עריכת נתונים חזותית',advanced:'עריכת JSON מתקדמת',data:'נתוני רכיב (JSON)',extra:'מאפייני אינטראקציה (JSON)',render:'הצגה',reset:'איפוס תבנית',embed:'קוד הטמעה',print:'הדפסה / PDF'};
+ const translations={heading:'סטודיו לתרשימים לימודיים',subtitle:'גרסת פיתוח V2 · סגנון הגלריה',math:'גלריה מתמטית',templates:'תבניות',search:'חיפוש רכיב',preview:'תצוגה מקדימה',copy:'העתקת קוד הטמעה',fullscreen:'מסך מלא',exit:'יציאה ממסך מלא',compare:'השוואה למקור',original:'תבנית מקורית',properties:'מאפיינים',title:'כותרת',language:'שפת התרשים',fields:'עריכת נתונים חזותית',advanced:'עריכת JSON מתקדמת',data:'נתוני רכיב (JSON)',extra:'מאפייני אינטראקציה (JSON)',render:'הצגה',reset:'איפוס תבנית',embed:'קוד הטמעה',print:'הדפסה / PDF',projects:'פרויקטים שמורים',projectName:'שם הפרויקט',saveProject:'שמירה',savedProjects:'פרויקטים שמורים',loadProject:'פתיחה',deleteProject:'מחיקה',exportProject:'ייצוא פרויקט',importProject:'ייבוא פרויקט',a4:'תצוגת A4',closeA4:'סגירת תצוגה'};
  const english=new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.textContent]));
  function localize(){document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';for(const [e,t] of english)e.textContent=he?translations[e.dataset.i18n]:t;$('ui-language').textContent=he?'English':'עברית';$('search').placeholder=he?'חיפוש תבניות':'Search templates';buildFields();}
  function buildFields(){
@@ -56,5 +56,23 @@ window.addEventListener('DOMContentLoaded',()=>{
  $('png').onclick=async()=>{if(valid)try{download(await current.exportPNG(),'image/png','png')}catch(e){status(e.message,true)}};
  $('print').onclick=()=>{if(valid)window.print()};
  $('copy').onclick=async()=>{if(!valid)return;try{await navigator.clipboard.writeText($('embed').value);status('Embed copied')}catch(e){$('embed').select();status('Select and copy the embed manually')}};
- select(chosen);
+const storageKey='edd.studio.projects.v2';
+ function readProjects(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(v)?v.filter(p=>p&&typeof p.name==='string'&&p.version===1):[]}catch(e){return []}}
+ function writeProjects(rows){localStorage.setItem(storageKey,JSON.stringify(rows));refreshProjects();}
+ function refreshProjects(){const list=$('project-list'),old=list.value;list.replaceChildren();for(const p of readProjects()){const opt=document.createElement('option');opt.value=p.name;opt.textContent=p.name;list.append(opt);}if([...list.options].some(o=>o.value===old))list.value=old;for(const id of ['load-project','delete-project'])$(id).disabled=!list.options.length;}
+ function snapshot(){if(!valid)throw Error('Render valid data first');const name=$('project-name').value.trim();if(!name||name.length>80)throw Error('Enter a project name');return {version:1,name,type:chosen.type,title:$('title').value,lang:$('lang').value,data:JSON.parse($('data').value),extra:JSON.parse($('extra').value||'{}')};}
+ function validateProject(p){if(!p||p.version!==1||typeof p.name!=='string'||!p.name.trim()||p.name.length>80||!templates.some(t=>t.type===p.type)||typeof p.title!=='string'||p.title.length>500||!['he','en'].includes(p.lang)||!Object.hasOwn(p,'data')||!p.extra||Array.isArray(p.extra)||typeof p.extra!=='object'||Object.entries(p.extra).some(([k,v])=>!allowed.has(k)||v===null||typeof v==='object'))throw Error('Invalid project file');return p;}
+ function restore(p){validateProject(p);chosen=templates.find(t=>t.type===p.type);$('project-name').value=p.name;$('title').value=p.title;$('lang').value=p.lang;$('data').value=JSON.stringify(p.data,null,2);$('extra').value=JSON.stringify(p.extra,null,2);$('search').value='';list();buildFields();render();if(!$('comparison').hidden)original();}
+ function action(fn){return async()=>{try{await fn()}catch(e){status(e.message,true)}}}
+ $('save-project').onclick=action(()=>{const p=snapshot(),rows=readProjects();if(rows.some(v=>v.name===p.name)&&!confirm(he?'להחליף את הפרויקט הקיים?':'Replace existing project?'))return;writeProjects([...rows.filter(v=>v.name!==p.name),p]);$('project-list').value=p.name;status(he?'הפרויקט נשמר':'Project saved');});
+ $('load-project').onclick=action(()=>{const p=readProjects().find(v=>v.name===$('project-list').value);if(p)restore(p);});
+ $('delete-project').onclick=action(()=>{const name=$('project-list').value;if(name&&confirm(he?'למחוק את הפרויקט?':'Delete this project?')){writeProjects(readProjects().filter(p=>p.name!==name));status(he?'הפרויקט נמחק':'Project deleted');}});
+ $('export-project').onclick=action(()=>download(JSON.stringify(snapshot(),null,2),'application/json','json'));
+ $('import-project').onclick=()=>$('project-file').click();
+ $('project-file').onchange=action(async()=>{const file=$('project-file').files[0];if(!file)return;try{if(file.size>500000)throw Error('Project file exceeds 500 KB');restore(JSON.parse(await file.text()));}finally{$('project-file').value='';}});
+ $('a4').onclick=action(()=>{if(!valid)return;const doc=new DOMParser().parseFromString(current.exportSVG(),'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('Invalid SVG');$('paper-title').textContent=$('title').value;$('paper-title').dir=$('lang').value==='he'?'rtl':'ltr';$('paper-visual').replaceChildren(document.importNode(doc.documentElement,true));$('a4-dialog').showModal();});
+ $('close-a4').onclick=()=>$('a4-dialog').close();
+ $('print-a4').onclick=()=>{$('a4-dialog').close();window.print();};
+ refreshProjects();
+  select(chosen);
 });
