@@ -25,3 +25,14 @@ For new educational ER diagrams and static scatter charts that should match the 
 All new EDD SVG output from the 1.3.0 bundle declares `data-edd-style="gallery"`. The shared design applies to all 12 native templates; ER and scatter in the gallery editor use the respective upstream vector layouts. The profile makes no claim that templates without a like-for-like upstream equivalent are pixel matches. Existing versioned bundles are not restyled in place.
 
 For new documents enrolled in Educational-HTML-QA, declare `<meta name="edu-diagram-policy" content="v2">` to require the Gallery Style runtime. Inline Gallery Style exports are recognized as static SVGs, but authors must still check the visual result and semantics. Document any compatible exception without treating it as a Gallery Style conversion.
+
+
+## V2 development profile — additive, not a production policy replacement
+
+V2.0.0-alpha.1 is a development candidate, not the approved student-facing distribution. Preserve existing approved version pins and all preceding requirements. Do not substitute a prerelease bundle automatically. For experimental documents copy the versioned browser bundle locally and use edu-visual with structured JSON attributes. Use the V2 Gallery and Visual Component Studio as development references. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation; static conceptual charts must retain verified data scales.
+
+V2 extends the candidate library with sparse binary trees, multistage probability, queue/stack traces, recursion, finite automaton simulation without epsilon transitions or automatic trap states, UML inheritance, branching flowcharts and statistical charts. Supported limits are implementation-specific; do not assume arbitrary graph layout or unsupported relationships. Check actual visual output, especially dense diagrams. Use Hebrew RTL for surrounding text and LTR for code and math. Retain existing institutional icon, palette and A4 requirements. No runtime Node, React, server or API key is required.
+
+For migration, inventory every original diagram and its source data, identify supported equivalents, verify semantic equality, preserve question identifiers and answers, and generate desktop/mobile/A4 and export evidence. Never replace an unverified diagram merely to satisfy styling. Keep the original version until release approval. The V2 host audit returns technical findings and manual review requirements; technical PASS does not imply semantic or publication approval.
+
+The external authoritative guideline files listed above remain unchanged until their actual content is retrieved and additive edits are reviewed.
