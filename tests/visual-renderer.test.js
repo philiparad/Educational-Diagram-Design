@@ -15,3 +15,6 @@ assert.match(R.render('linked',cases[3][1]),/next = null/);
 assert.throws(()=>R.render('linked',{values:[1],references:{first:2}}));
 assert.match(R.render('probability-tree',cases[5][1]),/P = 0.6/);
 console.log('V2 renderer and operation assertions passed');
+
+for(const [kind,n,result] of [['factorial',4,24],['sum',4,10],['fibonacci',6,8],['factorial',0,1]]){const t=F.recursion(kind,n);assert.equal(t.result,result);assert.equal(t.steps.at(-1).phase,'complete');assert.deepEqual(t.steps.at(-1).values,[]);assert.ok(t.steps.some(s=>s.phase==='base'));assert.match(R.render('recursion',t.steps[0].values),/data-edd-style="gallery"/);}
+assert.throws(()=>F.recursion('factorial',-1));
