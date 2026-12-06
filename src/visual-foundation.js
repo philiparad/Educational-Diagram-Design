@@ -78,5 +78,26 @@ function recursion(kind,n){
  const result=visit(n);steps.push({phase:'complete',id:null,values:[],label:name+'('+n+') = '+result,result});
  return {steps,result};
 }
-const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+// DFA/NFA simulation with single-character symbols, no epsilon moves.
+function simulateAutomaton(d,word){
+ const states=d?.states,edges=d?.edges,accept=d?.accept;
+ if(!Array.isArray(states)||!states.length||states.length>12||states.some(s=>typeof s!=='string'||!s||s.length>12)||new Set(states).size!==states.length||!states.includes(d.start)||!Array.isArray(accept)||accept.some(s=>!states.includes(s))||!Array.isArray(edges)||edges.length>60||typeof word!=='string'||Array.from(word).length>120)throw Error('Invalid automaton simulation');
+ const transitions=new Map();
+ for(const e of edges){
+ if(!Array.isArray(e)||e.length!==3||!states.includes(e[0])||!states.includes(e[1])||typeof e[2]!=='string')throw Error('Invalid transition');
+ const symbols=e[2].split(',').map(s=>s.trim());
+ if(symbols.some(s=>Array.from(s).length!==1||/[εϵ]/.test(s)))throw Error('Use single-character transition symbols, separated by commas');
+ if(!transitions.has(e[0]))transitions.set(e[0],new Map());
+ const map=transitions.get(e[0]);
+ for(const symbol of symbols){if(!map.has(symbol))map.set(symbol,new Set());map.get(symbol).add(e[1]);}
+ }
+ let active=new Set([d.start]),consumed='';
+ const steps=[];
+ const snap=symbol=>{const names=states.filter(s=>active.has(s));steps.push({ids:names.map(s=>states.indexOf(s)),states:names,symbol,consumed,label:(consumed||'∅')+' → '+(names.join(', ')||'∅')});};
+ snap(null);
+ for(const symbol of Array.from(word)){const next=new Set();for(const s of active)for(const t of transitions.get(s)?.get(symbol)||[])next.add(t);active=next;consumed+=symbol;snap(symbol);}
+ const accepted=accept.some(s=>active.has(s));steps.at(-1).label+=' — '+(accepted?'Accepted':'Rejected');
+ return {steps,accepted};
+}
+const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion,simulateAutomaton};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);
