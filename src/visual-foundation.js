@@ -99,5 +99,14 @@ function simulateAutomaton(d,word){
  const accepted=accept.some(s=>active.has(s));steps.at(-1).label+=' — '+(accepted?'Accepted':'Rejected');
  return {steps,accepted};
 }
-const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion,simulateAutomaton};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+// Numerically centered least squares for bounded educational datasets.
+function regression(points){
+ if(!Array.isArray(points)||points.length<2||points.length>1000||points.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)||Math.abs(v)>1e12)))throw Error('Invalid scatter data');
+ const n=points.length,mx=points.reduce((s,p)=>s+p[0],0)/n,my=points.reduce((s,p)=>s+p[1],0)/n;
+ let xx=0,yy=0,xy=0;for(const [x,y] of points){xx+=(x-mx)**2;yy+=(y-my)**2;xy+=(x-mx)*(y-my);}
+ if(xx===0)throw Error('Regression requires distinct x values');
+ const slope=xy/xx,intercept=my-slope*mx,r=yy===0?null:Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy)));
+ return {slope,intercept,r,meanX:mx,meanY:my};
+}
+const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion,simulateAutomaton,regression};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);
