@@ -20,14 +20,14 @@ const download=page.waitForEvent('download');await page.click('#'+id);const d=aw
 }
 assert.ok(fs.readFileSync('evidence/diagram.png').subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
 await page.screenshot({path:'evidence/hebrew-desktop.png',fullPage:true});await page.emulateMedia({media:'print'});assert.equal(await page.locator('#controls').isVisible(),false);await page.pdf({path:'evidence/a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
-await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth>e.clientWidth));await page.screenshot({path:'evidence/mobile-hebrew.png',fullPage:true});
+await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth>e.clientWidth));await page.click('#fit');assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.click('#readable');assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth>e.clientWidth));await page.screenshot({path:'evidence/mobile-hebrew.png',fullPage:true});
 await page.fill('#data','');await page.click('#generate');assert.ok(await page.locator('#svg').isDisabled());assert.deepEqual(errors,[]);console.log('Browser QA passed');
 
 await page.setViewportSize({width:1200,height:900});
 await page.goto('http://127.0.0.1:8765/examples/integration.html');
 await page.locator('#array[data-ready="true"]').waitFor();
 assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
-assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.2.0');
+assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.2.1');
 assert.equal(await page.locator('#array svg text').first().getAttribute('direction'),'rtl');
 await page.fill('#values','21,42');await page.click('#update');
 assert.ok(await page.locator('#array svg').textContent().then(t=>t.includes('42')));
@@ -42,8 +42,8 @@ assert.equal(await page.evaluate(()=>EducationalDiagramQA.audit().status),'PASS'
 await page.screenshot({path:'evidence/integration-desktop.png',fullPage:true});
 await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth>e.clientWidth));
-await page.screenshot({path:'evidence/integration-mobile.png',fullPage:true});
-await page.emulateMedia({media:'print'});await page.pdf({path:'evidence/integration-a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
+await page.locator('#array [data-action="fit"]').click();assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.locator('#array [data-action="read"]').click();assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth>e.clientWidth));await page.locator('#array [data-action="plus"]').click();assert.ok(Number(await page.locator('#array').getAttribute('zoom'))>1.05);await page.locator('#array [data-action="read"]').click();assert.ok(await page.locator('#manual .edd-mounted-viewport').evaluate(e=>e.scrollWidth>e.clientWidth));await page.screenshot({path:'evidence/integration-mobile.png',fullPage:true});
+await page.emulateMedia({media:'print'});assert.equal(await page.locator('label[for="values"]').isVisible(),false);assert.equal(await page.locator('#status').isVisible(),false);assert.equal(await page.locator('#array .toolbar').isVisible(),false);await page.pdf({path:'evidence/integration-a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
 await page.goto('file://'+process.cwd()+'/examples/integration.html');await page.locator('#array[data-ready="true"]').waitFor();assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
 assert.deepEqual(errors,[]);console.log('V1.2 integration QA passed');
 
