@@ -66,7 +66,7 @@ function linked(data,o={}){
  return s;
  });
 }
-function render(type,data,o={}){if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+function render(type,data,o={}){if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);
