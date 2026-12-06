@@ -81,4 +81,39 @@ await (await galleryDownload).saveAs('evidence/gallery-export.svg');
 assert.ok(fs.readFileSync('evidence/gallery-export.svg','utf8').includes('Copyright (c) 2025 Cathryn Lavery'));
 assert.deepEqual(errors,[]);console.log('Upstream gallery-style templates passed');
 
+
+await page.emulateMedia({media:'screen'});
+await page.setViewportSize({width:1280,height:900});
+await page.goto('http://127.0.0.1:8765/examples/v2-gallery/');
+await page.locator('edu-visual[data-ready="true"]').last().waitFor();
+assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),7);
+for(const type of ['array','binary-tree','probability-tree','linked','queue','stack','recursion']){
+ const el=page.locator('edu-visual[type="'+type+'"]');
+ assert.equal(await el.locator('svg').getAttribute('data-edd-style'),'gallery');
+ assert.equal(await el.locator('svg pattern').count(),1);
+ assert.ok(await el.evaluate(e=>e.exportSVG().includes('<svg')));
+ assert.ok(await el.evaluate(e=>e.exportHTML().includes('<!doctype html>')));
+ assert.ok(await el.evaluate(async e=>(await e.exportPNG()).size>100));
+ await el.locator('svg').screenshot({path:'evidence/v2-'+type+'.png'});
+}
+const rec=page.locator('edu-visual[type="recursion"]');
+const next=rec.getByRole('button',{name:'הבא',exact:true});
+for(let i=0;i<30&&await next.isEnabled();i++)await next.click();
+assert.equal(await next.isDisabled(),true);
+assert.ok((await rec.locator('output').textContent()).includes('Factorial(4) = 24'));
+await rec.getByRole('button',{name:'איפוס',exact:true}).click();
+assert.ok((await rec.locator('output').textContent()).includes('Factorial(4)'));
+const queue=page.locator('edu-visual[type="queue"]');
+await queue.getByRole('button',{name:'הבא',exact:true}).click();
+assert.ok((await queue.locator('svg').textContent()).includes('40'));
+await page.screenshot({path:'evidence/v2-gallery-desktop.png',fullPage:true});
+await page.setViewportSize({width:375,height:812});
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.screenshot({path:'evidence/v2-gallery-mobile.png',fullPage:true});
+await page.emulateMedia({media:'print'});
+assert.equal(await rec.locator('.controls').isVisible(),false);
+await page.pdf({path:'evidence/v2-gallery-a4.pdf',preferCSSPageSize:true});
+assert.deepEqual(errors,[]);
+console.log('V2 Gallery browser QA passed');
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
