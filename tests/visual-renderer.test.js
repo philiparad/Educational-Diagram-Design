@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),F=require('../src/visual-foundation'),R=require('../src/visual-renderer');
+const q=F.operations('queue',[10,20],[{op:'Insert',value:30},{op:'Remove'},{op:'Head'}]);
+assert.deepEqual(q.map(s=>s.values),[[10,20],[10,20,30],[20,30],[20,30]]);
+assert.equal(q[2].label,'Remove() = 10');
+assert.equal(q[3].label,'Head() = 20');
+const s=F.operations('stack',[10,20],[{op:'Push',value:30},{op:'Pop'},{op:'Peek'}]);
+assert.deepEqual(s.map(s=>s.values),[[10,20],[30,10,20],[10,20],[10,20]]);
+assert.equal(s[2].label,'Pop() = 30');
+assert.throws(()=>F.operations('queue',[],[{op:'Remove'}]));
+assert.throws(()=>F.operations('stack',[],[{op:'Head'}]));
+const cases=[['array',[1,2]],['stack',[1,2]],['queue',[1,2]],['linked',{values:[12,7,9],references:{first:0,second:1}}],['binary-tree',{value:8,right:{value:12}}],['probability-tree',{label:'Start',children:[{label:'A',p:.6},{label:'B',p:.4}]}]];
+for(const [type,data] of cases){const svg=R.render(type,data,{title:'<test>',activeId:0});assert.match(svg,/data-edd-style="gallery"/);assert.match(svg,/&lt;test&gt;/);assert.match(svg,/<title>/);assert.ok(!/NaN|undefined/.test(svg));}
+assert.match(R.render('linked',cases[3][1]),/second/);
+assert.match(R.render('linked',cases[3][1]),/next = null/);
+assert.throws(()=>R.render('linked',{values:[1],references:{first:2}}));
+assert.match(R.render('probability-tree',cases[5][1]),/P = 0.6/);
+console.log('V2 renderer and operation assertions passed');
