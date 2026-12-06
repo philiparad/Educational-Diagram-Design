@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V2 Gallery — experimental</title>
+<style>body{margin:0;background:#fff;color:#2d3142;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #4f5d75;margin-bottom:24px}section{margin:24px 0;border:1px solid #d1d5db;border-radius:8px;padding:16px;break-inside:avoid}h1{font-size:26px}h2{font-size:19px}edu-visual{display:block}@page{size:A4;margin:15mm}@media print{main{padding:0}section{border:0;break-inside:avoid}}</style>
+<script defer src="../../src/gallery-assets.js"></script><script defer src="../../src/diagrams.js"></script><script defer src="../../src/integration.js"></script><script defer src="../../src/visual-foundation.js"></script><script defer src="../../src/visual-renderer.js"></script><script defer src="../../src/visual-component.js"></script></head>
+<body><main><header><h1>Educational Visual System V2 — Gallery</h1><p>גרסת פיתוח — דוגמאות אינטראקטיביות</p></header>
+<section><h2>חיפוש במערך</h2><edu-visual type="array" data="[17,8,23,4,12]" mode="search" target="23" lang="he" title="חיפוש לינארי"></edu-visual></section>
+<section><h2>סריקת עץ בינארי</h2><edu-visual type="binary-tree" data='{"value":8,"left":{"value":4,"right":{"value":6}},"right":{"value":12,"left":{"value":10}}}' mode="traversal" order="inorder" lang="he" title="סריקה בסדר תוכי"></edu-visual></section>
+<section><h2>עץ הסתברות</h2><edu-visual type="probability-tree" data='{"label":"Start","children":[{"label":"A","p":0.6,"children":[{"label":"B","p":0.7},{"label":"C","p":0.3}]},{"label":"D","p":0.4}]}' lang="he" title="הסתברות מותנית"></edu-visual></section>
+<section><h2>שרשרת חוליות</h2><edu-visual type="linked" data="[12,7,9]" lang="he" title="שרשרת חוליות"></edu-visual></section>
+<section><h2>תור</h2><edu-visual type="queue" data="[10,20,30]" lang="he" title="תור"></edu-visual></section>
+<section><h2>מחסנית</h2><edu-visual type="stack" data="[10,20,30]" lang="he" title="מחסנית"></edu-visual></section>
+</main></body></html>
