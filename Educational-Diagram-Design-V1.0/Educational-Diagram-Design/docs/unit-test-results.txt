@@ -1,0 +1,19 @@
+PASS array
+PASS matrix
+PASS linked
+PASS stack
+PASS queue
+PASS tree
+PASS recursion
+PASS automata
+PASS uml
+PASS probability
+PASS venn
+PASS flow
+PASS escaping
+PASS RTL
+PASS bad matrix
+PASS bad probability
+PASS bad automata
+PASS oversized tree
+18 checks passed
