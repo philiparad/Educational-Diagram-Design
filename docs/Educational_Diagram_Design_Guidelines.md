@@ -1,16 +1,16 @@
 # Educational Diagram Design Guidelines — V1.2
-Status: 1.2.1 release candidate; student use is conditional on complete applicable release evidence.
+Current Gallery Style bundle: 1.3.0. Student publication still requires complete applicable release evidence.
 ## Technology selection
 Use EDD for static conceptual and data structure diagrams. Use JSXGraph for mathematical plots and interactive geometry; MathJax for mathematical notation. Mermaid remains appropriate for declarative automata and complex logical diagrams. Do not invent a diagram merely for decoration.
 ## Required integration
-Use the immutable-by-policy distribution path `dist/v1.2.1/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
+Use the immutable-by-policy distribution path `dist/v1.3.0/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
 ```html
-<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v1.2.1/educational-diagrams.js"></script>
+<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v1.3.0/educational-diagrams.js"></script>
 <edu-diagram type="array" data="4,8,2,9" title="מערך חד־ממדי" rtl></edu-diagram>
 ```
 Use JSON in single-quoted attributes for structured diagrams, escaping apostrophes and HTML special characters. Use setAttribute for dynamic input; never interpolate untrusted HTML. Keep source data and diagram output together.
 ## Visual rules
-White background, dark blue text, pastel blue structures, peach focus, no shadows, 2px outlines where appropriate. Use the institutional icon policy. Hebrew labels RTL, code/indices/math LTR. Keep logical traversal order independent of document direction. Default screen mode scrolls internally at readable scale; fit="contain" is allowed only after checking label size. A4 print fits within the page, and every printed page must be inspected; split crowded diagrams.
+For the diagram artwork only, use the Gallery Style: dotted paper, Geist/Geist Mono, dark ink, thin outlines, and coral focus. The surrounding document retains its approved palette. Do not recolor or replace interactive plots at the expense of readable or correct data. Use the institutional icon policy. Hebrew labels RTL, code/indices/math LTR. Keep logical traversal order independent of document direction. Default screen mode scrolls internally at readable scale; fit="contain" is allowed only after checking label size. A4 print fits within the page, and every printed page must be inspected; split crowded diagrams.
 Use the optional `controls` attribute for keyboard-operable fit, readable and zoom buttons. Do not mistake fit-to-width for readable text. In static worksheets omit controls and use readable split diagrams. `mount()` creates a responsive scrolling viewport by default; `raw:true` is reserved for callers that implement equivalent sizing and print QA.
 ## Template limits
 12 types; binary tree is complete level-order max 7; probability is one-stage; flowchart linear; UML single class; automata 2–5 states, no epsilon transitions, combine parallel edges. Do not use these templates for unsupported semantics. Verify all labels, values, links, directions, probabilities, states, and relationships against the question. Do not infer correctness from a successful render.
@@ -21,3 +21,7 @@ Add a reference to this file in Unified_HTML_Technical_Guideline.md, Deep_Resear
 
 ## Gallery visual profile
 For new educational ER diagrams and static scatter charts that should match the reference gallery, use the [Gallery-style editor](../examples/gallery-style/index.html) as the first choice. It uses the actual licensed upstream SVG templates with editable educational data, bundled fonts and attribution. Preserve connector meanings and data scaling, and verify output visually at the target size and in A4. Use the appropriate matching upstream template and retain its notices when extending the profile to another supported type; do not label generic recolouring an exact visual match. This does not replace JSXGraph for interactive mathematical plots, MathJax for notation, or independently verified existing diagrams.
+
+All new EDD SVG output from the 1.3.0 bundle declares `data-edd-style="gallery"`. The shared design applies to all 12 native templates; ER and scatter in the gallery editor use the respective upstream vector layouts. The profile makes no claim that templates without a like-for-like upstream equivalent are pixel matches. Existing versioned bundles are not restyled in place.
+
+For new documents enrolled in Educational-HTML-QA, declare `<meta name="edu-diagram-policy" content="v2">` to require the Gallery Style runtime. Inline Gallery Style exports are recognized as static SVGs, but authors must still check the visual result and semantics. Document any compatible exception without treating it as a Gallery Style conversion.

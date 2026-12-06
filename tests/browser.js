@@ -8,6 +8,9 @@ await page.goto('http://127.0.0.1:8765/');
 await page.locator('#preview svg').waitFor();
 for(const type of await page.locator('#type option').evaluateAll(xs=>xs.map(x=>x.value))){
 await page.selectOption('#type',type);assert.equal(await page.locator('#preview svg').count(),1);
+assert.equal(await page.locator('#preview svg').getAttribute('data-edd-style'),'gallery');
+assert.equal(await page.locator('#preview svg pattern').count(),1);
+assert.ok(await page.locator('#preview svg metadata').textContent().then(t=>t.includes('SIL OPEN FONT LICENSE')));
 assert.equal(await page.locator('#error').textContent(),'');
 await page.locator('#preview svg').screenshot({path:'evidence/'+type+'.png'});
 }
@@ -27,7 +30,8 @@ await page.setViewportSize({width:1200,height:900});
 await page.goto('http://127.0.0.1:8765/examples/integration.html');
 await page.locator('#array[data-ready="true"]').waitFor();
 assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
-assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.2.1');
+assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.3.0');
+assert.equal(await page.locator('#array svg').getAttribute('data-edd-style'),'gallery');
 assert.equal(await page.locator('#array svg text').first().getAttribute('direction'),'rtl');
 await page.fill('#values','21,42');await page.click('#update');
 assert.ok(await page.locator('#array svg').textContent().then(t=>t.includes('42')));
@@ -52,6 +56,7 @@ await page.goto('http://127.0.0.1:8765/examples/gallery-style/');
 await page.locator('#stage svg').waitFor();
 await page.evaluate(()=>document.fonts.ready);
 assert.equal(await page.locator('#stage [data-slot="enrollment-name"]').textContent(),'Enrollment');
+assert.equal(await page.locator('#stage svg').getAttribute('data-edd-style'),'gallery');
 assert.ok(await page.evaluate(()=>document.fonts.check('10px Geist Mono')));
 await page.locator('#stage svg').screenshot({path:'evidence/gallery-er.png'});
 await page.selectOption('#type','scatter');

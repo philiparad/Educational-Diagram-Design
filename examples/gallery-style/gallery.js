@@ -101,6 +101,7 @@ function render(){
     if($('data').value.length>12000)throw Error('Input exceeds the example size limit.');
     const type=$('type').value,data=usable(JSON.parse($('data').value));
     const svg=$(type).content.firstElementChild.cloneNode(true);
+    svg.setAttribute("data-edd-style","gallery");
     const name=str(data.title,130), desc=str(data.description,800);
     svg.querySelector('title').textContent=name;
     svg.querySelector('desc').textContent=desc;

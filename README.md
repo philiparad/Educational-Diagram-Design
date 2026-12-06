@@ -1,4 +1,4 @@
-# Educational Diagram Design V1.2 — Universal Educational Integration
+# Educational Diagram Design V1.3.0 — Gallery Style
 
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
@@ -9,7 +9,7 @@ Open `index.html` in a browser. Choose a type, edit the supplied example, and cl
 Array, matrix, linked list, stack, queue, complete binary tree (level order, max 7 nodes), recursion call chain, finite automaton, single UML class, one-stage probability tree, Venn diagram, linear flowchart. Structured templates use JSON; examples are loaded automatically. Stack and queue input starts at top/head respectively. For automata combine parallel transition labels into one edge. Dense automata may require manual review.
 
 ## Integrate
-Load `src/diagrams.js` with a script tag, then call `EducationalDiagrams.render('array','4,8,2',{title:'מערך',rtl:true})`. The function returns SVG markup; insert into a trusted container. SVG marker IDs are unique within a renderer instance. Keep mathematical plots in JSXGraph and semantic notation in MathJax; these are not bundled. See `docs/design-guidelines.md` and `docs/qa-integration.md`.
+Load `src/gallery-assets.js` then `src/diagrams.js` with script tags, then call `EducationalDiagrams.render('array','4,8,2',{title:'מערך',rtl:true})`. The function returns SVG markup; insert into a trusted container. SVG marker IDs are unique within a renderer instance. Keep mathematical plots in JSXGraph and semantic notation in MathJax; these are not bundled. See `docs/design-guidelines.md` and `docs/qa-integration.md`.
 
 ## QA
 Run `node tests/test.js`. GitHub Actions runs the same dependency-free unit tests on pushes and pull requests. These are smoke and input validation tests, not complete geometry, accessibility, print, or semantic certification. V1.0 GitHub Pages deployment succeeded. V1.1 adds a Chromium browser QA job; inspect Actions for current results. Visual and semantic review remain separate release gates.
@@ -26,6 +26,8 @@ Optional `controls` attribute adds fit/readable/zoom controls. The `mount()` API
 
 ## Gallery-style diagrams and charts
 
-Open [Gallery style](https://philiparad.github.io/Educational-Diagram-Design/examples/gallery-style/) from the studio. The **entity–relationship diagram** and **scatter chart** use the SVG layouts, colours, typefaces and visual conventions from the actual upstream gallery templates, with editable educational data, offline fonts, SVG download, and A4 landscape print. The core renderer, versioned bundles and existing lesson diagrams are unchanged.
+Open [Gallery style](https://philiparad.github.io/Educational-Diagram-Design/examples/gallery-style/) from the studio. The **entity–relationship diagram** and **scatter chart** use the SVG layouts, colours, typefaces and visual conventions from the actual upstream gallery templates, with editable educational data, offline fonts, SVG download, and A4 landscape print. As of 1.3.0, all 12 studio templates also use the gallery’s design language: dotted artboard, Geist typography, fine ink outlines, and selective coral accents. Their educational geometry and data are preserved; they are not pixel copies of unrelated gallery examples. The older bundles and existing documents pinned to them are unchanged.
 
 For repeatable authoring, start with the matching gallery template, retain its geometry and styles, and replace the example's data and accessible description. Recompute numeric scales and guide lines from the real data; never reuse illustration coordinates as measurements. This pilot supports the upstream four-entity layout and a bounded scatter plot; it does not auto-convert existing documents. Keep JSXGraph for interactive mathematical plots. See the [source and license notes](examples/gallery-style/SOURCES.md).
+
+**Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
