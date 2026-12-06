@@ -5,3 +5,5 @@ console.log(`${n} checks passed`);
 require('./visual-foundation.test.js');
 
 require('./visual-renderer.test.js');
+
+require('./math-components.test.js');
