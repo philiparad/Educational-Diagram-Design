@@ -86,7 +86,7 @@ function automata(d,o={}){
  function route(e,i,sign){const a=X(e.a),b=X(e.b),y=Y+sign*radius,rail=Y+sign*(radius+110+i*42),text=e.labels.join(', ');return '<path d="M'+a+' '+y+' V'+rail+' H'+b+' V'+(y+sign*5)+'" stroke="'+T.muted+'" fill="none" marker-end="url(#'+id+'-arrow)"/>'+label((a+b)/2,rail-8,text,14);}
  upper.forEach((e,i)=>s+=route(e,i,-1));lower.forEach((e,i)=>s+=route(e,i,1));
  for(const e of loops){const x=X(e.a),y=Y-radius;s+='<path d="M'+(x-18)+' '+(y+5)+' C'+(x-85)+' '+(y-95)+' '+(x+85)+' '+(y-95)+' '+(x+18)+' '+(y+5)+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>'+label(x,y-76,e.labels.join(', '),14);}
- states.forEach((name,i)=>{const x=X(i),active=o.activeId===i;s+='<circle cx="'+x+'" cy="'+Y+'" r="'+radius+'" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>';if(accept.includes(name))s+='<circle cx="'+x+'" cy="'+Y+'" r="'+(radius-6)+'" fill="none" stroke="'+T.ink+'"/>';s+=label(x,Y+5,name);});
+ states.forEach((name,i)=>{const x=X(i),active=o.activeId===i||o.activeIds?.includes(i);s+='<circle cx="'+x+'" cy="'+Y+'" r="'+radius+'" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>';if(accept.includes(name))s+='<circle cx="'+x+'" cy="'+Y+'" r="'+(radius-6)+'" fill="none" stroke="'+T.ink+'"/>';s+=label(x,Y+5,name);});
  return s;
  });
 }
@@ -110,7 +110,34 @@ function uml(d,o={}){
  return s;
  });
 }
-function render(type,data,o={}){if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+function flow(d,o={}){
+ const nodes=d?.nodes,edges=d?.edges;
+ if(!Array.isArray(nodes)||!nodes.length||nodes.length>24||!Array.isArray(edges)||edges.length>48)throw Error('Invalid flowchart');
+ const map=new Map();
+ for(const n of nodes){
+ if(!n||typeof n.id!=='string'||!n.id||map.has(n.id)||typeof n.label!=='string'||n.label.length>50||!['start','end','process','decision','io'].includes(n.kind)||!Number.isInteger(n.row)||n.row<0||n.row>24||!Number.isInteger(n.col)||n.col<0||n.col>8)throw Error('Invalid flowchart node');
+ if([...map.values()].some(v=>v.row===n.row&&v.col===n.col))throw Error('Overlapping flowchart positions');
+ map.set(n.id,n);
+ }
+ const w=Math.max(160,...nodes.map(n=>n.label.length*16+48)),h=76,dx=w+100,dy=160;
+ const X=n=>50+w/2+n.col*dx,Y=n=>60+n.row*dy;
+ const W=100+w+Math.max(...nodes.map(n=>n.col))*dx,H=120+Math.max(...nodes.map(n=>n.row))*dy;
+ for(const e of edges)if(!e||!map.has(e.from)||!map.has(e.to)||e.from===e.to||(e.label!==undefined&&(typeof e.label!=='string'||e.label.length>20)))throw Error('Invalid flowchart edge');
+ return frame(W,H,o.title||'Flowchart',id=>{
+ let s='';
+ for(const e of edges){const a=map.get(e.from),b=map.get(e.to),x=X(a),y=Y(a),xx=X(b),yy=Y(b);
+ if(a.row===b.row){const sign=Math.sign(xx-x);s+=line(x+sign*w/2,y,xx-sign*(w/2+5),yy,id);if(e.label)s+=label((x+xx)/2,y-10,e.label,14);}
+ else{const sign=Math.sign(yy-y),rail=y+sign*dy/2;s+='<path d="M'+x+' '+(y+sign*h/2)+' V'+rail+' H'+xx+' V'+(yy-sign*(h/2+5))+'" stroke="'+T.muted+'" fill="none" marker-end="url(#'+id+'-arrow)"/>';if(e.label)s+=label((x+xx)/2,rail-9,e.label,14);}
+ }
+ nodes.forEach((n,i)=>{const x=X(n),y=Y(n),active=o.activeId===i,fill=active?T.highlight:'white',stroke=active?T.active:T.ink;
+ if(n.kind==='decision')s+='<path d="M'+x+' '+(y-h/2)+' L'+(x+w/2)+' '+y+' L'+x+' '+(y+h/2)+' L'+(x-w/2)+' '+y+' Z" fill="'+fill+'" stroke="'+stroke+'"/>';
+ else if(n.kind==='io')s+='<path d="M'+(x-w/2+20)+' '+(y-h/2)+' H'+(x+w/2)+' L'+(x+w/2-20)+' '+(y+h/2)+' H'+(x-w/2)+' Z" fill="'+fill+'" stroke="'+stroke+'"/>';
+ else s+='<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(['start','end'].includes(n.kind)?38:5)+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+ s+=label(x,y+5,n.label);
+ });return s;
+ });
+}
+function render(type,data,o={}){if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);
