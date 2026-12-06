@@ -1,6 +1,6 @@
 # Educational Diagram Design V1.2 — Universal Educational Integration
 
-An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). No upstream code copied. No API keys, npm packages, or server required for the browser application.
+An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
 ## Run
 Open `index.html` in a browser. Choose a type, edit the supplied example, and click Render. Export SVG, PNG, standalone HTML, or use browser Print / PDF. Hebrew label direction is optional. English and Hebrew interface modes are available.
@@ -22,3 +22,10 @@ Load the versioned single-file browser bundle from `https://philiparad.github.io
 
 ### 1.2.1 patch
 Optional `controls` attribute adds fit/readable/zoom controls. The `mount()` API wraps diagrams in a responsive viewport by default and returns the SVG element. `raw:true` preserves unwrapped mounting for custom hosts. Print hides controls. Prior 1.2.0 bundle remains unchanged.
+
+
+## Gallery-style diagrams and charts
+
+Open [Gallery style](https://philiparad.github.io/Educational-Diagram-Design/examples/gallery-style/) from the studio. The **entity–relationship diagram** and **scatter chart** use the SVG layouts, colours, typefaces and visual conventions from the actual upstream gallery templates, with editable educational data, offline fonts, SVG download, and A4 landscape print. The core renderer, versioned bundles and existing lesson diagrams are unchanged.
+
+For repeatable authoring, start with the matching gallery template, retain its geometry and styles, and replace the example's data and accessible description. Recompute numeric scales and guide lines from the real data; never reuse illustration coordinates as measurements. This pilot supports the upstream four-entity layout and a bounded scatter plot; it does not auto-convert existing documents. Keep JSXGraph for interactive mathematical plots. See the [source and license notes](examples/gallery-style/SOURCES.md).

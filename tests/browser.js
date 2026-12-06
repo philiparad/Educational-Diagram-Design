@@ -47,4 +47,33 @@ await page.emulateMedia({media:'print'});assert.equal(await page.locator('label[
 await page.goto('file://'+process.cwd()+'/examples/integration.html');await page.locator('#array[data-ready="true"]').waitFor();assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
 assert.deepEqual(errors,[]);console.log('V1.2 integration QA passed');
 
+await page.setViewportSize({width:1200,height:900});
+await page.goto('http://127.0.0.1:8765/examples/gallery-style/');
+await page.locator('#stage svg').waitFor();
+await page.evaluate(()=>document.fonts.ready);
+assert.equal(await page.locator('#stage [data-slot="enrollment-name"]').textContent(),'Enrollment');
+assert.ok(await page.evaluate(()=>document.fonts.check('10px Geist Mono')));
+await page.locator('#stage svg').screenshot({path:'evidence/gallery-er.png'});
+await page.selectOption('#type','scatter');
+assert.equal(await page.locator('#stage [data-point]').count(),12);
+assert.ok(await page.locator('#stage [data-trend]').evaluate(e=>Number(e.getAttribute('y1'))>Number(e.getAttribute('y2'))));
+await page.locator('#stage svg').screenshot({path:'evidence/gallery-scatter.png'});
+await page.setViewportSize({width:375,height:812});
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.click('#fit');
+assert.ok(await page.locator('#stage').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+await page.locator('summary', {hasText:'Edit the example data'}).click();
+const edited=JSON.parse(await page.locator('#data').inputValue());
+edited.points=[[0,0],[20,100]];
+await page.fill('#data',JSON.stringify(edited));await page.click('#render');
+assert.equal(await page.locator('#stage [data-trend]').getAttribute('y2'),'40');
+edited.points=[[5,0],[25,100]];
+await page.fill('#data',JSON.stringify(edited));await page.click('#render');
+assert.ok((await page.locator('#error').textContent()).includes('ranges'));
+assert.equal(await page.locator('#stage [data-point]').count(),2);
+const galleryDownload=page.waitForEvent('download');await page.click('#save');
+await (await galleryDownload).saveAs('evidence/gallery-export.svg');
+assert.ok(fs.readFileSync('evidence/gallery-export.svg','utf8').includes('Copyright (c) 2025 Cathryn Lavery'));
+assert.deepEqual(errors,[]);console.log('Upstream gallery-style templates passed');
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
