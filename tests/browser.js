@@ -86,8 +86,8 @@ await page.emulateMedia({media:'screen'});
 await page.setViewportSize({width:1280,height:900});
 await page.goto('http://127.0.0.1:8765/examples/v2-gallery/');
 await page.locator('edu-visual[data-ready="true"]').last().waitFor();
-assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),10);
-for(const type of ['array','binary-tree','probability-tree','linked','queue','stack','recursion','automata','uml','flowchart']){
+assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),12);
+for(const type of ['array','binary-tree','probability-tree','linked','queue','stack','recursion','automata','uml','flowchart','scatter','bar-chart']){
  const el=page.locator('edu-visual[type="'+type+'"]');
  assert.equal(await el.locator('svg').getAttribute('data-edd-style'),'gallery');
  assert.equal(await el.locator('svg pattern').count(),1);
