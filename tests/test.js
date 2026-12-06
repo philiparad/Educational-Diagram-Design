@@ -3,3 +3,5 @@ check('RTL UML anchor',()=>assert.match(E.render('uml',E.defaults.uml,{rtl:true}
 console.log(`${n} checks passed`);
 
 require('./visual-foundation.test.js');
+
+require('./visual-renderer.test.js');
