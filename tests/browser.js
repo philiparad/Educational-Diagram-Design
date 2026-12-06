@@ -154,4 +154,32 @@ await page.pdf({path:'evidence/math-a4.pdf',preferCSSPageSize:true});
 assert.deepEqual(errors,[]);
 console.log('JSXGraph mathematical gallery browser QA passed');
 
+
+await page.emulateMedia({media:'screen'});
+await page.setViewportSize({width:1280,height:900});
+await page.goto('http://127.0.0.1:8765/examples/visual-studio/');
+await page.locator('#preview edu-visual[data-ready="true"]').waitFor();
+assert.equal(await page.locator('#templates button').count(),12);
+await page.fill('#search','binary-tree');
+assert.equal(await page.locator('#templates button').count(),1);
+await page.locator('#templates button').click();
+assert.match(await page.locator('#embed').inputValue(),/type="binary-tree"/);
+await page.fill('#data','{invalid');await page.click('#render');
+assert.equal(await page.locator('#svg').isDisabled(),true);
+await page.click('#reset');assert.equal(await page.locator('#svg').isEnabled(),true);
+await page.fill('#data','{"value":42}');await page.click('#render');
+assert.match(await page.locator('#preview svg').textContent(),/42/);
+for(const ext of ['svg','png','html']){
+ const pending=page.waitForEvent('download');await page.click('#'+ext);const dl=await pending;
+ assert.equal(dl.suggestedFilename(),'educational-visual.'+ext);
+ await dl.saveAs('evidence/studio.'+ext);assert.ok(fs.statSync('evidence/studio.'+ext).size>50);
+}
+await page.fill('#search','');
+await page.screenshot({path:'evidence/studio-desktop.png',fullPage:true});
+await page.setViewportSize({width:375,height:812});
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.screenshot({path:'evidence/studio-mobile.png',fullPage:true});
+assert.deepEqual(errors,[]);
+console.log('V2 Studio browser QA passed');
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
