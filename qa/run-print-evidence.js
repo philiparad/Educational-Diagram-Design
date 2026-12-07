@@ -4,6 +4,28 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const {chromium}=require('playwright');
+const {PNG}=require('pngjs');
+const mathjaxRoot=path.dirname(require.resolve('mathjax/package.json'));
+const mathjaxPrefix='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/';
+async function routeResource(route,origin,blocked){
+ const url=route.request().url();
+ if(url.startsWith(origin+'/')||url.startsWith('data:')||url.startsWith('blob:'))return route.continue();
+ if(url.startsWith(mathjaxPrefix)){
+  const rel=decodeURIComponent(new URL(url).pathname.split('/mathjax@3.2.2/')[1]||'');
+  const file=path.resolve(mathjaxRoot,rel);
+  if(file.startsWith(mathjaxRoot+path.sep)&&fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file,contentType:file.endsWith('.js')?'application/javascript':undefined});
+ }
+ blocked.push(url);return route.abort();
+}
+function inspectPage(file){
+ const png=PNG.sync.read(fs.readFileSync(file),{checkCRC:true});
+ let ink=0,minX=png.width,minY=png.height,maxX=-1,maxY=-1;
+ for(let y=0;y<png.height;y++)for(let x=0;x<png.width;x++){
+  const i=(y*png.width+x)*4;
+  if(png.data[i+3]>0&&Math.min(png.data[i],png.data[i+1],png.data[i+2])<180){ink++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
+ }
+ return {width:png.width,height:png.height,inkPixels:ink,inkRatio:ink/(png.width*png.height),nearBlank:ink<50,inkBounds:ink?{minX,minY,maxX,maxY}:null,edgeInk:ink>0&&(minX<3||minY<3||maxX>=png.width-3||maxY>=png.height-3)};
+}
 const {banks,sourceIds,hash}=require('./run-bank-inventory');
 async function run(base,out){
  fs.mkdirSync(out,{recursive:true});
@@ -21,9 +43,9 @@ async function run(base,out){
  for(const bank of banks)for(const mode of ['questions','solutions']){
   const context=await browser.newContext({viewport:{width:794,height:1123},deviceScaleFactor:1});
   const page=await context.newPage(),errors=[],blocked=[];
-  const entry={bank:bank.name,mode,status:'NEEDS_REVIEW',errors,limitations:['Native print control exercised with external resources blocked.','Page raster and semantic review remain mandatory.']};
+  const entry={bank:bank.name,mode,status:'NEEDS_REVIEW',errors,limitations:['Native print control exercised with pinned local MathJax; other external resources blocked.','Page raster and semantic review remain mandatory.']};
   try{
-   await context.route('**/*',route=>{const url=route.request().url();if(url.startsWith(origin+'/')||url.startsWith('data:')||url.startsWith('blob:'))return route.continue();blocked.push(url);return route.abort();});
+   await context.route('**/*',route=>routeResource(route,origin,blocked));
    await page.addInitScript(()=>{window.__eddPrintCalls=0;window.print=()=>{window.__eddPrintCalls++;};});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('dialog',d=>d.dismiss());
@@ -31,7 +53,7 @@ async function run(base,out){
    entry.sourceSha256=hash(source);entry.expectedQuestionCount=sourceIds(bank,source).length;
    await page.goto(origin+'/'+bank.path,{waitUntil:'domcontentloaded'});
    await page.locator(bank.root+' '+bank.cardSelector).first().waitFor();
-   await page.evaluate(()=>document.fonts.ready);
+   await page.evaluate(async()=>{if(window.MathJax?.startup?.promise)await window.MathJax.startup.promise;await document.fonts.ready;});
    const button=bank.name==='queue'?(mode==='questions'?'#print-questions':'#print-solutions'):(mode==='questions'?'#printQ':'#printS');
    await page.locator(button).click({timeout:10000});
    await page.waitForFunction(()=>window.__eddPrintCalls===1,{},{timeout:15000});
@@ -54,8 +76,10 @@ async function run(base,out){
    entry.pageSize=info.match(/^Page size:\s+(.+)$/m)?.[1]||null;
    if(!entry.pageCount||!entry.pageSize)throw Error('PDF page metadata unavailable');
    execFileSync('pdftoppm',['-png','-r','96',pdf,path.join(dir,'page')],{timeout:180000});
-   entry.pages=fs.readdirSync(dir).filter(n=>/^page-\d+\.png$/.test(n)).sort().map(n=>({file:n,sha256:hash(fs.readFileSync(path.join(dir,n)))}));
+   entry.pages=fs.readdirSync(dir).filter(n=>/^page-\d+\.png$/.test(n)).sort().map(n=>({file:n,sha256:hash(fs.readFileSync(path.join(dir,n))),...inspectPage(path.join(dir,n))}));
    if(entry.pages.length!==entry.pageCount)throw Error('PDF raster coverage mismatch');
+   entry.nearBlankPages=entry.pages.filter(p=>p.nearBlank).map(p=>p.file);
+   entry.edgeInkPages=entry.pages.filter(p=>p.edgeInk).map(p=>p.file);
    entry.status='CAPTURED_NEEDS_REVIEW';
    entry.a4=/595(?:\.\d+)?\s+x\s+84[12](?:\.\d+)?\s+pts/.test(entry.pageSize);
   }catch(e){entry.error=e.message;}
@@ -64,6 +88,7 @@ async function run(base,out){
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
  fs.writeFileSync(path.join(out,'print-report.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify(report.map(({pages,blockedExternalResources,...e})=>({...e,rasterPages:pages?.length??0,blockedCount:blockedExternalResources.length})),null,2));
- if(report.some(e=>e.status!=='CAPTURED_NEEDS_REVIEW'||!e.a4||e.errors.length||e.layout.cardCount!==e.expectedQuestionCount||e.layout.unrenderedMath||e.layout.codeDirectionWarnings))process.exitCode=1;
+ if(report.some(e=>e.status!=='CAPTURED_NEEDS_REVIEW'||!e.a4||e.errors.length||e.layout.cardCount!==e.expectedQuestionCount||e.layout.unrenderedMath||e.layout.codeDirectionWarnings||e.nearBlankPages.length||e.edgeInkPages.length))process.exitCode=1;
 }
+module.exports={inspectPage};
 if(require.main===module){if(!process.argv[2]||!process.argv[3])throw Error('Specify website checkout and evidence directory');run(path.resolve(process.argv[2]),path.resolve(process.argv[3])).catch(e=>{console.error(e);process.exitCode=1;});}
