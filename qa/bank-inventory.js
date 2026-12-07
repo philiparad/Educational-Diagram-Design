@@ -26,7 +26,9 @@ function collect(doc=document,options={}){
    const hidden=!!e.closest('[hidden]')||!!(detail&&!detail.open)||state==='hidden'||e.getClientRects().length===0;
    const role=solution||placement==='solution'||state==='hidden'||state==='revealed'?'solution':'question';
    const label=svg?.getAttribute('aria-label')||svg?.querySelector('title')?.textContent||e.querySelector('figcaption')?.textContent||e.getAttribute('aria-label')||e.getAttribute('alt')||e.getAttribute('title')||'';
-   result.push({questionId,ordinal:result.length+1,diagramId:figure?.dataset.diagramId||null,kind:e.localName,diagramKind:figure?.dataset.kind||null,placement,role,hidden,solutionState:state||null,gallery:(svg||e).getAttribute('data-edd-style')==='gallery',label,viewBox:svg?.getAttribute('viewBox')||null,markup:svg?.outerHTML||e.outerHTML});
+   const extractor=root.EducationalRenderedSemantics;
+   const semantic=extractor?(svg?extractor.extract(svg):extractor.complexityGrid(e,questionId)):{status:'UNAVAILABLE',model:null,errors:[]};
+   result.push({semanticStatus:semantic.status,semanticModel:semantic.model,semanticErrors:semantic.errors,questionId,ordinal:result.length+1,diagramId:figure?.dataset.diagramId||null,kind:e.localName,diagramKind:figure?.dataset.kind||null,placement,role,hidden,solutionState:state||null,gallery:(svg||e).getAttribute('data-edd-style')==='gallery',label,viewBox:svg?.getAttribute('viewBox')||null,markup:svg?.outerHTML||e.outerHTML});
   }
   return result;
  }
