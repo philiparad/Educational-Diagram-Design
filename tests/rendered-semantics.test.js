@@ -28,7 +28,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
    await renderSequence(kind,values);
    const got=await extract();assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));
    const ordered=values.map((_,i)=>String(i)),nodes=values.map((value,i)=>({id:String(i),value}));
-   const references=values.length?(kind==='queue'?{Head:'0',Tail:String(values.length-1)}:kind==='stack'?{Top:'0'}:{}):{};
+   const references=values.length?(kind==='queue'?{Head:'0',Tail:String(values.length-1)}:kind==='stack'?{Top:'0'}:kind==='linked'?{first:'0'}:{}):{};
    const edges=kind==='linked'?ordered.slice(1).map((to,i)=>({from:String(i),to,role:'next'})):[];
    assert.equal(compareModels({schema:1,kind,nodes,edges,references,ordered},got.model).status,'MODEL_MATCH');
   }
