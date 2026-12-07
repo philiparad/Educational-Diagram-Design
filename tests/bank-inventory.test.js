@@ -16,5 +16,17 @@ assert.throws(()=>sourceIds(rec,'<script id="bankData">{"questions":[{"id":"r1"}
  const b=await collect();assert.equal(b.records[1].hidden,false);
  await page.locator('[data-id="Q-2"]').evaluate(e=>e.dataset.id='Q-1');
  assert.deepEqual((await collect()).summary.duplicateQuestionIds,['Q-1']);
+ await page.setContent('<article data-id="cx-test"><img class="icon" alt=""><details class="solution"><summary>Answer</summary><div data-edd-style="gallery" aria-hidden="true"><span>✓</span></div><p>One operation</p></details></article>');
+ await page.addScriptTag({path:path.resolve(__dirname,'../qa/bank-inventory.js')});
+ const cx=()=>page.evaluate(()=>EducationalDiagramInventory.collect(document,{cardSelector:'article[data-id]'}));
+ const closed=await cx();
+ assert.equal(closed.records.length,1);
+ assert.equal(closed.records[0].kind,'div');
+ assert.equal(closed.records[0].role,'solution');
+ assert.equal(closed.records[0].gallery,true);
+ assert.equal(closed.records[0].hidden,true);
+ assert.equal(closed.ignored.filter(r=>r.reason==='decorative').length,1);
+ await page.locator('details').evaluate(e=>e.open=true);
+ assert.equal((await cx()).records[0].hidden,false);
  console.log('Bank inventory fixture passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
