@@ -471,6 +471,39 @@ function legacyRecursionCells(svg,kind,model){
  if(highlights.size!==labels.length)fail('CELL_HIGHLIGHT_SOURCE','Unknown highlighted cell');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:matrix?'matrix':'array',nodes,edges:[],ordered,labels:['rows:'+n,'columns:'+m,...labels]},errors};
 }
+/* Legacy recursion call trace: validate frame positions, direction and return visibility. */
+function legacyCallTrace(svg,model){
+ if(!svg?.matches('svg[data-edd-style="gallery"]')||!Array.isArray(model?.calls))return {status:'UNAVAILABLE',model:null,errors:[]};
+ const calls=model.calls,returns=model.returns_by_frame,show=Array.isArray(returns),n=calls.length,errors=[],nodes=[],edges=[],ordered=[],labels=[];
+ const fail=(code,detail)=>errors.push({code,detail});
+ if(!n||(!show&&returns!==null)||(show&&returns.length!==n))return {status:'FAIL',model:null,errors:[{code:'TRACE_SOURCE',detail:'Invalid call/return model'}]};
+ const direct=t=>[...svg.children].filter(e=>e.localName===t&&!e.hasAttribute('data-gg-artboard'));
+ const rects=direct('rect'),texts=direct('text'),lines=direct('line'),arrows=direct('polygon');
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const same=(e,a)=>!!e&&Object.entries(a).every(([k,v])=>typeof v==='number'?Math.abs(num(e,k)-v)<.01:e.getAttribute(k)===v);
+ const check=(list,a,code)=>{const found=list.filter(e=>same(e,a));if(found.length!==1)fail(code,JSON.stringify(a));return found[0];};
+ const label=(x,y,v)=>{const t=check(texts,{x,y},'TRACE_LABEL_POSITION');if(t?.textContent!==String(v))fail('TRACE_LABEL_VALUE',String(v));};
+ const cx=show?112:160,columns=show?2:1;
+ if(rects.length!==n*columns||texts.length!==(n+1)*columns||lines.length!==(n-1)*columns||arrows.length!==lines.length)fail('TRACE_ELEMENT_COUNT','Call/return visibility or count');
+ if(svg.getAttribute('viewBox')!=='0 0 320 '+(48+46*n))fail('TRACE_BOUNDS',svg.getAttribute('viewBox'));
+ label(cx,15,show?'CALL':'CALL ORDER');if(show)label(256,15,'RETURN');
+ function arrow(x,start,end,reverse){
+  const l=check(lines,{x1:x,y1:start,x2:x,y2:end},'TRACE_EDGE_DIRECTION');
+  if(reverse?l?.getAttribute('stroke-dasharray')!=='5 4':l?.hasAttribute('stroke-dasharray'))fail('TRACE_EDGE_STYLE',String(x));
+  const want=[x,end,x+(reverse?-3.5:3.5),end+(reverse?7:-7),x+(reverse?3.5:-3.5),end+(reverse?7:-7)];
+  const match=arrows.filter(p=>{const a=(p.getAttribute('points')||'').trim().split(/[ ,]+/).map(Number);return a.length===6&&a.every((v,i)=>Math.abs(v-want[i])<.01);});
+  if(match.length!==1)fail('TRACE_ARROWHEAD',x+','+end);
+ }
+ for(let i=0;i<n;i++){
+  const y=30+46*i,id=String(i),base=i===n-1;
+  check(rects,{x:cx-74,y,width:148,height:32,fill:base?'#f3e2da':'#ffffff',stroke:base?'#bf4520':'#4f5d75'},'TRACE_FRAME');
+  label(cx,y+16,calls[i]);nodes.push({id,value:calls[i]});ordered.push(id);
+  if(show){check(rects,{x:218,y,width:76,height:32},'TRACE_RETURN_FRAME');label(256,y+16,returns[i]);nodes.push({id:'return:'+id,value:returns[i]});edges.push({from:id,to:'return:'+id,role:'return-value'});}
+  if(!base){arrow(cx,y+32,y+46,false);edges.push({from:id,to:String(i+1),role:'call'});if(show){arrow(256,y+46,y+32,true);edges.push({from:'return:'+String(i+1),to:'return:'+id,role:'return'});}}
+ }
+ labels.push(show?'returns:visible':'returns:omitted');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'call-trace',nodes,edges,ordered,labels},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -521,5 +554,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells});
+root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);
