@@ -171,5 +171,29 @@ const {compareModels}=require('../qa/semantic-compare.js');
   const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
  }
  await renderProb();await page.locator('[data-prob-to="2"]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='PROB_DISCONNECTED'));
+ const gridCases=[
+ ['cx-ws-13',['111','111','111'],[3,3,3]],
+ ['cx-ws-18',['1111','0111','0011','0001'],[4,3,2,1]],
+ ['cx-ws-19',['00000','10000','11000','11100','11110'],[0,1,2,3,4]],
+ ['cx-ws-23',['01111','00111','00011','00001','00000'],[4,3,2,1,0]]
+ ];
+ const renderGrid=([id,rows,counts])=>page.evaluate(([rows,counts])=>{
+  const grid=document.createElement('div');grid.className='diagram';grid.dataset.eddStyle='gallery';grid.style.gridTemplateColumns='repeat('+rows.length+',32px)';
+  for(const bit of rows.join('')){const cell=document.createElement('span');cell.className=bit==='1'?'on':'';cell.textContent=bit==='1'?'✓':'·';grid.append(cell);}
+  const p=document.createElement('p');p.className='small';p.textContent='מספר הפעולות בכל שורה: '+counts.join(', ');document.querySelector('main').replaceChildren(grid,p);
+ },[rows,counts]);
+ const extractGrid=id=>page.evaluate(id=>EducationalRenderedSemantics.complexityGrid(document.querySelector('.diagram'),id),id);
+ for(const fixture of gridCases){
+  await renderGrid(fixture);const [id,rows,counts]=fixture,got=await extractGrid(id);
+  assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));
+  const nodes=rows.flatMap((row,i)=>[...row].map((v,j)=>({id:i+':'+j,value:v==='1'})));
+  assert.equal(compareModels({schema:1,kind:'complexity-grid',nodes,edges:[],ordered:nodes.map(n=>n.id),labels:['n:'+rows.length,...counts.map((c,i)=>'row:'+i+':'+c),'total:'+counts.reduce((a,b)=>a+b,0)]},got.model).status,'MODEL_MATCH');
+ }
+ const fixture=gridCases[1];
+ for(const [mutation,code] of [['size','GRID_SIZE'],['columns','GRID_COLUMNS'],['label','GRID_CELL_LABEL'],['predicate','GRID_PREDICATE'],['counts','GRID_ROW_COUNTS']]){
+  await renderGrid(fixture);await page.evaluate(m=>{const g=document.querySelector('.diagram'),c=g.firstElementChild;if(m==='size')c.remove();if(m==='columns')g.style.gridTemplateColumns='repeat(3,32px)';if(m==='label')c.textContent='?';if(m==='predicate'){c.classList.remove('on');c.textContent='·';}if(m==='counts')g.nextElementSibling.textContent='wrong';},mutation);
+  const bad=await extractGrid(fixture[0]);assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ assert.equal((await extractGrid('unknown')).status,'UNAVAILABLE');
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
