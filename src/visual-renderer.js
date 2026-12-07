@@ -50,22 +50,23 @@ function sequence(type,data,o={}){
 }
 function linked(data,o={}){
  const values=Array.isArray(data)?data:data?.values,refs=Array.isArray(data)?{first:0}:data?.references??{first:0};
- if(!Array.isArray(values)||values.length>60||values.some(v=>!['string','number','boolean'].includes(typeof v)||String(v).length>60)||!refs||typeof refs!=='object'||Array.isArray(refs))throw Error('Invalid linked list');
+ if(!Array.isArray(values)||values.length>60||values.some(v=>!['string','number','boolean'].includes(typeof v)||String(v).length>60||(typeof v==='number'&&!Number.isFinite(v)))||!refs||typeof refs!=='object'||Array.isArray(refs))throw Error('Invalid linked list');
  const entries=Object.entries(refs).filter(([k,i])=>!(values.length===0&&i===0&&k==='first'));
  if(entries.length>12||entries.some(([k,i])=>!k||k.length>32||!Number.isInteger(i)||i<0||i>=values.length))throw Error('Invalid named reference');
  const w=Math.max(80,...values.map(v=>Array.from(String(v)).length*16+28),...entries.map(([k])=>k.length*16+20)),total=w+36,gap=64;
  const X=i=>40+i*(total+gap),y=60+entries.length*32,W=Math.max(320,80+values.length*(total+gap)),H=y+100;
  return frame(W,H,o.title||'Linked list',id=>{
- let s='';if(!values.length)return label(W/2,H/2,'first = null');
+ let s='';if(!values.length)return label(W/2,H/2,'first = null').replace('<text ','<text data-semantic-empty="true" ');
  for(let i=0;i<values.length;i++){
  const x=X(i),active=i===o.activeId;
- s+='<rect x="'+x+'" y="'+y+'" width="'+total+'" height="48" rx="5" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+line(x+w,y,x+w,y+48)+label(x+w/2,y+29,values[i]);
- if(i<values.length-1){s+='<circle cx="'+(x+w+18)+'" cy="'+(y+24)+'" r="3"/>'+line(x+w+18,y+24,X(i+1)-5,y+24,id);}
- else{s+=label(x+w+18,y+29,'∅',16)+label(x+total/2,y+72,'next = null',14);}
+ s+='<g data-sequence-index="'+i+'" data-node-value="'+esc(JSON.stringify(values[i]))+'"><rect x="'+x+'" y="'+y+'" width="'+total+'" height="48" rx="5" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+line(x+w,y,x+w,y+48)+label(x+w/2,y+29,values[i]).replace('<text ','<text data-semantic-value="true" ');
+ if(i<values.length-1){s+='<circle cx="'+(x+w+18)+'" cy="'+(y+24)+'" r="3"/>'+line(x+w+18,y+24,X(i+1)-5,y+24,id).replace('<path ','<path data-sequence-from="'+i+'" data-sequence-to="'+(i+1)+'" ');}
+ else{s+=label(x+w+18,y+29,'∅',16)+label(x+total/2,y+72,'next = null',14).replace('<text ','<text data-semantic-null="true" ');}
+ s+='</g>';
  }
- entries.forEach(([name,i],j)=>{const x=X(i)+w/2,yy=24+j*32;s+=label(x,yy,name,14)+line(x,yy+5,x,y-5,id);});
+ entries.forEach(([name,i],j)=>{const x=X(i)+w/2,yy=24+j*32;s+='<g data-linked-reference="'+esc(name)+'" data-linked-target="'+i+'">'+label(x,yy,name,14)+line(x,yy+5,x,y-5,id)+'</g>';});
  return s;
- });
+ }).replace('<svg ','<svg data-semantic-kind="linked" data-sequence-length="'+values.length+'" ');
 }
 // Explicit node identity and grid placement allow converging, cyclic and null references.
 function linkedGraph(d,o={}){
