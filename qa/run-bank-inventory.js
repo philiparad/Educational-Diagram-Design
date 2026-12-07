@@ -5,13 +5,18 @@ const {chromium}=require('playwright');
 const banks=[
  {name:'complexity',path:'computers/complexity/Complexity_Questions_Bank.html',root:'#host',cardSelector:'article[data-id]',navigation:'hash',json:'bankData'},
  {name:'recursion',path:'computers/recursion/Recursion_Bank.html',root:'#questionHost',cardSelector:'article.card',navigation:'hash',json:'bankData'},
- {name:'queue',path:'computers/queue/Queue_Questions_Bank.html',root:'body',cardSelector:'.question-card',navigation:'all'},
+ {name:'queue',path:'computers/queue/Queue_Questions_Bank.html',root:'body',cardSelector:'.question-card',navigation:'all',identityAttribute:'data-id'},
  {name:'linked-list',path:'computers/LinkedList/Linked_List_Questions_Bank.html',root:'#results',cardSelector:'article.question',navigation:'all',json:'questionData'},
  {name:'binary-tree',path:'computers/binaryTrees/Binary_Tree_Bank.html',root:'#questionHost',cardSelector:'article.card',navigation:'hash',json:'bankData'}
 ];
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const sourceIds=(b,source)=>{
- if(!b.json)return null;
+ if(!b.json){
+  const tags=[...source.matchAll(/<div\b[^>]*\bclass="question-card"[^>]*>/g)];
+  const ids=tags.map(m=>m[0].match(/\bdata-id="([^"]+)"/)?.[1]);
+  if(!ids.length||ids.some(x=>!x)||new Set(ids).size!==ids.length)throw Error('Invalid Queue source identities');
+  return ids;
+ }
  const m=source.match(new RegExp('<script[^>]*id=["\\\']'+b.json+'["\\\'][^>]*>([\\s\\S]*?)</script>','i'));
  if(!m)throw Error('Missing source JSON: '+b.name);
  const data=JSON.parse(m[1]),q=Array.isArray(data)?data:data.questions;
@@ -37,10 +42,11 @@ async function run(base,out){
    await page.goto(origin+'/'+b.path,{waitUntil:'domcontentloaded'});
    await page.locator(b.root+' '+b.cardSelector).first().waitFor({timeout:15000});
    await page.addScriptTag({path:path.join(__dirname,'bank-inventory.js')});
-   const states=[],visited=new Set();
+   const states=[],visited=new Set(),identityErrors=[];
    async function snapshot(name,currentQuestionId){
-    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId});
+    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute});
     for(const q of data.questions)if(q.id)visited.add(q.id);
+    if(data.summary.missingQuestionIds||data.summary.duplicateQuestionIds.length)identityErrors.push({state:name,summary:data.summary});
     for(const d of [...data.records,...data.outside])d.markupSha256=hash(d.markup);
     states.push({state:name,...data});
    }
@@ -56,12 +62,12 @@ async function run(base,out){
     }
    }else{await setSolutions(false);await snapshot('collapsed');await setSolutions(true);await snapshot('expanded');}
    const missing=expected?expected.filter(id=>!visited.has(id)):[],unexpected=expected?[...visited].filter(id=>!expected.includes(id)):[];
-   const report={bank:b.name,sourcePath:b.path,sourceSha256:hash(source),expectedQuestionIds:expected,visitedQuestionIds:[...visited],missing,unexpected,errors,blockedExternalResources:[...new Set(blocked)],states,coverage:expected&&!missing.length&&!unexpected.length&&!errors.length?'PASS':'NEEDS_REVIEW',limitations:['Queue source identity reconciliation pending','Print, lazy content and non-details solution controls require separate coverage','External resources intentionally blocked; not visual certification']};
+   const report={bank:b.name,sourcePath:b.path,sourceSha256:hash(source),expectedQuestionIds:expected,visitedQuestionIds:[...visited],missing,unexpected,errors,identityErrors,blockedExternalResources:[...new Set(blocked)],states,coverage:expected&&!missing.length&&!unexpected.length&&!errors.length&&!identityErrors.length?'PASS':'NEEDS_REVIEW',limitations:['Print, lazy content and non-details solution controls require separate coverage','External resources intentionally blocked; not visual certification']};
    fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,errors});
   }catch(e){summary.push({bank:b.name,coverage:'FAIL',error:e.message});}finally{await context.close();}
  }
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
- fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));if(summary.some(s=>s.coverage==='FAIL'))process.exitCode=1;
+ fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));if(summary.some(s=>s.coverage!=='PASS'))process.exitCode=1;
 }
 module.exports={banks,sourceIds,hash};
 if(require.main===module){if(!process.argv[2]||!process.argv[3])throw Error('Specify local website checkout and output directory');run(path.resolve(process.argv[2]),path.resolve(process.argv[3])).catch(e=>{console.error(e);process.exitCode=1});}
