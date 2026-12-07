@@ -203,7 +203,33 @@ function bars(d,o={}){
  return s;
  });
 }
-function render(type,data,o={}){if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+function multiQueue(d,o={}){
+ const qs=d?.queues;
+ const scalar=v=>['string','number','boolean'].includes(typeof v)&&String(v).length<=40&&(typeof v!=='number'||Number.isFinite(v));
+ if(!Array.isArray(qs)||!qs.length||qs.length>8||qs.some(q=>!q||typeof q.name!=='string'||!q.name.trim()||q.name.length>24||!Array.isArray(q.values)||q.values.length>24||!q.values.every(scalar))||new Set(qs.map(q=>q.name)).size!==qs.length)throw Error('Invalid multiple queues');
+ const w=Math.max(64,...qs.flatMap(q=>q.values.map(v=>String(v).length*12+24))),left=Math.max(110,...qs.map(q=>q.name.length*12+30)),gap=28;
+ const W=Math.max(340,left+Math.max(1,...qs.map(q=>q.values.length))*(w+gap)+32),H=40+qs.length*124;
+ return frame(W,H,o.title||'Multiple queues',id=>qs.map((q,j)=>{
+ const y=70+j*124;let s='<g data-queue="'+esc(q.name)+'">'+label(left/2,y+5,q.name,15);
+ if(!q.values.length)s+='<rect x="'+left+'" y="'+(y-24)+'" width="'+Math.max(w,120)+'" height="48" rx="5" fill="white" stroke="'+T.muted+'" stroke-dasharray="5 4"/>'+label(left+Math.max(w,120)/2,y+5,'Empty',14);
+ else q.values.forEach((v,i)=>{const x=left+w/2+i*(w+gap);s+=node(x,y,w,48,v,i===0);if(i===0)s+=label(x,y-34,'Head',13);if(i===q.values.length-1)s+=label(x,y+45,'Tail',13);if(i<q.values.length-1)s+=line(x+w/2,y,x+w/2+gap-5,y,id);});
+ return s+'</g>';
+ }).join(''));
+}
+function traceTable(d,o={}){
+ // Worksheet data contains prompts and given cells only; no solution fields or answer computation.
+ const cols=d?.columns,rows=d?.rows;
+ const textOk=v=>typeof v==='string'&&v.length<=120&&!/[\r\n]/.test(v);
+ if(!d||Object.keys(d).some(k=>!['columns','rows'].includes(k))||!Array.isArray(cols)||cols.length<2||cols.length>8||!cols.every(c=>textOk(c)&&c.trim())||!Array.isArray(rows)||!rows.length||rows.length>40||rows.some(row=>!Array.isArray(row)||row.length!==cols.length||row.some(v=>v!==null&&!textOk(v))))throw Error('Invalid worksheet table');
+ const widths=cols.map((c,i)=>Math.max(130,c.length*10+30,...rows.map(row=>(row[i]?.length||0)*10+30))),W=32+widths.reduce((a,b)=>a+b,0),H=32+48*(rows.length+1);
+ return frame(W,H,o.title||'Operation tracing worksheet',()=>{
+ let s='',x=16;
+ cols.forEach((c,i)=>{const w=widths[i];s+='<rect x="'+x+'" y="16" width="'+w+'" height="48" fill="'+T.selected+'" stroke="'+T.muted+'"/>'+label(x+w/2,45,c,15);x+=w;});
+ rows.forEach((row,j)=>{let x=16;const y=64+j*48;row.forEach((v,i)=>{const w=widths[i];s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="48" fill="white" stroke="'+T.muted+'"/>';if(v===null)s+='<rect data-worksheet-blank="true" x="'+(x+12)+'" y="'+(y+10)+'" width="'+(w-24)+'" height="28" rx="3" fill="none" stroke="'+T.muted+'" stroke-dasharray="4 3"/>';else s+=label(x+w/2,y+29,v,15);x+=w;});});
+ return s;
+ });
+}
+function render(type,data,o={}){if(type==='multi-queue')return multiQueue(data,o);if(type==='trace-table')return traceTable(data,o);if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);
