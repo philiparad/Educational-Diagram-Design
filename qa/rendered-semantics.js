@@ -9,7 +9,7 @@ function sequence(svg,kind){
  const groups=[...svg.querySelectorAll('g[data-sequence-index]')];
  if(raw===null||!/^(0|[1-9][0-9]*)$/.test(raw)||!Number.isInteger(length)||length>60||groups.length!==length)fail('SEQUENCE_LENGTH',raw);
  const empty=svg.querySelectorAll('[data-semantic-empty]');
- if(length===0?(empty.length!==1||empty[0].textContent!=='∅'):empty.length!==0)fail('EMPTY_MISMATCH',kind);
+ if(length===0?(empty.length!==1||empty[0].textContent!==(kind==='linked'?'first = null':'∅')):empty.length!==0)fail('EMPTY_MISMATCH',kind);
  let last=-Infinity;
  for(const [i,g] of groups.entries()){
   const index=g.getAttribute('data-sequence-index'),id=String(i);
@@ -36,6 +36,13 @@ function sequence(svg,kind){
   const needsEdge=kind==='linked'&&i<length-1;
   if(paths.length!==(needsEdge?1:0)||paths.some(p=>p.localName!=='path'||p.getAttribute('data-sequence-from')!==id||p.getAttribute('data-sequence-to')!==String(i+1)||!p.getAttribute('marker-end')))fail('POINTER_MISMATCH',id);
   if(needsEdge)edges.push({from:id,to:String(i+1),role:'next'});
+ }
+ if(kind==='linked'){
+  for(const g of svg.querySelectorAll('[data-linked-reference]')){
+   const name=g.getAttribute('data-linked-reference'),target=g.getAttribute('data-linked-target');
+   if(!name||Object.hasOwn(references,name)||!ordered.includes(target)||g.querySelector('text')?.textContent!==name||g.querySelectorAll('path[marker-end]').length!==1)fail('REFERENCE_RENDER_MISMATCH',name);
+   else references[name]=target;
+  }
  }
  if(svg.querySelectorAll('[data-semantic-value]').length!==groups.length)fail('UNASSOCIATED_VALUE',kind);
  if(svg.querySelectorAll('[data-sequence-from],[data-sequence-to]').length!==edges.length)fail('UNASSOCIATED_POINTER',kind);
