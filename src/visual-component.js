@@ -25,8 +25,9 @@ class EduVisual extends HTMLElement{
  if(mode==='traversal'&&type==='binary-tree')trace=F.traversal(data,this.getAttribute('order')||'inorder');
  if(mode==='operations'&&['queue','stack'].includes(type))trace=F.operations(type,data,JSON.parse(this.getAttribute('operations')||'[]'));
  if(type==='automata'&&mode==='simulation')trace=F.simulateAutomaton(data,this.getAttribute('word')??'').steps;
+ if(type==='recursion-tree')trace=F.callTree(data).steps;
  if(type==='recursion'){trace=F.recursion(data.kind,data.n).steps;}
- if(trace){this.step=Math.max(0,Math.min(this.step,trace.length-1));opts.activeId=trace[this.step]?.id;opts.activeIds=trace[this.step]?.ids;displayData=trace[this.step]?.values??data;this.controls.hidden=false;this.prev.disabled=this.step===0;this.reset.disabled=this.step===0;this.next.disabled=this.step>=trace.length-1;this.status.textContent=trace.length?(this.step+1)+' / '+trace.length+' — '+trace[this.step].label:(he?'אין צעדים':'No steps');}
+ if(trace){this.step=Math.max(0,Math.min(this.step,trace.length-1));opts.step=this.step;opts.activeId=trace[this.step]?.id;opts.activeIds=trace[this.step]?.ids;displayData=trace[this.step]?.values??data;this.controls.hidden=false;this.prev.disabled=this.step===0;this.reset.disabled=this.step===0;this.next.disabled=this.step>=trace.length-1;this.status.textContent=trace.length?(this.step+1)+' / '+trace.length+' — '+trace[this.step].label:(he?'אין צעדים':'No steps');}
  const doc=new DOMParser().parseFromString(R.render(type,displayData,opts),'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('Invalid SVG');
  const svg=document.importNode(doc.documentElement,true);this.viewport.style.setProperty('--edd-width',Math.ceil(svg.viewBox.baseVal.width)+'px');this.viewport.replaceChildren(svg);this.removeAttribute('data-error');this.setAttribute('data-ready','true');
  }catch(e){this.removeAttribute('data-ready');this.setAttribute('data-error','true');this.controls.hidden=true;const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=e.message;this.viewport.replaceChildren(p);}
