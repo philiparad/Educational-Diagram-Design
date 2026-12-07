@@ -20,7 +20,7 @@ permissions:
 jobs:
   inventory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,6 +61,21 @@ jobs:
         run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
       - name: Verify captured visual baseline integrity
         run: node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/visual-baseline.json
+      - name: Capture independent desktop repeatability baseline
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+        run: |
+          mkdir -p evidence/bank-inventory/repeat
+          git -C website-source rev-parse HEAD > evidence/bank-inventory/repeat/website-commit.txt
+          cmp evidence/bank-inventory/website-commit.txt evidence/bank-inventory/repeat/website-commit.txt
+          node qa/run-bank-inventory.js website-source evidence/bank-inventory/repeat
+      - name: Compare independent desktop inventories
+        run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-semantic.json
+      - name: Compare independently captured desktop pixels
+        if: success() || failure()
+        run: |
+          test -f evidence/bank-inventory/repeat/summary.json
+          node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-visual.json evidence/bank-inventory/repeat-diffs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
