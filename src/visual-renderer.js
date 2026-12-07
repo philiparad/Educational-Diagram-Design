@@ -14,7 +14,12 @@ function node(x,y,w,h,s,active){return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" wi
 function line(x,y,X,Y,marker){return '<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+T.muted+'" fill="none"'+(marker?' marker-end="url(#'+marker+'-arrow)"':'')+'/>'}
 function tree(data,o={}){
  const g=F.tree(data);
- return frame(g.width,g.height,o.title||'Binary tree',()=>g.edges.map(e=>{const a=g.nodes[e.from],b=g.nodes[e.to];return line(a.x,a.y+24,b.x,b.y-24)}).join('')+g.nodes.map(n=>node(n.x,n.y,n.width,48,n.label,n.id===o.activeId)).join(''));
+ if(g.nodes.some(n=>!['string','number','boolean'].includes(typeof n.value)||(typeof n.value==='number'&&!Number.isFinite(n.value))))throw Error('Expected scalar tree values');
+ return frame(g.width,g.height,o.title||'Binary tree',()=>{
+  const edges=g.edges.map(e=>{const a=g.nodes[e.from],b=g.nodes[e.to];return line(a.x,a.y+24,b.x,b.y-24).replace('<path ','<path data-tree-from="'+e.from+'" data-tree-to="'+e.to+'" data-tree-side="'+e.side+'" ');}).join('');
+  const nodes=g.nodes.map(n=>'<g data-tree-id="'+n.id+'" data-node-value="'+esc(JSON.stringify(n.value))+'">'+node(n.x,n.y,n.width,48,n.label,n.id===o.activeId).replace('<text ','<text data-semantic-value="true" ')+'</g>').join('');
+  return edges+nodes;
+ }).replace('<svg ','<svg data-semantic-kind="binary-tree" data-tree-root="0" data-tree-size="'+g.nodes.length+'" ');
 }
 function probability(data,o={}){
  const g=F.probability(data);
