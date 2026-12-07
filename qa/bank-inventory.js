@@ -1,37 +1,40 @@
 /* Runtime diagram inventory, browser-side read-only snapshot. */
 (function(root){
 'use strict';
-function collect(doc=document){
- const cards=[...doc.querySelectorAll('article[data-question-id],article.question,[data-question-id]')].filter(e=>!e.parentElement?.closest('article[data-question-id],article.question,[data-question-id]'));
- const records=[],questions=[],outside=[];
- const selector='svg,edu-visual,edu-diagram,canvas,img';
+function collect(doc=document,options={}){
+ const scope=options.root?doc.querySelector(options.root):doc;
+ if(!scope)throw Error('Inventory root not found');
+ const cardSelector=options.cardSelector||'article[data-question-id],article.question,article[data-id],article.card,[data-question-id]';
+ const cards=[...scope.querySelectorAll(cardSelector)].filter(e=>!e.parentElement?.closest(cardSelector)&&!e.closest('#printHost,#printRoot,#printArea,.print-only')&&!e.id.startsWith('print-'));
+ const records=[],questions=[],outside=[],ignored=[];
+ const selector='figure[data-diagram-id],edu-visual,edu-diagram,[data-edd-style="gallery"],svg,canvas,img';
  function inspect(container,questionId){
-  const candidates=[...container.querySelectorAll(selector)].filter(e=>!e.parentElement?.closest('edu-visual,edu-diagram,svg,mjx-container,.MathJax'));
+  const candidates=[...container.querySelectorAll(selector)].filter(e=>!e.parentElement?.closest('figure[data-diagram-id],edu-visual,edu-diagram,svg,[data-edd-style="gallery"],mjx-container,.MathJax'));
   const result=[];
   for(const e of candidates){
-   if(e.closest('mjx-container,.MathJax'))continue;
    if(!questionId&&cards.some(c=>c.contains(e)))continue;
-   const svg=e.matches('svg')?e:e.shadowRoot?.querySelector('svg');
-   const detail=e.closest('details'),solution=e.closest('.solution,.solutionPrint,[data-solution],details.solution');
+   if(e.closest('#printHost,#printRoot,#printArea,.print-only'))continue;
+   if(e.closest('mjx-container,.MathJax'))continue;
+   if(e.matches('.library-icon,[aria-hidden="true"]')||e.closest('[aria-hidden="true"]')){ignored.push({questionId,kind:e.localName,reason:'decorative'});continue;}
+   const svg=e.matches('svg')?e:e.shadowRoot?.querySelector('svg')||e.querySelector('svg');
+   const detail=e.closest('details'),figure=e.closest('[data-diagram-id]'),placement=figure?.dataset.placement||e.dataset.placement||null;
+   const solution=e.closest('.solution,.solutionPrint,.solution-detail,[data-solution],details.solution');
    const state=e.getAttribute('data-solution-state');
    const hidden=!!e.closest('[hidden]')||!!(detail&&!detail.open)||state==='hidden'||e.getClientRects().length===0;
-   const role=solution||state==='hidden'||state==='revealed'?'solution':'question';
-   const kind=e.localName;
-   const label=svg?.getAttribute('aria-label')||svg?.querySelector('title')?.textContent||e.getAttribute('alt')||e.getAttribute('title')||'';
-   const box=svg?.getAttribute('viewBox')||null;
-   result.push({questionId,ordinal:result.length+1,kind,role,hidden,solutionState:state||null,gallery:svg?.getAttribute('data-edd-style')==='gallery',label,viewBox:box,markup:svg?.outerHTML||e.outerHTML});
+   const role=solution||placement==='solution'||state==='hidden'||state==='revealed'?'solution':'question';
+   const label=svg?.getAttribute('aria-label')||svg?.querySelector('title')?.textContent||e.querySelector('figcaption')?.textContent||e.getAttribute('aria-label')||e.getAttribute('alt')||e.getAttribute('title')||'';
+   result.push({questionId,ordinal:result.length+1,diagramId:figure?.dataset.diagramId||null,kind:e.localName,diagramKind:figure?.dataset.kind||null,placement,role,hidden,solutionState:state||null,gallery:(svg||e).getAttribute('data-edd-style')==='gallery',label,viewBox:svg?.getAttribute('viewBox')||null,markup:svg?.outerHTML||e.outerHTML});
   }
   return result;
  }
  for(const c of cards){
-  if(c.closest('#printRoot,#printArea,.print-only')||c.id.startsWith('print-'))continue;
-  const id=c.dataset.questionId||c.id||null;
+  const id=c.dataset.questionId||c.dataset.stableId||c.dataset.qid||c.dataset.id||options.currentQuestionId||c.id||null;
   questions.push({id,domId:c.id||null});
   records.push(...inspect(c,id));
  }
- outside.push(...inspect(doc,null));
+ outside.push(...inspect(scope,null));
  const ids=questions.map(q=>q.id),missing=ids.filter(x=>!x).length,duplicates=[...new Set(ids.filter((x,i)=>x&&ids.indexOf(x)!==i))];
- return {schema:1,url:doc.URL,questions,records,outside,summary:{questions:questions.length,questionDiagrams:records.filter(r=>r.role==='question').length,solutionDiagrams:records.filter(r=>r.role==='solution').length,hiddenDiagrams:records.filter(r=>r.hidden).length,unassigned:outside.length,missingQuestionIds:missing,duplicateQuestionIds:duplicates},limitations:['Snapshot only; caller must enumerate filters, pages, lazy rendering, revealed solutions and print states.','Role inference requires bank-specific verification; decorative SVG and images may be included.','No semantic or visual approval.']};
+ return {schema:2,url:doc.URL,questions,records,outside,ignored,summary:{questions:questions.length,questionDiagrams:records.filter(r=>r.role==='question').length,solutionDiagrams:records.filter(r=>r.role==='solution').length,hiddenDiagrams:records.filter(r=>r.hidden).length,unassigned:outside.length,missingQuestionIds:missing,duplicateQuestionIds:duplicates},limitations:['Snapshot only; caller must enumerate filters, pages, lazy rendering, revealed solutions and print states.','Role inference requires bank-specific verification; decorative SVG and images may be included.','No semantic or visual approval.']};
 }
 root.EducationalDiagramInventory=Object.freeze({collect});
 })(globalThis);
