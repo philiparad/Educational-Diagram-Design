@@ -66,6 +66,14 @@ async function run(base,out){
        if(d.hidden)throw Error('Diagram remains hidden in expanded state');
        const target=page.locator('[data-inventory-capture='+JSON.stringify(d.captureKey)+']');
        if(await target.count()!==1)throw Error('Nonunique capture locator');
+       // Wait for fonts and painted frames after hash navigation and details expansion.
+       // Keep strict pixel comparison; do not mask differences.
+       await target.scrollIntoViewIfNeeded({timeout:5000});
+       await target.evaluate(async e=>{
+        await document.fonts.ready;
+        await Promise.all(Array.from(e.querySelectorAll('img'),img=>img.decode().catch(()=>{})));
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+       });
        const box=await target.boundingBox();
        if(!box||box.width<=0||box.height<=0)throw Error('Empty capture bounds');
        entry.layout=await target.evaluate(e=>{const r=e.getBoundingClientRect(),width=document.documentElement.clientWidth;let clipping=[];for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p),b=p.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(s.overflowX)&&p.clientWidth>0&&(r.left<b.left+p.clientLeft-1||r.right>b.left+p.clientLeft+p.clientWidth+1))clipping.push({tag:p.localName,overflowX:s.overflowX,id:p.id||null});}return {viewportWidth:width,diagramWidth:r.width,viewportOverflow:r.width>width+1,documentOverflow:document.documentElement.scrollWidth>width+1,clippingAncestors:clipping};});
