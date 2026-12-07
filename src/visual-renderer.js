@@ -84,7 +84,7 @@ function linkedGraph(d,o={}){
  return frame(W,H,o.title||'Linked reference graph',id=>{
  let s='';
  // Named reference labels have separate rows. Explicit placement avoids duplicating shared nodes.
- names.forEach(([name,target],i)=>{const y=30+i*36;s+=label(80,y,name+(target===null?' = null':''),14);if(target!==null){const n=ids.get(target);s+='<path d="M130 '+(y-4)+' H'+(140+i*4)+' V'+(Y(n)+12)+' H'+(X(n)-5)+'" stroke="'+T.active+'" fill="none" marker-end="url(#'+id+'-arrow)"/>';}});
+ names.forEach(([name,target],i)=>{const y=30+i*36;s+='<g data-reference-name="'+esc(name)+'" data-reference-target="'+esc(JSON.stringify(target))+'">'+label(80,y,name+(target===null?' = null':''),14);if(target!==null){const n=ids.get(target);s+='<path d="M130 '+(y-4)+' H'+(140+i*4)+' V'+(Y(n)+12)+' H'+(X(n)-5)+'" stroke="'+T.active+'" fill="none" marker-end="url(#'+id+'-arrow)"/>';}s+='</g>';});
  for(const n of ns){
   const x=X(n),y=Y(n),sx=x+w+18,sy=y+24;
   if(n.next!==null){
@@ -94,10 +94,10 @@ function linkedGraph(d,o={}){
    else if(dest.col>n.col&&dest.row===n.row&&dest.col===n.col+1)path='M'+sx+' '+sy+' H'+(tx-5);
    else if(dest.col>n.col){const rail=x+total+32;path='M'+sx+' '+sy+' H'+rail+' V'+(ty+24)+' H'+(tx-5);}
    else {const rail=y+70;path='M'+sx+' '+sy+' H'+(x+total+24)+' V'+rail+' H'+(tx-25)+' V'+(ty+24)+' H'+(tx-5);}
-   s+='<path data-next-from="'+esc(n.id)+'" data-next-to="'+esc(n.next)+'" d="'+path+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>';
+   s+='<path data-next-from="'+esc(n.id)+'" data-next-to="'+esc(n.next)+'" data-edge-role="next" d="'+path+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>';
   }
  }
- for(const n of ns){const x=X(n),y=Y(n);s+='<g data-node-id="'+esc(n.id)+'"><rect x="'+x+'" y="'+y+'" width="'+total+'" height="48" rx="5" fill="'+(n.id===o.activeId?T.highlight:'white')+'" stroke="'+T.ink+'"/>'+line(x+w,y,x+w,y+48)+label(x+w/2,y+29,n.value)+label(x+w/2,y-8,n.id,13)+(n.next===null?label(x+w+18,y+29,'∅'):('<circle cx="'+(x+w+18)+'" cy="'+(y+24)+'" r="3"/>'))+'</g>';}
+ for(const n of ns){const x=X(n),y=Y(n);s+='<g data-node-id="'+esc(n.id)+'" data-node-value="'+esc(JSON.stringify(n.value))+'" data-node-next="'+esc(JSON.stringify(n.next))+'"><rect x="'+x+'" y="'+y+'" width="'+total+'" height="48" rx="5" fill="'+(n.id===o.activeId?T.highlight:'white')+'" stroke="'+T.ink+'"/>'+line(x+w,y,x+w,y+48)+label(x+w/2,y+29,n.value).replace('<text ','<text data-semantic-value="true" ')+label(x+w/2,y-8,n.id,13)+(n.next===null?label(x+w+18,y+29,'∅'):('<circle cx="'+(x+w+18)+'" cy="'+(y+24)+'" r="3"/>'))+'</g>';}
  if(!ns.length&&!names.length)s+=label(W/2,H/2,'∅');
  return s;
  });
