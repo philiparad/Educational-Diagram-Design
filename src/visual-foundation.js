@@ -9,7 +9,7 @@ function tree(data){
  if(n==null)return null;
  if(typeof n!=='object'||seen.has(n)||depth>30||nodes.length>=255||!Object.hasOwn(n,'value'))throw Error('Invalid or oversized tree');
  seen.add(n);const id=nodes.length,label=String(n.value);if(label.length>60)throw Error('Label too long');
- const p={id,label,depth,x:0,y:70+depth*100,width:Math.max(80,Array.from(label).length*16+28)};nodes.push(p);maxDepth=Math.max(maxDepth,depth);
+ const p={id,label,value:n.value,depth,x:0,y:70+depth*100,width:Math.max(80,Array.from(label).length*16+28)};nodes.push(p);maxDepth=Math.max(maxDepth,depth);
  if(parent!=null)edges.push({from:parent,to:id,side});
  walk(n.left,depth+1,id,'L');
  p.x=leaf+p.width/2;leaf+=p.width+tokens.gap;
