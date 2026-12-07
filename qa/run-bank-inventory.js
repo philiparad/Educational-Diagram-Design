@@ -52,7 +52,7 @@ async function run(base,out){
    const capture=process.env.EDD_CAPTURE_VISUAL==='1';
    if(capture)fs.mkdirSync(path.join(out,'screenshots',b.name),{recursive:true});
    async function snapshot(name,currentQuestionId){
-    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute,captureMarkers:capture&&name==='expanded',capturePrefix:b.name});
+    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute,captureMarkers:capture&&name==='expanded',capturePrefix:b.name,legacyLinked:b.name==='linked-list'});
     for(const q of data.questions)if(q.id)visited.add(q.id);
     if(data.summary.missingQuestionIds||data.summary.duplicateQuestionIds.length)identityErrors.push({state:name,summary:data.summary});
     for(const d of [...data.records,...data.outside])d.markupSha256=hash(d.markup);
