@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V2 Gallery — experimental</title>
 <style>body{margin:0;background:#fff;color:#2d3142;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #4f5d75;margin-bottom:24px}section{margin:24px 0;border:1px solid #d1d5db;border-radius:8px;padding:16px;break-inside:avoid}h1{font-size:26px}h2{font-size:19px}edu-visual{display:block}@page{size:A4;margin:15mm}@media print{main{padding:0}section{border:0;break-inside:avoid}}</style>
-<script defer src="../../dist/v2.0.0-alpha.2/educational-diagrams.js"></script></head>
+<script defer src="../../dist/v2.0.0-alpha.3/educational-diagrams.js"></script></head>
 <body><main><header><h1>Educational Visual System V2 — Gallery</h1><p>גרסת פיתוח — דוגמאות אינטראקטיביות</p></header>
 <section><h2>חיפוש במערך</h2><edu-visual type="array" data="[17,8,23,4,12]" mode="search" target="23" lang="he" title="חיפוש לינארי"></edu-visual></section>
 <section><h2>סריקת עץ בינארי</h2><edu-visual type="binary-tree" data='{"value":8,"left":{"value":4,"right":{"value":6}},"right":{"value":12,"left":{"value":10}}}' mode="traversal" order="inorder" lang="he" title="סריקה בסדר תוכי"></edu-visual></section>
@@ -16,4 +16,6 @@
 <section><h2>רגרסיה לינארית</h2><edu-visual type="scatter" lang="he" title="ציונים ושעות לימוד" data='{"points":[[55,2],[60,3],[65,2.5],[68,4],[70,3.5],[75,5],[80,4.5],[85,6],[90,5.5],[95,7]],"xLabel":"ציון במתמטיקה","yLabel":"שעות לימוד"}'></edu-visual></section>
 <section><h2>שכיחויות</h2><edu-visual type="bar-chart" lang="he" title="התפלגות שכיחויות" data='{"items":[{"label":"1","value":5},{"label":"2","value":12},{"label":"3","value":18},{"label":"4","value":9},{"label":"5","value":6}]}' active-id="2"></edu-visual></section>
 <section><h2>חוליה משותפת</h2><edu-visual type="linked-graph" lang="he" title="שתי הפניות לחוליה משותפת" data='{"nodes":[{"id":"A","value":12,"next":"C","row":0,"col":0},{"id":"B","value":7,"next":"C","row":1,"col":0},{"id":"C","value":9,"next":null,"row":0,"col":1}],"references":{"first":"A","second":"B"}}'></edu-visual></section>
+<section><h2>שני תורים</h2><edu-visual type="multi-queue" lang="he" title="שני תורים" data='{"queues":[{"name":"q","values":[2,4,6]},{"name":"temp","values":[]}]}'></edu-visual></section>
+<section><h2>טבלת מעקב לתלמיד</h2><edu-visual type="trace-table" lang="he" title="טבלת מעקב לתלמיד" data='{"columns":["Operation","Queue state","Return"],"rows":[["Head()",null,null],["Remove()",null,null],["Insert(6)",null,null],["Head()",null,null]]}'></edu-visual></section>
 </main></body></html>
