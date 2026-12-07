@@ -19,6 +19,34 @@ function baseline(report,state='expanded'){
  if(!report.states.some(s=>s.state===state))throw Error('Missing inventory state');
  return index;
 }
+// Explicit, independently authored semantic model; coordinates and styling are not semantic.
+function canonicalModel(m){
+ const scalar=v=>v===null||typeof v==='boolean'||typeof v==='string'||(typeof v==='number'&&Number.isFinite(v));
+ const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const id=v=>typeof v==='string'&&v.length>0&&v.length<=200;
+ const allowed=(o,keys)=>object(o)&&Object.keys(o).every(k=>keys.includes(k));
+ if(!allowed(m,['schema','kind','nodes','edges','references','ordered','labels'])||m.schema!==1||!id(m.kind)||!Array.isArray(m.nodes)||!Array.isArray(m.edges)||m.nodes.length>1000||m.edges.length>5000)throw Error('Invalid semantic model');
+ const nodes=m.nodes.map(n=>{
+  if(!allowed(n,['id','value','label'])||!id(n.id)||!Object.hasOwn(n,'value')||!scalar(n.value)||(Object.hasOwn(n,'label')&&typeof n.label!=='string'))throw Error('Invalid semantic node');
+  return [n.id,n.value,n.label??null];
+ });
+ const ids=new Set(nodes.map(n=>n[0]));if(ids.size!==nodes.length)throw Error('Duplicate semantic node ID');
+ const edges=m.edges.map(e=>{
+  if(!allowed(e,['from','to','role','label'])||!ids.has(e.from)||!ids.has(e.to)||!id(e.role)||(Object.hasOwn(e,'label')&&!scalar(e.label)))throw Error('Invalid semantic edge');
+  return [e.from,e.to,e.role,Object.hasOwn(e,'label')?e.label:null];
+ });
+ const refs=m.references??{};if(!object(refs)||Object.entries(refs).some(([k,v])=>!id(k)||(v!==null&&!ids.has(v))))throw Error('Invalid semantic reference');
+ const ordered=m.ordered??[];if(!Array.isArray(ordered)||ordered.some(v=>!ids.has(v))||new Set(ordered).size!==ordered.length)throw Error('Invalid semantic order');
+ const labels=m.labels??[];if(!Array.isArray(labels)||labels.some(v=>typeof v!=='string'))throw Error('Invalid semantic labels');
+ const sort=a=>a.sort((x,y)=>JSON.stringify(x)<JSON.stringify(y)?-1:JSON.stringify(x)>JSON.stringify(y)?1:0);
+ return {schema:1,kind:m.kind,nodes:sort(nodes),edges:sort(edges),references:sort(Object.entries(refs)),ordered:ordered.slice(),labels:labels.slice()};
+}
+function compareModels(a,b){
+ if(!a||!b)return {status:'UNAVAILABLE',changed:[]};
+ const x=canonicalModel(a),y=canonicalModel(b);
+ const changed=Object.keys(x).filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k]));
+ return {status:changed.length?'MODEL_MISMATCH':'MODEL_MATCH',changed,originalHash:digest(JSON.stringify(x)),candidateHash:digest(JSON.stringify(y))};
+}
 function compare(original,candidate,state='expanded'){
  if(original.bank!==candidate.bank)throw Error('Bank identity mismatch');
  const a=baseline(original,state),b=baseline(candidate,state),records=[];
@@ -27,10 +55,11 @@ function compare(original,candidate,state='expanded'){
   if(!y){records.push({key:id,status:'MISSING'});continue;}
   const changed=['kind','diagramKind','placement','label','gallery','viewBox','hidden','solutionState'].filter(k=>x[k]!==y[k]);
   const exact=x.markupSha256===y.markupSha256;
-  records.push({key:id,status:exact&&!changed.length?'EXACT_MATCH':'NEEDS_REVIEW',changed,originalHash:x.markupSha256,candidateHash:y.markupSha256});
+  const model=compareModels(x.semanticModel,y.semanticModel);
+  records.push({key:id,status:exact&&!changed.length&&model.status!=='MODEL_MISMATCH'?'EXACT_MATCH':'NEEDS_REVIEW',model,changed,originalHash:x.markupSha256,candidateHash:y.markupSha256});
  }
  for(const id of b.keys())if(!a.has(id))records.push({key:id,status:'ADDED'});
  const summary=Object.fromEntries(['EXACT_MATCH','NEEDS_REVIEW','MISSING','ADDED'].map(s=>[s,records.filter(r=>r.status===s).length]));
- return {bank:original.bank,state,summary,records,releaseStatus:'NEEDS_REVIEW',limitations:['Exact markup comparison only.','Changed markup requires explicit semantic evidence.','Ordinal fallback is not stable across insertion or reordering.','No automatic visual or educational approval.']};
+ return {bank:original.bank,state,summary,records,releaseStatus:'NEEDS_REVIEW',limitations:['Explicit model matches do not establish that the rendered diagram matches its declaration.','Changed markup requires explicit semantic evidence.','Ordinal fallback is not stable across insertion or reordering.','No automatic visual or educational approval.']};
 }
-module.exports={key,baseline,compare,digest};
+module.exports={key,baseline,compare,digest,canonicalModel,compareModels};
