@@ -15,7 +15,10 @@ function collect(doc=document,options={}){
    if(!questionId&&cards.some(c=>c.contains(e)))continue;
    if(e.closest('#printHost,#printRoot,#printArea,.print-only'))continue;
    if(e.closest('mjx-container,.MathJax'))continue;
-   if(e.matches('.library-icon,[aria-hidden="true"]')||e.closest('[aria-hidden="true"]')){ignored.push({questionId,kind:e.localName,reason:'decorative'});continue;}
+   // aria-hidden can intentionally accompany a meaningful visual with an adjacent text equivalent.
+   // Explicit Gallery and diagram metadata take precedence over generic decorative heuristics.
+   const explicit=e.matches('figure[data-diagram-id],edu-visual,edu-diagram,[data-edd-style="gallery"]');
+   if(!explicit&&(e.matches('.library-icon,img.icon,img[alt=""],[aria-hidden="true"]')||e.closest('[aria-hidden="true"]'))){ignored.push({questionId,kind:e.localName,reason:'decorative'});continue;}
    const svg=e.matches('svg')?e:e.shadowRoot?.querySelector('svg')||e.querySelector('svg');
    const detail=e.closest('details'),figure=e.closest('[data-diagram-id]'),placement=figure?.dataset.placement||e.dataset.placement||null;
    const solution=e.closest('.solution,.solutionPrint,.solution-detail,[data-solution],details.solution');
