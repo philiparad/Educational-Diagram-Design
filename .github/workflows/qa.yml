@@ -13,6 +13,7 @@ jobs:
       - run: node tests/test.js
       - run: node scripts/build-v2.js --check
       - run: node --check dist/v2.0.0-alpha.1/educational-diagrams.js
+      - run: node --check dist/v2.0.0-alpha.2/educational-diagrams.js
       - run: node --check dist/v1.2.0/educational-diagrams.js
       - run: node --check dist/v1.2.1/educational-diagrams.js
       - run: node --check qa/diagram-audit.js
