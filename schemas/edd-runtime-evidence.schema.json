@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDD runtime evidence v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sourceSha256",
+    "viewportWidth",
+    "captureState",
+    "expectedCount",
+    "expectedStaticCount",
+    "bundleSha256",
+    "count",
+    "visual_count",
+    "static_gallery",
+    "runtimeBundleVersion",
+    "findings",
+    "manualRequired",
+    "releaseStatus"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "viewportWidth": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "captureState": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedCount": {
+      "$ref": "#/$defs/nullableCount"
+    },
+    "expectedStaticCount": {
+      "$ref": "#/$defs/nullableCount"
+    },
+    "bundleSha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Expected approved distribution digest, not independent runtime byte attestation."
+    },
+    "count": {
+      "$ref": "#/$defs/count"
+    },
+    "visual_count": {
+      "$ref": "#/$defs/count"
+    },
+    "static_gallery": {
+      "$ref": "#/$defs/count"
+    },
+    "runtimeBundleVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "scope"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^EDD-"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "manualRequired": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "releaseStatus": {
+      "enum": [
+        "BLOCKED",
+        "NEEDS_REVIEW"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "findings": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "releaseStatus": {
+            "const": "BLOCKED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "findings": {
+            "maxItems": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "releaseStatus": {
+            "const": "NEEDS_REVIEW"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "visual_count": {
+            "minimum": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "releaseStatus": {
+            "const": "BLOCKED"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nullableCount": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  }
+}
