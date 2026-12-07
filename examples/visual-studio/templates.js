@@ -85,5 +85,6 @@ window.EducationalStudioTemplates = [
   },
   {"type":"linked-graph","title":"חוליה משותפת","lang":"he","data":"{\"nodes\":[{\"id\":\"A\",\"value\":12,\"next\":\"C\",\"row\":0,\"col\":0},{\"id\":\"B\",\"value\":7,\"next\":\"C\",\"row\":1,\"col\":0},{\"id\":\"C\",\"value\":9,\"next\":null,\"row\":0,\"col\":1}],\"references\":{\"first\":\"A\",\"second\":\"B\"}}"},
   {"type":"multi-queue","title":"שני תורים","lang":"he","data":"{\"queues\":[{\"name\":\"q\",\"values\":[2,4,6]},{\"name\":\"temp\",\"values\":[]}]}"},
-  {"type":"trace-table","title":"טבלת מעקב לתלמיד","lang":"he","data":"{\"columns\":[\"Operation\",\"Queue state\",\"Return\"],\"rows\":[[\"Head()\",null,null],[\"Remove()\",null,null],[\"Insert(6)\",null,null],[\"Head()\",null,null]]}"}
+  {"type":"trace-table","title":"טבלת מעקב לתלמיד","lang":"he","data":"{\"columns\":[\"Operation\",\"Queue state\",\"Return\"],\"rows\":[[\"Head()\",null,null],[\"Remove()\",null,null],[\"Insert(6)\",null,null],[\"Head()\",null,null]]}"},
+  {"type":"recursion-tree","lang":"he","title":"עץ קריאות רקורסיביות","data":"{\"call\":\"Fib(3)\",\"result\":2,\"children\":[{\"call\":\"Fib(2)\",\"result\":1,\"children\":[{\"call\":\"Fib(1)\",\"result\":1},{\"call\":\"Fib(0)\",\"result\":0}]},{\"call\":\"Fib(1)\",\"result\":1}]}"}
 ];
