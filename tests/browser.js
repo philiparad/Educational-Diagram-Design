@@ -60,7 +60,7 @@ assert.equal(await page.locator('#stage svg').getAttribute('data-edd-style'),'ga
 assert.ok(await page.evaluate(()=>document.fonts.check('10px Geist Mono')));
 await page.locator('#stage svg').screenshot({path:'evidence/gallery-er.png'});
 await page.selectOption('#type','scatter');
-assert.equal(await page.locator('#stage [data-point]').count(),13);
+assert.equal(await page.locator('#stage [data-point]').count(),12);
 assert.ok(await page.locator('#stage [data-trend]').evaluate(e=>Number(e.getAttribute('y1'))>Number(e.getAttribute('y2'))));
 await page.locator('#stage svg').screenshot({path:'evidence/gallery-scatter.png'});
 await page.setViewportSize({width:375,height:812});
@@ -86,7 +86,7 @@ await page.emulateMedia({media:'screen'});
 await page.setViewportSize({width:1280,height:900});
 await page.goto('http://127.0.0.1:8765/examples/v2-gallery/');
 await page.locator('edu-visual[data-ready="true"]').last().waitFor();
-assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),12);
+assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),13);
 for(const type of ['array','binary-tree','probability-tree','linked','queue','stack','recursion','automata','uml','flowchart','scatter','bar-chart','linked-graph']){
  const el=page.locator('edu-visual[type="'+type+'"]');
  assert.equal(await el.locator('svg').getAttribute('data-edd-style'),'gallery');
