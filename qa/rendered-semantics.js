@@ -286,6 +286,66 @@ function automata(svg){
  if(!/^(0|[1-9][0-9]*)$/.test(edgeCount||'')||Number(edgeCount)!==edges.length||edges.length>60)fail('TRANSITION_COUNT',edgeCount);
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'automata',nodes,edges,references,ordered,labels},errors};
 }
+function probabilityTree(svg){
+ const errors=[],nodes=[],edges=[],positions=new Map(),children=new Map(),parents=new Map(),labels=[];
+ const fail=(code,detail)=>errors.push({code,detail});
+ const root=svg.getAttribute('data-prob-root'),count=svg.getAttribute('data-prob-count');
+ const groups=[...svg.querySelectorAll('g[data-prob-id]')];
+ const numeric=(el,key)=>{const s=el.getAttribute(key);return s!==null&&s.trim()!==''?Number(s):NaN;};
+ const valid=p=>Number.isFinite(p)&&p>=0&&p<=1;
+ const near=(a,b)=>Math.abs(a-b)<=1e-9;
+ if(!/^[1-9][0-9]*$/.test(count||'')||Number(count)!==groups.length||groups.length>255)fail('PROB_COUNT',count);
+ for(const g of groups){
+  const id=g.getAttribute('data-prob-id'),label=g.getAttribute('data-prob-label'),weight=numeric(g,'data-path-probability'),terminal=g.getAttribute('data-prob-terminal');
+  if(!id||positions.has(id)){fail('PROB_ID',id);continue;}
+  const rect=g.querySelector('rect'),a=rect?['x','y','width','height'].map(k=>numeric(rect,k)):[];
+  if(a.length!==4||!a.every(Number.isFinite)||a[2]<=0||a[3]<=0){fail('PROB_NODE_GEOMETRY',id);continue;}
+  if(!valid(weight)||!['true','false'].includes(terminal))fail('PROB_NODE_METADATA',id);
+  const visible=g.querySelectorAll('[data-semantic-value]');
+  if(label===null||visible.length!==1||visible[0].textContent!==label)fail('PROB_EVENT_LABEL',id);
+  const terminalLabels=g.querySelectorAll('[data-terminal-probability]');
+  if(terminal==='true'?(terminalLabels.length!==1||terminalLabels[0].textContent!=='P = '+Number(weight.toPrecision(10))):terminalLabels.length!==0)fail('TERMINAL_LABEL_MISMATCH',id);
+  positions.set(id,{left:a[0],right:a[0]+a[2],y:a[1]+a[3]/2,weight,terminal:terminal==='true'});
+  nodes.push({id,value:label,label:terminal==='true'?'terminal':'event'});
+  labels.push(id+':'+weight);
+ }
+ if(!positions.has(root)||!near(positions.get(root)?.weight,1))fail('PROB_ROOT',root);
+ for(const g of svg.querySelectorAll('[data-prob-from],[data-prob-to],[data-branch-probability]')){
+  const from=g.getAttribute('data-prob-from'),to=g.getAttribute('data-prob-to'),p=numeric(g,'data-branch-probability'),a=positions.get(from),b=positions.get(to);
+  if(g.localName!=='g'||!a||!b||from===to){fail('PROB_EDGE',from+' → '+to);continue;}
+  if(!valid(p))fail('BRANCH_RANGE',from+' → '+to);
+  if(parents.has(to))fail('PROB_MULTIPLE_PARENTS',to);
+  parents.set(to,from);
+  if(!children.has(from))children.set(from,[]);
+  children.get(from).push({to,p});
+  const text=g.querySelectorAll('[data-branch-label]'),paths=g.querySelectorAll('path');
+  if(text.length!==1||text[0].textContent!==String(p))fail('BRANCH_LABEL_MISMATCH',to);
+  if(b.left<=a.right)fail('PROB_POSITION',to);
+  if(paths.length!==1)fail('PROB_EDGE_GEOMETRY',to);
+  else try{
+   const path=paths[0],length=path.getTotalLength(),s=path.getPointAtLength(0),e=path.getPointAtLength(length);
+   if(length<=0||Math.hypot(s.x-a.right,s.y-a.y)>.5||Math.hypot(e.x-b.left,e.y-b.y)>.5||path.hasAttribute('transform'))fail('PROB_EDGE_ENDPOINT',to);
+  }catch(e){fail('PROB_EDGE_GEOMETRY',to);}
+  edges.push({from,to,role:'branch',label:p});
+ }
+ if(parents.has(root)||edges.length!==positions.size-1)fail('PROB_STRUCTURE',root);
+ const seen=new Set();let terminalTotal=0;
+ function visit(id,weight){
+  if(seen.has(id)){fail('PROB_CYCLE',id);return;}
+  seen.add(id);
+  const n=positions.get(id);if(!n)return;
+  if(!near(n.weight,weight))fail('PATH_PROBABILITY_MISMATCH',id);
+  const kids=children.get(id)||[];
+  if(n.terminal!==(kids.length===0))fail('TERMINAL_STATE_MISMATCH',id);
+  if(!kids.length){terminalTotal+=weight;return;}
+  if(!near(kids.reduce((sum,k)=>sum+k.p,0),1))fail('BRANCH_SUM',id);
+  for(const k of kids)visit(k.to,weight*k.p);
+ }
+ if(positions.has(root))visit(root,1);
+ if(seen.size!==positions.size)fail('PROB_DISCONNECTED','Unreachable events');
+ if(!near(terminalTotal,1))fail('TERMINAL_SUM',String(terminalTotal));
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'probability-tree',nodes,edges,references:{root},labels},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -293,6 +353,7 @@ function extract(svg){
  if(kind==='multi-queue')return multiQueue(svg);
  if(kind==='recursion-tree')return recursionTree(svg);
  if(kind==='automata')return automata(svg);
+ if(kind==='probability-tree')return probabilityTree(svg);
  if(['array','queue','stack','linked'].includes(kind))return sequence(svg,kind);
  const nodes=[],edges=[],references=Object.create(null),errors=[];
  const fail=(code,detail)=>errors.push({code,detail});
