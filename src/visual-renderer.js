@@ -237,20 +237,20 @@ function traceTable(d,o={}){
  });
 }
 function recursionTree(data,o={}){
- const g=F.callTree(data),s=g.steps[o.step??g.steps.length-1];
+ const g=F.callTree(data),step=o.step??g.steps.length-1,s=g.steps[step];
  if(!s)throw Error('Invalid recursion step');
  const visited=new Set(s.visited),done=new Set(s.completed),sw=Math.max(220,...g.nodes.map(n=>n.width)),sx=g.width+24;
  return frame(g.width+sw+64,Math.max(g.height,100+s.stack.length*64),o.title||'Recursive call tree',()=>{
  let out='';
- for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to];if(visited.has(b.id))out+=line(a.x,a.y+28,b.x,b.y-28);}
- for(const n of g.nodes){if(!visited.has(n.id))continue;const active=n.id===s.id;
- out+='<g data-call-id="'+n.id+'" data-phase="'+(done.has(n.id)?'returned':active?'active':'visited')+'"><rect x="'+(n.x-n.width/2)+'" y="'+(n.y-28)+'" width="'+n.width+'" height="56" rx="5" fill="'+(active?T.highlight:done.has(n.id)?T.visited:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+label(n.x,n.y-4,n.call,15)+label(n.x,n.y+17,done.has(n.id)?'return '+String(n.result):'…',13)+'</g>';
+ for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to];if(visited.has(b.id))out+=line(a.x,a.y+28,b.x,b.y-28).replace('<path ','<path data-call-from="'+e.from+'" data-call-to="'+e.to+'" ');}
+ for(const n of g.nodes){if(!visited.has(n.id))continue;const active=n.id===s.id,returned=done.has(n.id);
+ out+='<g data-call-id="'+n.id+'" data-phase="'+(returned?'returned':active?'active':'visited')+'" data-call-label="'+esc(n.call)+'"'+(returned?' data-call-result="'+esc(JSON.stringify(n.result))+'"':'')+'><rect x="'+(n.x-n.width/2)+'" y="'+(n.y-28)+'" width="'+n.width+'" height="56" rx="5" fill="'+(active?T.highlight:returned?T.visited:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+label(n.x,n.y-4,n.call,15).replace('<text ','<text data-semantic-call="true" ')+label(n.x,n.y+17,returned?'return '+String(n.result):'…',13).replace('<text ','<text data-semantic-result="true" ')+'</g>';
  }
  out+=label(sx+sw/2,28,'Call stack',16);
- if(!s.stack.length)out+=label(sx+sw/2,75,'Empty',14);
- s.stack.forEach((id,i)=>{out+=node(sx+sw/2,65+i*64,sw,48,g.nodes[id].call,i===0);});
+ if(!s.stack.length)out+=label(sx+sw/2,75,'Empty',14).replace('<text ','<text data-stack-empty="true" ');
+ s.stack.forEach((id,i)=>{out+='<g data-stack-index="'+i+'" data-stack-call="'+id+'">'+node(sx+sw/2,65+i*64,sw,48,g.nodes[id].call,i===0).replace('<text ','<text data-stack-label="true" ')+'</g>';});
  return out;
- });
+ }).replace('<svg ','<svg data-semantic-kind="recursion-tree" data-recursion-step="'+step+'" data-recursion-phase="'+s.phase+'" data-recursion-active="'+(s.id??'')+'" data-call-count="'+visited.size+'" data-stack-length="'+s.stack.length+'" ');
 }
 function render(type,data,o={}){if(type==='recursion-tree')return recursionTree(data,o);if(type==='multi-queue')return multiQueue(data,o);if(type==='trace-table')return traceTable(data,o);if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
