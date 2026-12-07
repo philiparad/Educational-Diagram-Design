@@ -406,6 +406,44 @@ function legacyLinked(svg,expected){
  }else return {status:'UNAVAILABLE',model:null,errors:[]};
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:expected.shared?'linked-graph':'linked',nodes,edges,references,ordered},errors};
 }
+/* Recover binary tree topology from visible circle centers and line endpoints,
+ then compare to independent nested source tuples. */
+function legacyBinaryTree(svg,expected){
+ if(!svg?.matches('svg[data-edd-style="gallery"]')||!Array.isArray(expected))return {status:'UNAVAILABLE',model:null,errors:[]};
+ const errors=[],nodes=[],edges=[],ordered=[];
+ const fail=(code,detail)=>errors.push({code,detail});
+ const direct=t=>[...svg.children].filter(e=>e.localName===t);
+ const num=(e,k)=>e.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const circles=direct('circle'),texts=direct('text'),lines=direct('line'),points=new Map();
+ const near=(a,b)=>Math.abs(a-b)<.01;
+ for(const c of circles){
+  const x=num(c,'cx'),y=num(c,'cy'),r=num(c,'r'),key=x+','+y;
+  if(![x,y,r].every(Number.isFinite)||r<=0||points.has(key)){fail('TREE_NODE_GEOMETRY',key);continue;}
+  const labels=texts.filter(t=>near(num(t,'x'),x)&&Math.abs(num(t,'y')-y)<=r);
+  if(labels.length!==1)fail('TREE_NODE_LABEL',key);
+  points.set(key,{x,y,label:labels[0]?.textContent??'',children:{},parents:0});
+ }
+ if(texts.length!==circles.length)fail('TREE_LABEL_COUNT',String(texts.length));
+ for(const l of lines){
+  const a=points.get(num(l,'x1')+','+num(l,'y1')),b=points.get(num(l,'x2')+','+num(l,'y2'));
+  if(!a||!b||b.y<=a.y||b.x===a.x){fail('TREE_EDGE_GEOMETRY',l.outerHTML);continue;}
+  const side=b.x<a.x?'L':'R';
+  if(a.children[side]||++b.parents>1)fail('TREE_EDGE_MULTIPLICITY',side);
+  a.children[side]=b;
+ }
+ const roots=[...points.values()].filter(p=>!p.parents),visited=new Set();
+ if(roots.length!==1)fail('TREE_ROOT_COUNT',String(roots.length));
+ function visit(p,m,id,parent,side){
+  if(!p||!Array.isArray(m)||m.length!==3){if(p||m!==null)fail('TREE_STRUCTURE',id);return;}
+  if(visited.has(p)){fail('TREE_CYCLE',id);return;}visited.add(p);
+  if(p.label!==String(m[0]))fail('TREE_VALUE',id+': '+p.label);
+  nodes.push({id,value:m[0]});if(parent)edges.push({from:parent,to:id,role:side==='L'?'left':'right'});
+  visit(p.children.L,m[1],id+'L',id,'L');ordered.push(id);visit(p.children.R,m[2],id+'R',id,'R');
+ }
+ if(roots.length===1)visit(roots[0],expected,'root',null,null);
+ if(visited.size!==points.size||lines.length!==circles.length-1)fail('TREE_COVERAGE','unmatched nodes or edges');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'binary-tree',nodes,edges,references:{root:'root'},ordered},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -456,5 +494,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked});
+root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked,legacyBinaryTree});
 })(globalThis);
