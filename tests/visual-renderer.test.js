@@ -45,3 +45,14 @@ assert.match(R.render('scatter',{points:[[1,3],[2,5],[3,7]]}),/r = 1/);
 assert.match(R.render('bar-chart',{items:[{label:'A',value:0},{label:'B',value:5}]}),/data-edd-style="gallery"/);
 assert.throws(()=>R.render('bar-chart',{items:[{label:'A',value:-1}]}));
 assert.equal(M.options({axes:false}).point.size,0);assert.equal(M.options().point.size,2);assert.equal(M.options().text.useMathJax,true);assert.throws(()=>M.options({boundingbox:[5,5,-5,-5]}));
+
+const graph={nodes:[{id:'A',value:12,next:'C',row:0,col:0},{id:'B',value:7,next:'C',row:1,col:0},{id:'C',value:9,next:null,row:0,col:1}],references:{first:'A',second:'B',empty:null}};
+const gs=R.render('linked-graph',graph);
+assert.equal((gs.match(/data-node-id="C"/g)||[]).length,1);
+assert.match(gs,/data-next-from="A" data-next-to="C"/);
+assert.match(gs,/data-next-from="B" data-next-to="C"/);
+assert.match(gs,/empty = null/);
+assert.throws(()=>R.render('linked-graph',{...graph,nodes:[...graph.nodes,{...graph.nodes[0]}]}));
+assert.throws(()=>R.render('linked-graph',{...graph,references:{first:'missing'}}));
+assert.throws(()=>R.render('linked-graph',{nodes:[{id:'A',value:1,next:'missing',row:0,col:0}]}));
+assert.match(R.render('linked-graph',{nodes:[{id:'A',value:1,next:'A',row:0,col:0}]}),/data-next-from="A" data-next-to="A"/);
