@@ -1,0 +1,54 @@
+name: Question Bank Inventory
+on:
+  push:
+    branches: [v2-visual-system]
+    paths:
+      - 'qa/bank-inventory.js'
+      - 'qa/run-bank-inventory.js'
+      - 'tests/bank-inventory.test.js'
+      - '.github/workflows/bank-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p evidence/bank-inventory
+      - name: Inventory fixture regression
+        run: |
+          set -o pipefail
+          node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
+      - name: Checkout public website source
+        uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: main
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/complexity
+            computers/recursion
+            computers/queue
+            computers/LinkedList
+            computers/binaryTrees
+            icons
+      - name: Record source revision
+        run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
+      - name: Run all five bank inventories
+        run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bank-inventory-evidence
+          path: evidence/bank-inventory/
+          if-no-files-found: error
