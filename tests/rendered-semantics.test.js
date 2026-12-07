@@ -147,5 +147,29 @@ const {compareModels}=require('../qa/semantic-compare.js');
  }
  await renderAuto();await page.locator('[data-state-accept-ring]').first().evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='ACCEPT_RING_MISMATCH'));
  await renderAuto();await page.locator('[data-transition-from="q0"][data-transition-to="q1"] path').evaluate(e=>e.removeAttribute('marker-end'));assert.ok((await extract()).errors.some(e=>e.code==='TRANSITION_ARROW'));
+ const probData={label:'Start',children:[{label:'A',p:0.5,children:[{label:'B',p:0.75},{label:'not B',p:0.25}]},{label:'not A',p:0.5,children:[{label:'B',p:0},{label:'not B',p:1}]}]};
+ const renderProb=(data=probData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('probability-tree',d)},data);
+ await renderProb();const prob=await extract();assert.equal(prob.status,'EXTRACTED',JSON.stringify(prob.errors));
+ const expectedProb={schema:1,kind:'probability-tree',nodes:[{id:'0',value:'Start',label:'event'},{id:'1',value:'A',label:'event'},{id:'2',value:'B',label:'terminal'},{id:'3',value:'not B',label:'terminal'},{id:'4',value:'not A',label:'event'},{id:'5',value:'B',label:'terminal'},{id:'6',value:'not B',label:'terminal'}],edges:[{from:'0',to:'1',role:'branch',label:0.5},{from:'1',to:'2',role:'branch',label:0.75},{from:'1',to:'3',role:'branch',label:0.25},{from:'0',to:'4',role:'branch',label:0.5},{from:'4',to:'5',role:'branch',label:0},{from:'4',to:'6',role:'branch',label:1}],references:{root:'0'},labels:['0:1','1:0.5','2:0.375','3:0.125','4:0.5','5:0','6:0.5']};
+ assert.equal(compareModels(expectedProb,prob.model).status,'MODEL_MATCH');
+ await renderProb({label:'Certain'});const singleton=await extract();assert.equal(singleton.status,'EXTRACTED',JSON.stringify(singleton.errors));
+ assert.equal(compareModels({schema:1,kind:'probability-tree',nodes:[{id:'0',value:'Certain',label:'terminal'}],edges:[],references:{root:'0'},labels:['0:1']},singleton.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['svg','data-prob-count','8','PROB_COUNT'],
+ ['[data-prob-id="0"]','data-path-probability','0.9','PROB_ROOT'],
+ ['[data-prob-id="2"]','data-path-probability','0.4','PATH_PROBABILITY_MISMATCH'],
+ ['[data-prob-to="2"]','data-branch-probability','1.1','BRANCH_RANGE'],
+ ['[data-prob-to="2"]','data-branch-probability','0.5','BRANCH_SUM'],
+ ['[data-prob-to="2"]','data-branch-probability','0.5','TERMINAL_SUM'],
+ ['[data-prob-to="2"] [data-branch-label]','textContent','0.6','BRANCH_LABEL_MISMATCH'],
+ ['[data-prob-id="2"] [data-terminal-probability]','textContent','P = 0.9','TERMINAL_LABEL_MISMATCH'],
+ ['[data-prob-to="2"] path','d','M0 0 L10 10','PROB_EDGE_ENDPOINT'],
+ ['[data-prob-id="2"]','data-prob-terminal','false','TERMINAL_STATE_MISMATCH'],
+ ['[data-prob-id="2"] [data-semantic-value]','textContent','C','PROB_EVENT_LABEL']
+ ]){
+  await renderProb();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderProb();await page.locator('[data-prob-to="2"]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='PROB_DISCONNECTED'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
