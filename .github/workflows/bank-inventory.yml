@@ -4,6 +4,8 @@ on:
     branches: [v2-visual-system]
     paths:
       - 'qa/bank-inventory.js'
+      - 'qa/compare-visual-evidence.js'
+      - 'tests/visual-evidence.test.js'
       - 'qa/rendered-semantics.js'
       - 'tests/rendered-semantics.test.js'
       - 'qa/run-bank-inventory.js'
@@ -26,13 +28,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0
       - run: npx playwright install --with-deps chromium
       - run: mkdir -p evidence/bank-inventory
       - name: Inventory fixture regression
         run: |
           set -o pipefail
           node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
+      - name: Visual evidence regression
+        run: node tests/visual-evidence.test.js
       - name: Checkout public website source
         uses: actions/checkout@v4
         with:
@@ -55,6 +59,8 @@ jobs:
         run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
       - name: Validate inventory baseline integrity
         run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
+      - name: Verify captured visual baseline integrity
+        run: node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/visual-baseline.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
