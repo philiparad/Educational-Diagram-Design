@@ -211,5 +211,25 @@ const {compareModels}=require('../qa/semantic-compare.js');
  assert.equal(compareModels({schema:1,kind:'linked-graph',nodes:['A','B','C'].map(id=>({id,value:id,label:'illustrative identity'})),edges:[{from:'A',to:'C',role:'next'},{from:'B',to:'C',role:'next'}],references:{a:'A',b:'B'}},legacy.model).status,'MODEL_MATCH');
  await page.locator('main svg > path').first().evaluate(e=>e.setAttribute('d','M138 34 H230'));
  assert.ok((await extractLegacy({shared:true})).errors.some(e=>e.code==='SHARED_POINTERS'));
+ const treeMarkup='<svg data-edd-style="gallery" viewBox="0 0 280 160"><line x1="140" y1="25" x2="75" y2="78"/><line x1="140" y1="25" x2="205" y2="78"/><line x1="75" y1="78" x2="40" y2="131"/><circle cx="140" cy="25" r="16"/><text x="140" y="30">0</text><circle cx="75" cy="78" r="16"/><text x="75" y="83">1</text><circle cx="205" cy="78" r="16"/><text x="205" y="83">7</text><circle cx="40" cy="131" r="16"/><text x="40" y="136">7</text></svg>';
+ const treeTuple=[0,[1,[7,null,null],null],[7,null,null]];
+ const extractLegacyTree=()=>page.evaluate(m=>EducationalRenderedSemantics.legacyBinaryTree(document.querySelector('main svg'),m),treeTuple);
+ await mountLegacy(treeMarkup);
+ const legacyTree=await extractLegacyTree();
+ assert.equal(legacyTree.status,'EXTRACTED',JSON.stringify(legacyTree.errors));
+ assert.equal(compareModels({schema:1,kind:'binary-tree',nodes:[{id:'root',value:0},{id:'rootL',value:1},{id:'rootLL',value:7},{id:'rootR',value:7}],edges:[{from:'root',to:'rootL',role:'left'},{from:'rootL',to:'rootLL',role:'left'},{from:'root',to:'rootR',role:'right'}],references:{root:'root'},ordered:['rootLL','rootL','root','rootR']},legacyTree.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['text[x="40"]','textContent','8','TREE_VALUE'],
+ ['line[x1="75"]','x2','41','TREE_EDGE_GEOMETRY'],
+ ['line[x1="75"]','x1','140','TREE_EDGE_GEOMETRY'],
+ ['circle[cx="40"]','cx','75','TREE_EDGE_GEOMETRY'],
+ ['text[x="140"]','x','150','TREE_NODE_LABEL']
+ ]){
+  await mountLegacy(treeMarkup);await page.locator(selector).evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extractLegacyTree();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await mountLegacy(treeMarkup);await page.locator('main svg line').first().evaluate(e=>e.parentNode.append(e.cloneNode(true)));
+ assert.ok((await extractLegacyTree()).errors.some(e=>e.code==='TREE_EDGE_MULTIPLICITY'));
+ await mountLegacy(treeMarkup);await page.locator('line[x1="75"]').evaluate(e=>e.remove());assert.equal((await extractLegacyTree()).status,'FAIL');
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
