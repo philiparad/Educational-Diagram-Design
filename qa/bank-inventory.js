@@ -8,10 +8,12 @@ function collect(doc=document,options={}){
  const cards=[...scope.querySelectorAll(cardSelector)].filter(e=>!e.parentElement?.closest(cardSelector)&&!e.closest('#printHost,#printRoot,#printArea,.print-only')&&!e.id.startsWith('print-'));
  const records=[],questions=[],outside=[],ignored=[];
  const linkedSources=options.legacyLinked?new Map(JSON.parse(doc.querySelector('#questionData').textContent).map(q=>[q.id,[...q.diagrams.map(values=>({values})),...(q.sharedDiagram?[{shared:true}]:[])]])):null;
+ const treeSources=options.legacyTree?JSON.parse(doc.querySelector('#bankData').textContent).diagram_design.questions:null;
+ const treeExceptions={'bt-shoham-order-debug-D1':[0,[1,[7,null,null],null],[7,null,null]],'bt-acc-object-trace-D1':[4,[-3,[2,null,null],null],[6,null,[-1,null,null]]]};
  const selector='figure[data-diagram-id],edu-visual,edu-diagram,[data-edd-style="gallery"],svg,canvas,img';
  function inspect(container,questionId){
   const candidates=[...container.querySelectorAll(selector)].filter(e=>!e.parentElement?.closest('figure[data-diagram-id],edu-visual,edu-diagram,svg,[data-edd-style="gallery"],mjx-container,.MathJax'));
-  const result=[];let linkedIndex=0;
+  const result=[];let linkedIndex=0;const seenTrees=new Set();
   for(const e of candidates){
    if(!questionId&&cards.some(c=>c.contains(e)))continue;
    if(e.closest('#printHost,#printRoot,#printArea,.print-only'))continue;
@@ -34,9 +36,21 @@ function collect(doc=document,options={}){
     const expected=linkedSources.get(questionId)?.[linkedIndex++];
     semantic=expected&&extractor?extractor.legacyLinked(svg,expected):{status:'FAIL',model:null,errors:[{code:'LEGACY_LINKED_SOURCE_MISSING',detail:questionId}]};
    }
-   result.push({captureKey:options.captureMarkers?e.getAttribute('data-inventory-capture'):null,semanticStatus:semantic.status,semanticModel:semantic.model,semanticErrors:semantic.errors,questionId,ordinal:result.length+1,diagramId:figure?.dataset.diagramId||null,kind:e.localName,diagramKind:figure?.dataset.kind||null,placement,role,hidden,solutionState:state||null,gallery:(svg||e).getAttribute('data-edd-style')==='gallery',label,viewBox:svg?.getAttribute('viewBox')||null,markup:(svg||e).outerHTML.replace(/ data-inventory-capture="[^"]*"/g,'')});
+   let semanticProvenance=null;
+   if(treeSources&&questionId&&figure?.dataset.kind==='binary-tree'){
+    const id=figure.dataset.diagramId,source=(treeSources[questionId]||[]).find(d=>d.id===id);
+    if(!source||seenTrees.has(id)||source.placement!==placement||!svg||!extractor){semantic={status:'FAIL',model:null,errors:[{code:'LEGACY_TREE_SOURCE_MISMATCH',detail:id}]};}
+    else{
+     const model=source.model??treeExceptions[id];
+     semantic=extractor.legacyBinaryTree(svg,model);
+     semanticProvenance=source.model?'structured-source-model':treeExceptions[id]?'reconstructed-from-source-description-and-solution':null;
+    }
+    seenTrees.add(id);
+   }
+   result.push({semanticProvenance,captureKey:options.captureMarkers?e.getAttribute('data-inventory-capture'):null,semanticStatus:semantic.status,semanticModel:semantic.model,semanticErrors:semantic.errors,questionId,ordinal:result.length+1,diagramId:figure?.dataset.diagramId||null,kind:e.localName,diagramKind:figure?.dataset.kind||null,placement,role,hidden,solutionState:state||null,gallery:(svg||e).getAttribute('data-edd-style')==='gallery',label,viewBox:svg?.getAttribute('viewBox')||null,markup:(svg||e).outerHTML.replace(/ data-inventory-capture="[^"]*"/g,'')});
   }
   if(linkedSources&&questionId&&linkedIndex!==(linkedSources.get(questionId)?.length??-1))throw Error('Legacy linked diagram count mismatch: '+questionId);
+  if(treeSources&&questionId&&(treeSources[questionId]||[]).filter(d=>d.kind==='binary-tree').some(d=>!seenTrees.has(d.id)))throw Error('Legacy tree diagram missing: '+questionId);
   return result;
  }
  for(const c of cards){
