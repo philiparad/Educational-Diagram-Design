@@ -195,5 +195,21 @@ const {compareModels}=require('../qa/semantic-compare.js');
   const bad=await extractGrid(fixture[0]);assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
  }
  assert.equal((await extractGrid('unknown')).status,'UNAVAILABLE');
+ const legacyMarkup='<figure class="ll-visual"><svg data-edd-style="gallery" viewBox="0 0 312 88" aria-label="4 → 7 → null"><text x="12" y="16">head</text><path d="M30 20 V32 l-4 -5 m4 5 l4 -5"/><rect x="8" y="35" width="74" height="40"/><path d="M59 35 V75"/><text x="33" y="59">4</text><circle cx="71" cy="55" r="2.5"/><path d="M74 55 H110 l-6 -4 m6 4 l-6 4"/><rect x="112" y="35" width="74" height="40"/><path d="M163 35 V75"/><text x="137" y="59">7</text><circle cx="175" cy="55" r="2.5"/><path d="M178 55 H214 l-6 -4 m6 4 l-6 4"/><text x="216" y="59">null</text></svg></figure>';
+ const sharedMarkup='<figure class="ll-visual"><svg data-edd-style="gallery" viewBox="0 0 420 155"><g><rect x="70" y="15" width="68" height="38"/><rect x="70" y="100" width="68" height="38"/><rect x="230" y="57" width="68" height="38"/></g><path d="M138 34 H180 V76 H230 l-7 -5 m7 5 l-7 5 M138 119 H180 V76 M298 76 H350 l-7 -5 m7 5 l-7 5"/><g><text x="12" y="38">a</text><text x="12" y="123">b</text><text x="104" y="39">A</text><text x="104" y="124">B</text><text x="264" y="81">C</text><text x="355" y="81">null</text></g><path d="M25 34 H70 l-6 -4 m6 4 l-6 4 M25 119 H70 l-6 -4 m6 4 l-6 4"/></svg></figure>';
+ const mountLegacy=markup=>page.locator('main').evaluate((e,s)=>e.innerHTML=s,markup);
+ const extractLegacy=expected=>page.evaluate(e=>EducationalRenderedSemantics.legacyLinked(document.querySelector('main svg'),e),expected);
+ await mountLegacy(legacyMarkup);let legacy=await extractLegacy({values:['4','7']});
+ assert.equal(legacy.status,'EXTRACTED',JSON.stringify(legacy.errors));
+ assert.equal(compareModels({schema:1,kind:'linked',nodes:[{id:'0',value:'4'},{id:'1',value:'7'}],edges:[{from:'0',to:'1',role:'next'}],ordered:['0','1'],references:{head:'0'}},legacy.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [['text[x="33"]','textContent','8','CHAIN_NODE'],['path[d^="M74"]','d','M74 55 H90','CHAIN_POINTER'],['text[x="216"]','textContent','end','CHAIN_NULL']]){
+  await mountLegacy(legacyMarkup);await page.locator(selector).evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  assert.ok((await extractLegacy({values:['4','7']})).errors.some(e=>e.code===code));
+ }
+ await mountLegacy(sharedMarkup);legacy=await extractLegacy({shared:true});
+ assert.equal(legacy.status,'EXTRACTED',JSON.stringify(legacy.errors));
+ assert.equal(compareModels({schema:1,kind:'linked-graph',nodes:['A','B','C'].map(id=>({id,value:id,label:'illustrative identity'})),edges:[{from:'A',to:'C',role:'next'},{from:'B',to:'C',role:'next'}],references:{a:'A',b:'B'}},legacy.model).status,'MODEL_MATCH');
+ await page.locator('main svg > path').first().evaluate(e=>e.setAttribute('d','M138 34 H230'));
+ assert.ok((await extractLegacy({shared:true})).errors.some(e=>e.code==='SHARED_POINTERS'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
