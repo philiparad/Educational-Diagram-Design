@@ -369,6 +369,43 @@ function complexityGrid(grid,questionId){
  labels.push('n:'+n,...counts.map((c,i)=>'row:'+i+':'+c),'total:'+counts.reduce((a,b)=>a+b,0));
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'complexity-grid',nodes,edges:[],ordered,labels},errors};
 }
+/* Legacy Linked List adapter: independently compare visible geometry and labels
+ against the bank's original questionData, without trusting aria-label alone. */
+function legacyLinked(svg,expected){
+ if(!svg?.matches('figure.ll-visual > svg[data-edd-style="gallery"]')||!expected)return {status:'UNAVAILABLE',model:null,errors:[]};
+ const errors=[],nodes=[],edges=[],ordered=[],references={};
+ const fail=(code,detail)=>errors.push({code,detail});
+ const direct=tag=>[...svg.children].filter(e=>e.localName===tag&&!e.hasAttribute('data-gg-artboard'));
+ const attrs=(e,a)=>!!e&&Object.entries(a).every(([k,v])=>e.getAttribute(k)===String(v));
+ const text=(e,v,a)=>attrs(e,a)&&e.textContent===String(v);
+ if(expected.shared===true){
+  const groups=direct('g'),paths=direct('path');
+  if(groups.length!==2||paths.length!==2||svg.getAttribute('viewBox')!=='0 0 420 155')fail('SHARED_STRUCTURE','group/path count or bounds');
+  const rects=[...(groups[0]?.children||[])],labels=[...(groups[1]?.children||[])];
+  const positions=[[70,15],[70,100],[230,57]];
+  if(rects.length!==3||rects.some((e,i)=>e.localName!=='rect'||!attrs(e,{x:positions[i]?.[0],y:positions[i]?.[1],width:68,height:38})))fail('SHARED_NODES','geometry');
+  const wanted=[['a',12,38],['b',12,123],['A',104,39],['B',104,124],['C',264,81],['null',355,81]];
+  if(labels.length!==wanted.length||wanted.some(([v,x,y],i)=>!text(labels[i],v,{x,y})))fail('SHARED_LABELS','visible identities');
+  if(!attrs(paths[0],{d:'M138 34 H180 V76 H230 l-7 -5 m7 5 l-7 5 M138 119 H180 V76 M298 76 H350 l-7 -5 m7 5 l-7 5'})||!attrs(paths[1],{d:'M25 34 H70 l-6 -4 m6 4 l-6 4 M25 119 H70 l-6 -4 m6 4 l-6 4'}))fail('SHARED_POINTERS','path geometry');
+  for(const id of ['A','B','C'])nodes.push({id,value:id,label:'illustrative identity'});
+  edges.push({from:'A',to:'C',role:'next'},{from:'B',to:'C',role:'next'});
+  Object.assign(references,{a:'A',b:'B'});
+ }else if(Array.isArray(expected.values)){
+  const a=expected.values,n=a.length,rects=direct('rect'),labels=direct('text'),paths=direct('path'),dots=direct('circle');
+  if(svg.getAttribute('viewBox')!=='0 0 '+(104*n+104)+' 88'||rects.length!==n||labels.length!==n+2||paths.length!==2*n+1||dots.length!==n)fail('CHAIN_STRUCTURE','element count or bounds');
+  if(!text(labels[0],'head',{x:12,y:16})||!attrs(paths[0],{d:'M30 20 V32 l-4 -5 m4 5 l4 -5'}))fail('CHAIN_HEAD','head label or arrow');
+  if(!text(labels[n+1],'null',{x:8+n*104,y:59}))fail('CHAIN_NULL','terminal label');
+  if(svg.getAttribute('aria-label')!==a.join(' → ')+' → null')fail('CHAIN_DESCRIPTION','accessible sequence');
+  for(let j=0;j<n;j++){
+   const x=8+j*104,id=String(j),value=a[j];
+   if(!attrs(rects[j],{x,y:35,width:74,height:40})||!text(labels[j+1],value,{x:x+25,y:59})||!attrs(dots[j],{cx:x+63,cy:55,r:2.5}))fail('CHAIN_NODE',id);
+   if(!attrs(paths[2*j+1],{d:'M'+(x+51)+' 35 V75'})||!attrs(paths[2*j+2],{d:'M'+(x+66)+' 55 H'+(x+102)+' l-6 -4 m6 4 l-6 4'}))fail('CHAIN_POINTER',id);
+   nodes.push({id,value});ordered.push(id);if(j+1<n)edges.push({from:id,to:String(j+1),role:'next'});
+  }
+  references.head=n?'0':null;
+ }else return {status:'UNAVAILABLE',model:null,errors:[]};
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:expected.shared?'linked-graph':'linked',nodes,edges,references,ordered},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -419,5 +456,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid});
+root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked});
 })(globalThis);
