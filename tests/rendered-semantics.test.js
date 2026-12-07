@@ -67,5 +67,25 @@ const {compareModels}=require('../qa/semantic-compare.js');
  }
  await renderTree();await page.locator('[data-tree-to="2"]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='DISCONNECTED_TREE'));
  await renderTree();await page.locator('[data-tree-to="2"]').evaluate(e=>{const p=e.cloneNode(true);p.setAttribute('data-tree-from','3');e.parentNode.append(p)});assert.ok((await extract()).errors.some(e=>e.code==='MULTIPLE_PARENTS'));
+ const mqData={queues:[{name:'q',values:[2,'4',true]},{name:'temp',values:[]},{name:'out',values:[9]}]};
+ const renderMQ=()=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('multi-queue',d)},mqData);
+ const expectedMQ={schema:1,kind:'multi-queue',nodes:[{id:'q0:0',value:2},{id:'q0:1',value:'4'},{id:'q0:2',value:true},{id:'q2:0',value:9}],edges:[{from:'q0:0',to:'q0:1',role:'next'},{from:'q0:1',to:'q0:2',role:'next'}],references:{'q0:Head':'q0:0','q0:Tail':'q0:2','q1:Head':null,'q1:Tail':null,'q2:Head':'q2:0','q2:Tail':'q2:0'},ordered:['q0:0','q0:1','q0:2','q2:0'],labels:['q','temp','out']};
+ await renderMQ();const mq=await extract();assert.equal(mq.status,'EXTRACTED',JSON.stringify(mq.errors));assert.equal(compareModels(expectedMQ,mq.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['svg','data-queue-count','4','QUEUE_COUNT'],
+ ['[data-queue="temp"]','data-queue','q','QUEUE_ID'],
+ ['[data-queue="temp"] text[data-queue-label]','textContent','other','QUEUE_LABEL_MISMATCH'],
+ ['[data-queue="q"]','data-queue-length','2','QUEUE_LENGTH'],
+ ['[data-queue="q"] [data-sequence-index="1"]','data-sequence-index','0','SEQUENCE_ORDER'],
+ ['[data-queue="q"] [data-sequence-index="1"] rect','x','0','VISIBLE_ORDER_MISMATCH'],
+ ['[data-queue="q"] [data-sequence-index="0"] [data-semantic-value]','textContent','99','VISIBLE_VALUE_MISMATCH'],
+ ['[data-queue="q"] [data-semantic-reference="Head"]','textContent','Tail','REFERENCE_RENDER_MISMATCH'],
+ ['[data-queue="q"] [data-sequence-from="0"]','data-sequence-to','2','QUEUE_EDGE_MISMATCH'],
+ ['[data-queue="temp"] [data-semantic-empty]','textContent','Full','EMPTY_MISMATCH']
+ ]){
+  await renderMQ();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderMQ();await page.locator('[data-queue="q"] [data-sequence-index="0"]').evaluate(e=>document.querySelector('[data-queue="temp"]').append(e));assert.equal((await extract()).status,'FAIL');
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
