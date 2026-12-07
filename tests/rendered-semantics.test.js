@@ -48,5 +48,24 @@ const {compareModels}=require('../qa/semantic-compare.js');
   const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
  }
  await renderSequence('array',[]);await page.locator('[data-semantic-empty]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='EMPTY_MISMATCH'));
+ const treeData={value:8,left:{value:'3',right:{value:6}},right:{value:10,right:{value:14}}};
+ const renderTree=(data=treeData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('binary-tree',d)},data);
+ const expectedTree={schema:1,kind:'binary-tree',nodes:[{id:'0',value:8},{id:'1',value:'3'},{id:'2',value:6},{id:'3',value:10},{id:'4',value:14}],edges:[{from:'0',to:'1',role:'left'},{from:'1',to:'2',role:'right'},{from:'0',to:'3',role:'right'},{from:'3',to:'4',role:'right'}],references:{root:'0'},ordered:['1','2','0','3','4']};
+ await renderTree();let treeResult=await extract();assert.equal(treeResult.status,'EXTRACTED',JSON.stringify(treeResult.errors));assert.equal(compareModels(expectedTree,treeResult.model).status,'MODEL_MATCH');
+ await renderTree({value:true});treeResult=await extract();assert.equal(treeResult.status,'EXTRACTED',JSON.stringify(treeResult.errors));assert.equal(compareModels({schema:1,kind:'binary-tree',nodes:[{id:'0',value:true}],edges:[],references:{root:'0'},ordered:['0']},treeResult.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['svg','data-tree-root','1','TREE_STRUCTURE'],
+ ['svg','data-tree-size','6','TREE_SIZE'],
+ ['[data-tree-id="1"] text','textContent','9','VISIBLE_VALUE_MISMATCH'],
+ ['[data-tree-from="0"][data-tree-to="1"]','data-tree-side','R','TREE_POSITION_MISMATCH'],
+ ['[data-tree-from="0"][data-tree-to="1"]','d','M0 0 L10 10','EDGE_ENDPOINT_MISMATCH'],
+ ['[data-tree-from="0"][data-tree-to="1"]','data-tree-to','missing','INVALID_TREE_EDGE'],
+ ['[data-tree-id="2"]','data-tree-id','1','NODE_ID']
+ ]){
+  await renderTree();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderTree();await page.locator('[data-tree-to="2"]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='DISCONNECTED_TREE'));
+ await renderTree();await page.locator('[data-tree-to="2"]').evaluate(e=>{const p=e.cloneNode(true);p.setAttribute('data-tree-from','3');e.parentNode.append(p)});assert.ok((await extract()).errors.some(e=>e.code==='MULTIPLE_PARENTS'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
