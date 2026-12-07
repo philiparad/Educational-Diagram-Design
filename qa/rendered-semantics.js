@@ -2,8 +2,49 @@
  * Metadata and visible labels must agree; geometry remains a separate visual gate. */
 (function(root){
 'use strict';
+function sequence(svg,kind){
+ const errors=[],nodes=[],edges=[],references=Object.create(null),ordered=[];
+ const fail=(code,detail)=>errors.push({code,detail});
+ const raw=svg.getAttribute('data-sequence-length'),length=Number(raw);
+ const groups=[...svg.querySelectorAll('g[data-sequence-index]')];
+ if(raw===null||!/^(0|[1-9][0-9]*)$/.test(raw)||!Number.isInteger(length)||length>60||groups.length!==length)fail('SEQUENCE_LENGTH',raw);
+ const empty=svg.querySelectorAll('[data-semantic-empty]');
+ if(length===0?(empty.length!==1||empty[0].textContent!=='∅'):empty.length!==0)fail('EMPTY_MISMATCH',kind);
+ let last=-Infinity;
+ for(const [i,g] of groups.entries()){
+  const index=g.getAttribute('data-sequence-index'),id=String(i);
+  if(index!==id)fail('SEQUENCE_ORDER',index);
+  if(!g.hasAttribute('data-node-value')){fail('METADATA_MISSING',id);continue;}
+  try{
+   const value=JSON.parse(g.getAttribute('data-node-value'));
+   if(!['string','number','boolean'].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Invalid scalar');
+   const labels=g.querySelectorAll('text[data-semantic-value="true"]');
+   if(labels.length!==1||labels[0].textContent!==String(value))fail('VISIBLE_VALUE_MISMATCH',id);
+   const rect=g.querySelector('rect'),position=Number(rect?.getAttribute(kind==='stack'?'y':'x'));
+   if(!rect||!Number.isFinite(position)||position<=last)fail('VISIBLE_ORDER_MISMATCH',id);
+   last=position;nodes.push({id,value});ordered.push(id);
+  }catch(e){fail('INVALID_NODE_METADATA',id+': '+e.message);}
+  const indexes=g.querySelectorAll('[data-semantic-index]');
+  if(kind==='array'?(indexes.length!==1||indexes[0].textContent!=='['+i+']'):indexes.length!==0)fail('INDEX_LABEL_MISMATCH',id);
+  const expected=kind==='queue'?[...(i===0?['Head']:[]),...(i===length-1?['Tail']:[])]:kind==='stack'&&i===0?['Top']:[];
+  const refs=[...g.querySelectorAll('[data-semantic-reference]')];
+  if(refs.length!==expected.length||refs.some((e,j)=>e.getAttribute('data-semantic-reference')!==expected[j]||e.textContent!==expected[j]))fail('REFERENCE_RENDER_MISMATCH',id);
+  for(const name of expected)references[name]=id;
+  const nulls=g.querySelectorAll('[data-semantic-null]');
+  if(kind==='linked'&&i===length-1?(nulls.length!==1||nulls[0].textContent!=='next = null'):nulls.length!==0)fail('NULL_LABEL_MISMATCH',id);
+  const paths=[...g.querySelectorAll('[data-sequence-from],[data-sequence-to]')];
+  const needsEdge=kind==='linked'&&i<length-1;
+  if(paths.length!==(needsEdge?1:0)||paths.some(p=>p.localName!=='path'||p.getAttribute('data-sequence-from')!==id||p.getAttribute('data-sequence-to')!==String(i+1)||!p.getAttribute('marker-end')))fail('POINTER_MISMATCH',id);
+  if(needsEdge)edges.push({from:id,to:String(i+1),role:'next'});
+ }
+ if(svg.querySelectorAll('[data-semantic-value]').length!==groups.length)fail('UNASSOCIATED_VALUE',kind);
+ if(svg.querySelectorAll('[data-sequence-from],[data-sequence-to]').length!==edges.length)fail('UNASSOCIATED_POINTER',kind);
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind,nodes,edges,references,ordered},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
+ const kind=svg.getAttribute('data-semantic-kind');
+ if(['array','queue','stack','linked'].includes(kind))return sequence(svg,kind);
  const nodes=[],edges=[],references=Object.create(null),errors=[];
  const fail=(code,detail)=>errors.push({code,detail});
  const groups=[...svg.querySelectorAll('g[data-node-id]')];
