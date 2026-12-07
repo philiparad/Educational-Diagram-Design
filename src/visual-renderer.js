@@ -125,13 +125,14 @@ function automata(d,o={}){
  const upper=routed.filter(e=>e.a<e.b),lower=routed.filter(e=>e.a>e.b);
  const height=2*radius+250+(upper.length+lower.length)*42,Y=radius+125+upper.length*42,W=X(states.length-1)+radius+100;
  return frame(W,height,o.title||'Finite automaton',id=>{
- let s=line(X(states.indexOf(d.start))-radius-65,Y,X(states.indexOf(d.start))-radius-5,Y,id);
- function route(e,i,sign){const a=X(e.a),b=X(e.b),y=Y+sign*radius,rail=Y+sign*(radius+110+i*42),text=e.labels.join(', ');return '<path d="M'+a+' '+y+' V'+rail+' H'+b+' V'+(y+sign*5)+'" stroke="'+T.muted+'" fill="none" marker-end="url(#'+id+'-arrow)"/>'+label((a+b)/2,rail-8,text,14);}
+ let s=line(X(states.indexOf(d.start))-radius-65,Y,X(states.indexOf(d.start))-radius-5,Y,id).replace('<path ','<path data-automaton-start="'+esc(d.start)+'" ');
+ function transition(e,path,text){return '<g data-transition-from="'+esc(states[e.a])+'" data-transition-to="'+esc(states[e.b])+'" data-transition-labels="'+esc(JSON.stringify(e.labels))+'">'+path+text.replace('<text ','<text data-transition-label="true" ')+'</g>';}
+ function route(e,i,sign){const a=X(e.a),b=X(e.b),y=Y+sign*radius,rail=Y+sign*(radius+110+i*42),text=e.labels.join(', ');return transition(e,'<path d="M'+a+' '+y+' V'+rail+' H'+b+' V'+(y+sign*5)+'" stroke="'+T.muted+'" fill="none" marker-end="url(#'+id+'-arrow)"/>',label((a+b)/2,rail-8,text,14));}
  upper.forEach((e,i)=>s+=route(e,i,-1));lower.forEach((e,i)=>s+=route(e,i,1));
- for(const e of loops){const x=X(e.a),y=Y-radius;s+='<path d="M'+(x-18)+' '+(y+5)+' C'+(x-85)+' '+(y-95)+' '+(x+85)+' '+(y-95)+' '+(x+18)+' '+(y+5)+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>'+label(x,y-76,e.labels.join(', '),14);}
- states.forEach((name,i)=>{const x=X(i),active=o.activeId===i||o.activeIds?.includes(i);s+='<circle cx="'+x+'" cy="'+Y+'" r="'+radius+'" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>';if(accept.includes(name))s+='<circle cx="'+x+'" cy="'+Y+'" r="'+(radius-6)+'" fill="none" stroke="'+T.ink+'"/>';s+=label(x,Y+5,name);});
+ for(const e of loops){const x=X(e.a),y=Y-radius;s+=transition(e,'<path d="M'+(x-18)+' '+(y+5)+' C'+(x-85)+' '+(y-95)+' '+(x+85)+' '+(y-95)+' '+(x+18)+' '+(y+5)+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>',label(x,y-76,e.labels.join(', '),14));}
+ states.forEach((name,i)=>{const x=X(i),active=o.activeId===i||o.activeIds?.includes(i);s+='<g data-state-id="'+esc(name)+'" data-state-index="'+i+'" data-state-accept="'+accept.includes(name)+'" data-state-active="'+Boolean(active)+'"><circle data-state-boundary="true" cx="'+x+'" cy="'+Y+'" r="'+radius+'" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>';if(accept.includes(name))s+='<circle data-state-accept-ring="true" cx="'+x+'" cy="'+Y+'" r="'+(radius-6)+'" fill="none" stroke="'+T.ink+'"/>';s+=label(x,Y+5,name).replace('<text ','<text data-state-label="true" ')+'</g>';});
  return s;
- });
+ }).replace('<svg ','<svg data-semantic-kind="automata" data-state-count="'+states.length+'" data-transition-count="'+edges.length+'" ');
 }
 function uml(d,o={}){
  const classes=d?.classes,relations=d?.relations??[];
