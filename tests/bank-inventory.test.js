@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const {chromium}=require('playwright');
+const {banks,sourceIds}=require('../qa/run-bank-inventory.js');
+const queue=banks.find(b=>b.name==='queue'),rec=banks.find(b=>b.name==='recursion');
+assert.deepEqual(sourceIds(queue,'<div class="question-card" data-id="Q-1"></div><div class="question-card" data-id="Q-2"></div>'),['Q-1','Q-2']);
+assert.throws(()=>sourceIds(queue,'<div class="question-card" data-id="Q-1"></div><div class="question-card" data-id="Q-1"></div>'));
+assert.deepEqual(sourceIds(rec,'<script id="bankData" type="application/json">{"questions":[{"id":"r1"}]}</script>'),['r1']);
+assert.throws(()=>sourceIds(rec,'<script id="bankData">{"questions":[{"id":"r1"},{"id":"r1"}]}</script>'));
+(async()=>{const browser=await chromium.launch();try{
+ const page=await browser.newPage();
+ await page.setContent('<main id="host"><div class="question-card" data-id="Q-1" data-stable-id="stable-1"><figure data-diagram-id="d1" data-kind="queue" data-placement="question"><svg data-edd-style="gallery" viewBox="0 0 100 100" aria-label="Queue"></svg></figure><details class="solution"><summary>Solution</summary><div data-edd-style="gallery">Trace</div></details><img class="library-icon" alt=""><mjx-container><svg></svg></mjx-container></div><div class="question-card" data-id="Q-2"></div><div id="printHost"><div class="question-card" data-id="Q-1"><svg></svg></div></div></main>');
+ await page.addScriptTag({path:path.resolve(__dirname,'../qa/bank-inventory.js')});
+ const collect=()=>page.evaluate(()=>EducationalDiagramInventory.collect(document,{root:'#host',cardSelector:'.question-card',identityAttribute:'data-id'}));
+ const a=await collect();assert.deepEqual(a.questions.map(q=>q.id),['Q-1','Q-2']);assert.equal(a.records.length,2);assert.equal(a.records[0].diagramId,'d1');assert.equal(a.records[1].role,'solution');assert.equal(a.records[1].hidden,true);assert.equal(a.outside.length,0);
+ await page.locator('details').evaluate(e=>e.open=true);
+ const b=await collect();assert.equal(b.records[1].hidden,false);
+ await page.locator('[data-id="Q-2"]').evaluate(e=>e.dataset.id='Q-1');
+ assert.deepEqual((await collect()).summary.duplicateQuestionIds,['Q-1']);
+ console.log('Bank inventory fixture passed');
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
