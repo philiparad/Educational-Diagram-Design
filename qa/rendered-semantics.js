@@ -48,9 +48,67 @@ function sequence(svg,kind){
  if(svg.querySelectorAll('[data-sequence-from],[data-sequence-to]').length!==edges.length)fail('UNASSOCIATED_POINTER',kind);
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind,nodes,edges,references,ordered},errors};
 }
+function binaryTree(svg){
+ const errors=[],nodes=[],edges=[],positions=new Map(),children=new Map(),parents=new Map();
+ const fail=(code,detail)=>errors.push({code,detail});
+ const root=svg.getAttribute('data-tree-root'),size=svg.getAttribute('data-tree-size');
+ const groups=[...svg.querySelectorAll('g[data-tree-id]')];
+ if(!/^[1-9][0-9]*$/.test(size||'')||Number(size)!==groups.length||groups.length>255)fail('TREE_SIZE',size);
+ for(const g of groups){
+  const id=g.getAttribute('data-tree-id');
+  if(!id||positions.has(id)){fail('NODE_ID',id);continue;}
+  const rect=g.querySelector('rect'),labels=g.querySelectorAll('text[data-semantic-value="true"]');
+  const a=rect?['x','y','width','height'].map(k=>rect.hasAttribute(k)?Number(rect.getAttribute(k)):NaN):[];
+  if(a.length!==4||!a.every(Number.isFinite)||a[2]<=0||a[3]<=0){fail('NODE_GEOMETRY',id);continue;}
+  positions.set(id,{x:a[0]+a[2]/2,y:a[1],bottom:a[1]+a[3]});
+  try{
+   if(!g.hasAttribute('data-node-value'))throw Error('Missing value');
+   const value=JSON.parse(g.getAttribute('data-node-value'));
+   if(!['string','number','boolean'].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Invalid scalar');
+   nodes.push({id,value});
+   if(labels.length!==1||labels[0].textContent!==String(value))fail('VISIBLE_VALUE_MISMATCH',id);
+  }catch(e){fail('INVALID_NODE_METADATA',id);}
+ }
+ if(!positions.has(root))fail('TREE_ROOT',root);
+ if(svg.querySelectorAll('[data-semantic-value]').length!==groups.length)fail('UNASSOCIATED_VALUE','binary-tree');
+ for(const p of svg.querySelectorAll('[data-tree-from],[data-tree-to],[data-tree-side]')){
+  const from=p.getAttribute('data-tree-from'),to=p.getAttribute('data-tree-to'),side=p.getAttribute('data-tree-side');
+  const a=positions.get(from),b=positions.get(to);
+  if(p.localName!=='path'||!a||!b||from===to||!['L','R'].includes(side)){fail('INVALID_TREE_EDGE',from+' → '+to);continue;}
+  if(!children.has(from))children.set(from,new Map());
+  const map=children.get(from);
+  if(map.has(side))fail('DUPLICATE_CHILD_SIDE',from+':'+side);
+  map.set(side,to);
+  if(parents.has(to))fail('MULTIPLE_PARENTS',to);
+  parents.set(to,from);
+  if(b.y<=a.bottom||(side==='L'?b.x>=a.x:b.x<=a.x))fail('TREE_POSITION_MISMATCH',from+' → '+to);
+  try{
+   const length=p.getTotalLength(),start=p.getPointAtLength(0),end=p.getPointAtLength(length);
+   if(length<=0||Math.hypot(start.x-a.x,start.y-a.bottom)>.5||Math.hypot(end.x-b.x,end.y-b.y)>.5||p.hasAttribute('transform'))fail('EDGE_ENDPOINT_MISMATCH',from+' → '+to);
+  }catch(e){fail('EDGE_GEOMETRY',from+' → '+to);}
+  edges.push({from,to,role:side==='L'?'left':'right'});
+ }
+ if(parents.has(root)||edges.length!==groups.length-1)fail('TREE_STRUCTURE','Root or edge count');
+ for(const id of positions.keys())if(id!==root&&!parents.has(id))fail('MISSING_PARENT',id);
+ const seen=new Set(),active=new Set(),ordered=[];
+ function visit(id){
+  if(active.has(id)||seen.has(id)){fail('TREE_CYCLE_OR_REUSE',id);return;}
+  if(!positions.has(id))return;
+  active.add(id);seen.add(id);
+  const c=children.get(id);
+  if(c?.has('L'))visit(c.get('L'));
+  ordered.push(id);
+  if(c?.has('R'))visit(c.get('R'));
+  active.delete(id);
+ }
+ if(positions.has(root))visit(root);
+ if(seen.size!==positions.size)fail('DISCONNECTED_TREE','Unreachable nodes');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'binary-tree',nodes,edges,references:{root},ordered},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
+ if(kind==='binary-tree')return binaryTree(svg);
  if(['array','queue','stack','linked'].includes(kind))return sequence(svg,kind);
  const nodes=[],edges=[],references=Object.create(null),errors=[];
  const fail=(code,detail)=>errors.push({code,detail});
