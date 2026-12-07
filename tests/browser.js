@@ -86,8 +86,8 @@ await page.emulateMedia({media:'screen'});
 await page.setViewportSize({width:1280,height:900});
 await page.goto('http://127.0.0.1:8765/examples/v2-gallery/');
 await page.locator('edu-visual[data-ready="true"]').last().waitFor();
-assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),13);
-for(const type of ['array','binary-tree','probability-tree','linked','queue','stack','recursion','automata','uml','flowchart','scatter','bar-chart','linked-graph']){
+assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),15);
+for(const type of ['array','binary-tree','probability-tree','linked','queue','stack','recursion','automata','uml','flowchart','scatter','bar-chart','linked-graph','multi-queue','trace-table']){
  const el=page.locator('edu-visual[type="'+type+'"]');
  assert.equal(await el.locator('svg').getAttribute('data-edd-style'),'gallery');
  assert.equal(await el.locator('svg pattern').count(),1);
@@ -96,6 +96,16 @@ for(const type of ['array','binary-tree','probability-tree','linked','queue','st
  assert.ok(await el.evaluate(async e=>(await e.exportPNG()).size>100));
  await el.locator('svg').screenshot({path:'evidence/v2-'+type+'.png'});
 }
+const worksheet=page.locator('edu-visual[type="trace-table"]');
+assert.equal(await worksheet.locator('[data-worksheet-blank="true"]').count(),8);
+assert.equal(await worksheet.locator('.controls').isVisible(),false);
+assert.ok(!(await worksheet.evaluate(e=>e.exportSVG())).includes('data-answer'));
+const mq=page.locator('edu-visual[type="multi-queue"]');
+assert.equal(await mq.locator('[data-queue]').count(),2);
+assert.match(await mq.locator('svg').textContent(),/Empty/);
+const shared=page.locator('edu-visual[type="linked-graph"]');
+assert.equal(await shared.locator('[data-node-id="C"]').count(),1);
+assert.equal(await shared.locator('[data-next-to="C"]').count(),2);
 const rec=page.locator('edu-visual[type="recursion"]');
 const next=rec.getByRole('button',{name:'הבא',exact:true});
 for(let i=0;i<30&&await next.isEnabled();i++)await next.click();
@@ -121,7 +131,7 @@ assert.deepEqual(errors,[]);
 await page.emulateMedia({media:'screen'});
 await page.addScriptTag({url:'http://127.0.0.1:8765/qa/diagram-audit.js'});
 const audit=await page.evaluate(()=>EducationalDiagramQA.audit());
-assert.equal(audit.count,13);assert.equal(audit.status,'PASS');assert.equal(audit.releaseStatus,'NEEDS_REVIEW');
+assert.equal(audit.count,15);assert.equal(audit.status,'PASS');assert.equal(audit.releaseStatus,'NEEDS_REVIEW');
 const broken=await page.evaluate(()=>{const n=document.querySelector('edu-visual');const svg=n.shadowRoot.querySelector('svg');svg.removeAttribute('data-edd-style');const result=EducationalDiagramQA.audit();svg.setAttribute('data-edd-style','gallery');return result;});
 assert.equal(broken.status,'FAIL');assert.ok(broken.findings.some(f=>f.code==='EDD-STYLE'));
 const missing=await page.evaluate(()=>{const svg=document.querySelector('edu-visual').shadowRoot.querySelector('svg');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('marker-end','url(#missing)');svg.append(p);const result=EducationalDiagramQA.audit();p.remove();return result;});
@@ -170,7 +180,18 @@ await page.emulateMedia({media:'screen'});
 await page.setViewportSize({width:1280,height:900});
 await page.goto('http://127.0.0.1:8765/examples/visual-studio/');
 await page.locator('#preview edu-visual[data-ready="true"]').waitFor();
-assert.equal(await page.locator('#templates button').count(),12);
+assert.equal(await page.locator('#templates button').count(),15);
+for(const type of ['linked-graph','multi-queue','trace-table']){
+ await page.fill('#search',type);
+ await page.locator('#templates button').click();
+ assert.equal(await page.locator('#preview edu-visual[data-ready="true"]').count(),1);
+ assert.match(await page.locator('#embed').inputValue(),new RegExp('type="'+type+'"'));
+ await page.locator('#preview svg').screenshot({path:'evidence/studio-'+type+'.png'});
+}
+assert.equal(await page.locator('#preview [data-worksheet-blank="true"]').count(),8);
+await page.locator('#fields input[placeholder="Blank / null"]').first().fill('given');
+await page.locator('#fields input[placeholder="Blank / null"]').first().press('Tab');
+assert.equal(await page.locator('#preview [data-worksheet-blank="true"]').count(),7);
 await page.fill('#search','binary-tree');
 assert.equal(await page.locator('#templates button').count(),1);
 await page.locator('#templates button').click();
