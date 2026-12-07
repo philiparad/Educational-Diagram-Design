@@ -217,11 +217,11 @@ function multiQueue(d,o={}){
  const w=Math.max(64,...qs.flatMap(q=>q.values.map(v=>String(v).length*12+24))),left=Math.max(110,...qs.map(q=>q.name.length*12+30)),gap=28;
  const W=Math.max(340,left+Math.max(1,...qs.map(q=>q.values.length))*(w+gap)+32),H=40+qs.length*124;
  return frame(W,H,o.title||'Multiple queues',id=>qs.map((q,j)=>{
- const y=70+j*124;let s='<g data-queue="'+esc(q.name)+'">'+label(left/2,y+5,q.name,15);
- if(!q.values.length)s+='<rect x="'+left+'" y="'+(y-24)+'" width="'+Math.max(w,120)+'" height="48" rx="5" fill="white" stroke="'+T.muted+'" stroke-dasharray="5 4"/>'+label(left+Math.max(w,120)/2,y+5,'Empty',14);
- else q.values.forEach((v,i)=>{const x=left+w/2+i*(w+gap);s+=node(x,y,w,48,v,i===0);if(i===0)s+=label(x,y-34,'Head',13);if(i===q.values.length-1)s+=label(x,y+45,'Tail',13);if(i<q.values.length-1)s+=line(x+w/2,y,x+w/2+gap-5,y,id);});
+ const y=70+j*124;let s='<g data-queue="'+esc(q.name)+'" data-queue-index="'+j+'" data-queue-length="'+q.values.length+'">'+label(left/2,y+5,q.name,15).replace('<text ','<text data-queue-label="true" ');
+ if(!q.values.length)s+='<rect x="'+left+'" y="'+(y-24)+'" width="'+Math.max(w,120)+'" height="48" rx="5" fill="white" stroke="'+T.muted+'" stroke-dasharray="5 4"/>'+label(left+Math.max(w,120)/2,y+5,'Empty',14).replace('<text ','<text data-semantic-empty="true" ');
+ else q.values.forEach((v,i)=>{const x=left+w/2+i*(w+gap);s+='<g data-sequence-index="'+i+'" data-node-value="'+esc(JSON.stringify(v))+'">'+node(x,y,w,48,v,i===0).replace('<text ','<text data-semantic-value="true" ');if(i===0)s+=label(x,y-34,'Head',13).replace('<text ','<text data-semantic-reference="Head" ');if(i===q.values.length-1)s+=label(x,y+45,'Tail',13).replace('<text ','<text data-semantic-reference="Tail" ');if(i<q.values.length-1)s+=line(x+w/2,y,x+w/2+gap-5,y,id).replace('<path ','<path data-sequence-from="'+i+'" data-sequence-to="'+(i+1)+'" ');s+='</g>';});
  return s+'</g>';
- }).join(''));
+ }).join('')).replace('<svg ','<svg data-semantic-kind="multi-queue" data-queue-count="'+qs.length+'" ');
 }
 function traceTable(d,o={}){
  // Worksheet data contains prompts and given cells only; no solution fields or answer computation.
