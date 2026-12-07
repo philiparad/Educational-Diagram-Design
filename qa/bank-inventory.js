@@ -28,7 +28,7 @@ function collect(doc=document,options={}){
   return result;
  }
  for(const c of cards){
-  const id=c.dataset.questionId||c.dataset.stableId||c.dataset.qid||c.dataset.id||options.currentQuestionId||c.id||null;
+  const id=(options.identityAttribute&&c.getAttribute(options.identityAttribute))||c.dataset.questionId||c.dataset.stableId||c.dataset.qid||c.dataset.id||options.currentQuestionId||c.id||null;
   questions.push({id,domId:c.id||null});
   records.push(...inspect(c,id));
  }
