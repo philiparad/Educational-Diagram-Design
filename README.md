@@ -33,9 +33,9 @@ For repeatable authoring, start with the matching gallery template, retain its g
 **Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
 
 
-## V2.0.0-alpha.1 (development only)
+## V2.0.0-alpha.12 (development only)
 
-The versioned browser bundle is available on the `v2-visual-system` branch at `dist/v2.0.0-alpha.1/educational-diagrams.js`. It has not been promoted to GitHub Pages or approved for production use. Copy this file beside an experimental HTML document and load it with a deferred script:
+The versioned browser bundle is available on the `v2-visual-system` branch at `dist/v2.0.0-alpha.12/educational-diagrams.js`. It has not been promoted to GitHub Pages or approved for production use. Copy this file beside an experimental HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>
@@ -51,3 +51,7 @@ The bundle retains the legacy API and adds EducationalVisualFoundation, Educatio
 - [Visual Component Studio](examples/visual-studio/index.html)
 
 Verify the bundle using `node scripts/build-v2.js --check`. Generate a development copy with `node scripts/build-v2.js`; preserve approved distribution versions and publish later source changes under a new version. Existing production documents must retain their pinned versions until migration QA and release approval are complete.
+
+### V2 release verification
+
+The [Question Bank Inventory workflow](.github/workflows/bank-inventory.yml) captures independent desktop runs, mobile evidence at 390px, and native A4 question/solution PDFs. Run 47899100416 captured all 499 diagrams on desktop and mobile; independent desktop comparison found 496 exact PNGs and three changed recursion diagrams. It also captured 1,409 print pages across ten modes, with no near-blank or edge-ink warnings. The A4 size predicate has since been corrected for Chromium point rounding. Screenshot stabilization and the corrected print check require a fresh successful CI run. Recent workflow startup failures have no job logs and are not evidence of passing tests. Automated capture is not independent visual or educational approval. Keep production pins unchanged until all release gates pass.
