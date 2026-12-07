@@ -229,7 +229,23 @@ function traceTable(d,o={}){
  return s;
  });
 }
-function render(type,data,o={}){if(type==='multi-queue')return multiQueue(data,o);if(type==='trace-table')return traceTable(data,o);if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+function recursionTree(data,o={}){
+ const g=F.callTree(data),s=g.steps[o.step??g.steps.length-1];
+ if(!s)throw Error('Invalid recursion step');
+ const visited=new Set(s.visited),done=new Set(s.completed),sw=Math.max(220,...g.nodes.map(n=>n.width)),sx=g.width+24;
+ return frame(g.width+sw+64,Math.max(g.height,100+s.stack.length*64),o.title||'Recursive call tree',()=>{
+ let out='';
+ for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to];if(visited.has(b.id))out+=line(a.x,a.y+28,b.x,b.y-28);}
+ for(const n of g.nodes){if(!visited.has(n.id))continue;const active=n.id===s.id;
+ out+='<g data-call-id="'+n.id+'" data-phase="'+(done.has(n.id)?'returned':active?'active':'visited')+'"><rect x="'+(n.x-n.width/2)+'" y="'+(n.y-28)+'" width="'+n.width+'" height="56" rx="5" fill="'+(active?T.highlight:done.has(n.id)?T.visited:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+label(n.x,n.y-4,n.call,15)+label(n.x,n.y+17,done.has(n.id)?'return '+String(n.result):'…',13)+'</g>';
+ }
+ out+=label(sx+sw/2,28,'Call stack',16);
+ if(!s.stack.length)out+=label(sx+sw/2,75,'Empty',14);
+ s.stack.forEach((id,i)=>{out+=node(sx+sw/2,65+i*64,sw,48,g.nodes[id].call,i===0);});
+ return out;
+ });
+}
+function render(type,data,o={}){if(type==='recursion-tree')return recursionTree(data,o);if(type==='multi-queue')return multiQueue(data,o);if(type==='trace-table')return traceTable(data,o);if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);
