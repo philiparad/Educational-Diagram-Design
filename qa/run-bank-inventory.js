@@ -24,6 +24,10 @@ const sourceIds=(b,source)=>{
  return q.map(x=>x.id);
 };
 async function run(base,out){
+ const profile=process.env.EDD_VIEWPORT||'desktop';
+ const viewports={desktop:{width:1366,height:900},mobile:{width:390,height:844}};
+ if(!Object.hasOwn(viewports,profile))throw Error('Unsupported viewport profile');
+ const viewport=viewports[profile];
  fs.mkdirSync(out,{recursive:true});
  const server=http.createServer((req,res)=>{
   try{const file=path.resolve(base,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(base+path.sep)){res.writeHead(403).end();return;}
@@ -34,7 +38,7 @@ async function run(base,out){
  let browser;const summary=[];
  try{browser=await chromium.launch();
  for(const b of banks){
-  const context=await browser.newContext({viewport:{width:1366,height:900}}),page=await context.newPage(),errors=[],blocked=[];
+  const context=await browser.newContext({viewport,deviceScaleFactor:1}),page=await context.newPage(),errors=[],blocked=[];
   await context.route('**/*',route=>{const u=route.request().url();if(u.startsWith(origin+'/')||u.startsWith('data:')||u.startsWith('blob:'))return route.continue();blocked.push(u);return route.abort();});
   page.on('pageerror',e=>errors.push(e.message));
   try{
@@ -43,6 +47,7 @@ async function run(base,out){
    await page.locator(b.root+' '+b.cardSelector).first().waitFor({timeout:15000});
    await page.addScriptTag({path:path.join(__dirname,'rendered-semantics.js')});
    await page.addScriptTag({path:path.join(__dirname,'bank-inventory.js')});
+   await page.evaluate(()=>document.fonts.ready);
    const states=[],visited=new Set(),identityErrors=[],visualEvidence=[];
    const capture=process.env.EDD_CAPTURE_VISUAL==='1';
    if(capture)fs.mkdirSync(path.join(out,'screenshots',b.name),{recursive:true});
@@ -63,6 +68,7 @@ async function run(base,out){
        if(await target.count()!==1)throw Error('Nonunique capture locator');
        const box=await target.boundingBox();
        if(!box||box.width<=0||box.height<=0)throw Error('Empty capture bounds');
+       entry.layout=await target.evaluate(e=>{const r=e.getBoundingClientRect(),width=document.documentElement.clientWidth;let clipping=[];for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p),b=p.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(s.overflowX)&&p.clientWidth>0&&(r.left<b.left+p.clientLeft-1||r.right>b.left+p.clientLeft+p.clientWidth+1))clipping.push({tag:p.localName,overflowX:s.overflowX,id:p.id||null});}return {viewportWidth:width,diagramWidth:r.width,viewportOverflow:r.width>width+1,documentOverflow:document.documentElement.scrollWidth>width+1,clippingAncestors:clipping};});
        const buffer=await target.screenshot({path:path.join(out,relativePath),animations:'disabled',timeout:5000});
        Object.assign(entry,{status:'CAPTURED',path:relativePath,sha256:hash(buffer),width:box.width,height:box.height});
       }catch(e){entry.error=e.message;}
@@ -84,12 +90,12 @@ async function run(base,out){
     }
    }else{await setSolutions(false);await snapshot('collapsed');await setSolutions(true);await snapshot('expanded');}
    const missing=expected?expected.filter(id=>!visited.has(id)):[],unexpected=expected?[...visited].filter(id=>!expected.includes(id)):[];
-   const report={bank:b.name,sourcePath:b.path,sourceSha256:hash(source),expectedQuestionIds:expected,visitedQuestionIds:[...visited],missing,unexpected,errors,identityErrors,blockedExternalResources:[...new Set(blocked)],states,coverage:expected&&!missing.length&&!unexpected.length&&!errors.length&&!identityErrors.length?'PASS':'NEEDS_REVIEW',limitations:['Print, lazy content and non-details solution controls require separate coverage','External resources intentionally blocked; not visual certification']};
+   const report={profile,viewport,bank:b.name,sourcePath:b.path,sourceSha256:hash(source),expectedQuestionIds:expected,visitedQuestionIds:[...visited],missing,unexpected,errors,identityErrors,blockedExternalResources:[...new Set(blocked)],states,coverage:expected&&!missing.length&&!unexpected.length&&!errors.length&&!identityErrors.length?'PASS':'NEEDS_REVIEW',limitations:['Print, lazy content and non-details solution controls require separate coverage','External resources intentionally blocked; not visual certification']};
    const semanticCounts={EXTRACTED:0,FAIL:0,UNAVAILABLE:0};
    for(const snapshot of states.filter(s=>s.state==='expanded'))for(const d of snapshot.records)semanticCounts[d.semanticStatus]++;
    if(capture){report.visualEvidence=visualEvidence;report.visualStatus=visualEvidence.every(e=>e.status==='CAPTURED')?'CAPTURED_NEEDS_REVIEW':'NEEDS_REVIEW';}
    report.semanticCounts=semanticCounts;report.semanticStatus=semanticCounts.FAIL?'FAIL':semanticCounts.UNAVAILABLE?'NEEDS_REVIEW':'EXTRACTED';
-   fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,semanticCounts,semanticStatus:report.semanticStatus,visualStatus:report.visualStatus,visualCaptured:visualEvidence.filter(e=>e.status==='CAPTURED').length,visualExpected:visualEvidence.length,errors});
+   fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,semanticCounts,semanticStatus:report.semanticStatus,visualStatus:report.visualStatus,visualCaptured:visualEvidence.filter(e=>e.status==='CAPTURED').length,visualExpected:visualEvidence.length,layoutReview:visualEvidence.filter(e=>e.layout&&(e.layout.viewportOverflow||e.layout.documentOverflow||e.layout.clippingAncestors.length)).length,errors});
   }catch(e){summary.push({bank:b.name,coverage:'FAIL',error:e.message});}finally{await context.close();}
  }
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
