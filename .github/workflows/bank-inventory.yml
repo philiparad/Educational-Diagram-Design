@@ -4,6 +4,8 @@ on:
     branches: [v2-visual-system]
     paths:
       - 'qa/bank-inventory.js'
+      - 'qa/rendered-semantics.js'
+      - 'tests/rendered-semantics.test.js'
       - 'qa/run-bank-inventory.js'
       - 'qa/semantic-compare.js'
       - 'qa/compare-bank-inventories.js'
