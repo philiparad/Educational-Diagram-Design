@@ -41,6 +41,7 @@ async function run(base,out){
    const source=fs.readFileSync(path.join(base,b.path),'utf8'),expected=sourceIds(b,source);
    await page.goto(origin+'/'+b.path,{waitUntil:'domcontentloaded'});
    await page.locator(b.root+' '+b.cardSelector).first().waitFor({timeout:15000});
+   await page.addScriptTag({path:path.join(__dirname,'rendered-semantics.js')});
    await page.addScriptTag({path:path.join(__dirname,'bank-inventory.js')});
    const states=[],visited=new Set(),identityErrors=[];
    async function snapshot(name,currentQuestionId){
@@ -63,11 +64,14 @@ async function run(base,out){
    }else{await setSolutions(false);await snapshot('collapsed');await setSolutions(true);await snapshot('expanded');}
    const missing=expected?expected.filter(id=>!visited.has(id)):[],unexpected=expected?[...visited].filter(id=>!expected.includes(id)):[];
    const report={bank:b.name,sourcePath:b.path,sourceSha256:hash(source),expectedQuestionIds:expected,visitedQuestionIds:[...visited],missing,unexpected,errors,identityErrors,blockedExternalResources:[...new Set(blocked)],states,coverage:expected&&!missing.length&&!unexpected.length&&!errors.length&&!identityErrors.length?'PASS':'NEEDS_REVIEW',limitations:['Print, lazy content and non-details solution controls require separate coverage','External resources intentionally blocked; not visual certification']};
-   fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,errors});
+   const semanticCounts={EXTRACTED:0,FAIL:0,UNAVAILABLE:0};
+   for(const snapshot of states.filter(s=>s.state==='expanded'))for(const d of snapshot.records)semanticCounts[d.semanticStatus]++;
+   report.semanticCounts=semanticCounts;report.semanticStatus=semanticCounts.FAIL?'FAIL':semanticCounts.UNAVAILABLE?'NEEDS_REVIEW':'EXTRACTED';
+   fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,semanticCounts,semanticStatus:report.semanticStatus,errors});
   }catch(e){summary.push({bank:b.name,coverage:'FAIL',error:e.message});}finally{await context.close();}
  }
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
- fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));if(summary.some(s=>s.coverage!=='PASS'))process.exitCode=1;
+ fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));if(summary.some(s=>s.coverage!=='PASS'||s.semanticStatus==='FAIL'))process.exitCode=1;
 }
 module.exports={banks,sourceIds,hash};
 if(require.main===module){if(!process.argv[2]||!process.argv[3])throw Error('Specify local website checkout and output directory');run(path.resolve(process.argv[2]),path.resolve(process.argv[3])).catch(e=>{console.error(e);process.exitCode=1});}
