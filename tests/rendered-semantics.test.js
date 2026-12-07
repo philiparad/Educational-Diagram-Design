@@ -119,5 +119,33 @@ const {compareModels}=require('../qa/semantic-compare.js');
   await renderRec(step);await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
   const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
  }
+ const autoData={states:['q0','q1','q2'],start:'q0',accept:['q2'],edges:[['q0','q0','0'],['q0','q1','1'],['q0','q1','0'],['q1','q0','1'],['q1','q2','0'],['q2','q2','1']]};
+ const renderAuto=(activeIds=[0,1])=>page.evaluate(([d,ids])=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('automata',d,{activeIds:ids})},[autoData,activeIds]);
+ for(const active of [[],[0],[0,1],[2]]){
+  await renderAuto(active);const got=await extract();assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));
+  const expected={schema:1,kind:'automata',nodes:[{id:'q0',value:'q0',label:'ordinary'},{id:'q1',value:'q1',label:'ordinary'},{id:'q2',value:'q2',label:'accepting'}],edges:[{from:'q0',to:'q0',role:'transition',label:'0'},{from:'q0',to:'q1',role:'transition',label:'1'},{from:'q0',to:'q1',role:'transition',label:'0'},{from:'q1',to:'q0',role:'transition',label:'1'},{from:'q1',to:'q2',role:'transition',label:'0'},{from:'q2',to:'q2',role:'transition',label:'1'}],references:{start:'q0'},ordered:['q0','q1','q2'],labels:active.map(i=>'active:q'+i)};
+  assert.equal(compareModels(expected,got.model).status,'MODEL_MATCH');
+ }
+ const dfa={states:['even','odd'],start:'even',accept:['even'],edges:[['even','even','0'],['even','odd','1'],['odd','odd','0'],['odd','even','1']]};
+ await page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('automata',d,{activeId:0})},dfa);
+ const dfaResult=await extract();assert.equal(dfaResult.status,'EXTRACTED',JSON.stringify(dfaResult.errors));
+ assert.equal(compareModels({schema:1,kind:'automata',nodes:[{id:'even',value:'even',label:'accepting'},{id:'odd',value:'odd',label:'ordinary'}],edges:[{from:'even',to:'even',role:'transition',label:'0'},{from:'even',to:'odd',role:'transition',label:'1'},{from:'odd',to:'odd',role:'transition',label:'0'},{from:'odd',to:'even',role:'transition',label:'1'}],references:{start:'even'},ordered:['even','odd'],labels:['active:even']},dfaResult.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['svg','data-state-count','4','STATE_COUNT'],
+ ['[data-state-id="q1"]','data-state-id','q0','STATE_ID'],
+ ['[data-state-id="q1"] [data-state-label]','textContent','other','STATE_LABEL_MISMATCH'],
+ ['[data-state-id="q2"] [data-state-accept-ring]','r','4','ACCEPT_RING_MISMATCH'],
+ ['[data-state-id="q0"] [data-state-boundary]','fill','white','ACTIVE_STYLE_MISMATCH'],
+ ['[data-automaton-start]','data-automaton-start','q2','START_ENDPOINT'],
+ ['[data-transition-from="q0"][data-transition-to="q1"] [data-transition-label]','textContent','2','TRANSITION_LABEL_MISMATCH'],
+ ['[data-transition-from="q0"][data-transition-to="q1"] path','d','M0 0 L10 10','TRANSITION_ENDPOINT'],
+ ['[data-transition-from="q0"][data-transition-to="q1"]','data-transition-labels','["ε"]','TRANSITION_METADATA'],
+ ['svg','data-transition-count','99','TRANSITION_COUNT']
+ ]){
+  await renderAuto();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderAuto();await page.locator('[data-state-accept-ring]').first().evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='ACCEPT_RING_MISMATCH'));
+ await renderAuto();await page.locator('[data-transition-from="q0"][data-transition-to="q1"] path').evaluate(e=>e.removeAttribute('marker-end'));assert.ok((await extract()).errors.some(e=>e.code==='TRANSITION_ARROW'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
