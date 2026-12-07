@@ -444,6 +444,33 @@ function legacyBinaryTree(svg,expected){
  if(visited.size!==points.size||lines.length!==circles.length-1)fail('TREE_COVERAGE','unmatched nodes or edges');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'binary-tree',nodes,edges,references:{root:'root'},ordered},errors};
 }
+/* Legacy Recursion array and matrix source model comparison. */
+function legacyRecursionCells(svg,kind,model){
+ if(!svg?.matches('svg[data-edd-style="gallery"]')||!['indexed-array','matrix'].includes(kind)||!Array.isArray(model?.values))return {status:'UNAVAILABLE',model:null,errors:[]};
+ const matrix=kind==='matrix',rows=matrix?model.values:[model.values],n=rows.length,m=rows[0]?.length??0,errors=[],nodes=[],ordered=[],labels=[];
+ const fail=(code,detail)=>errors.push({code,detail});
+ if(!n||!m||rows.some(r=>!Array.isArray(r)||r.length!==m)||!Array.isArray(model.highlight))return {status:'FAIL',model:null,errors:[{code:'CELL_SOURCE_MODEL',detail:'Invalid dimensions or highlight data'}]};
+ const highlights=new Set(model.highlight.map(v=>matrix?Array.isArray(v)?v.join(':'):'invalid':String(v)));
+ const rects=[...svg.children].filter(e=>e.localName==='rect'&&!e.hasAttribute('data-gg-artboard')),texts=[...svg.children].filter(e=>e.localName==='text');
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const same=(e,a)=>!!e&&Object.entries(a).every(([k,v])=>typeof v==='number'?Math.abs(num(e,k)-v)<.01:e.getAttribute(k)===v);
+ const checkText=(x,y,v,code)=>{const found=texts.filter(t=>same(t,{x,y}));if(found.length!==1||found[0].textContent!==String(v))fail(code,x+','+y);};
+ if(rects.length!==n*m||texts.length!==n*m+m+(matrix?n:0))fail('CELL_COUNT','geometry or label count');
+ for(let j=0;j<m;j++)checkText(matrix?58+j*48:39+j*60,matrix?15:20,j,'CELL_COLUMN_INDEX');
+ for(let i=0;i<n;i++){
+  if(matrix)checkText(14,58+i*48,i,'CELL_ROW_INDEX');
+  for(let j=0;j<m;j++){
+   const id=matrix?i+':'+j:String(j),x=matrix?34+j*48:12+j*60,y=matrix?34+i*48:34,w=matrix?45:54,h=matrix?45:40,on=highlights.has(id);
+   const matches=rects.filter(e=>same(e,{x,y,width:w,height:h}));
+   if(matches.length!==1)fail('CELL_GEOMETRY',id);
+   else if(!same(matches[0],{fill:on?'#f3e2da':'#ffffff',stroke:on?'#bf4520':'#4f5d75','stroke-width':on?2:1.4}))fail('CELL_HIGHLIGHT',id);
+   checkText(x+w/2,y+h/2,rows[i][j],'CELL_VALUE');
+   nodes.push({id,value:rows[i][j]});ordered.push(id);if(on)labels.push('highlight:'+id);
+  }
+ }
+ if(highlights.size!==labels.length)fail('CELL_HIGHLIGHT_SOURCE','Unknown highlighted cell');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:matrix?'matrix':'array',nodes,edges:[],ordered,labels:['rows:'+n,'columns:'+m,...labels]},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -494,5 +521,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked,legacyBinaryTree});
+root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells});
 })(globalThis);
