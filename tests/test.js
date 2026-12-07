@@ -7,3 +7,5 @@ require('./visual-foundation.test.js');
 require('./visual-renderer.test.js');
 
 require('./math-components.test.js');
+
+require('./semantic-compare.test.js');
