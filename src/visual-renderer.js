@@ -66,6 +66,42 @@ function linked(data,o={}){
  return s;
  });
 }
+// Explicit node identity and grid placement allow converging, cyclic and null references.
+function linkedGraph(d,o={}){
+ const ns=d?.nodes,refs=d?.references??{};
+ if(!Array.isArray(ns)||ns.length>24||!refs||typeof refs!=='object'||Array.isArray(refs))throw Error('Invalid linked graph');
+ const ids=new Map(),cells=new Set(),names=Object.entries(refs);
+ for(const n of ns){
+  if(!n||typeof n.id!=='string'||!n.id||n.id.length>32||ids.has(n.id)||!['string','number','boolean'].includes(typeof n.value)||String(n.value).length>32||!Number.isInteger(n.row)||!Number.isInteger(n.col)||n.row<0||n.row>7||n.col<0||n.col>7||cells.has(n.row+':'+n.col))throw Error('Invalid linked node');
+  ids.set(n.id,n);cells.add(n.row+':'+n.col);
+ }
+ for(const n of ns)if(n.next!==null&&!ids.has(n.next))throw Error('Unknown next node');
+ if(names.length>12||names.some(([k,v])=>!k||k.length>24||(v!==null&&!ids.has(v))))throw Error('Invalid named reference');
+ const w=Math.max(80,...ns.map(n=>String(n.value).length*12+24)),total=w+36,dx=total+100,dy=130;
+ const X=n=>170+n.col*dx,Y=n=>100+n.row*dy;
+ const maxcol=Math.max(0,...ns.map(n=>n.col)),maxrow=Math.max(0,...ns.map(n=>n.row));
+ const W=X({col:maxcol})+total+100,H=Math.max(Y({row:maxrow})+110,80+names.length*36);
+ return frame(W,H,o.title||'Linked reference graph',id=>{
+ let s='';
+ // Named reference labels have separate rows. Explicit placement avoids duplicating shared nodes.
+ names.forEach(([name,target],i)=>{const y=30+i*36;s+=label(80,y,name+(target===null?' = null':''),14);if(target!==null){const n=ids.get(target);s+='<path d="M130 '+(y-4)+' H'+(140+i*4)+' V'+(Y(n)+12)+' H'+(X(n)-5)+'" stroke="'+T.active+'" fill="none" marker-end="url(#'+id+'-arrow)"/>';}});
+ for(const n of ns){
+  const x=X(n),y=Y(n),sx=x+w+18,sy=y+24;
+  if(n.next!==null){
+   const dest=ids.get(n.next),tx=X(dest),ty=Y(dest);
+   let path;
+   if(dest===n)path='M'+sx+' '+sy+' H'+(x+total+20)+' V'+(y-28)+' H'+(x+w/2)+' V'+(y-5);
+   else if(dest.col>n.col&&dest.row===n.row&&dest.col===n.col+1)path='M'+sx+' '+sy+' H'+(tx-5);
+   else if(dest.col>n.col){const rail=x+total+32;path='M'+sx+' '+sy+' H'+rail+' V'+(ty+24)+' H'+(tx-5);}
+   else {const rail=y+70;path='M'+sx+' '+sy+' H'+(x+total+24)+' V'+rail+' H'+(tx-25)+' V'+(ty+24)+' H'+(tx-5);}
+   s+='<path data-next-from="'+esc(n.id)+'" data-next-to="'+esc(n.next)+'" d="'+path+'" fill="none" stroke="'+T.muted+'" marker-end="url(#'+id+'-arrow)"/>';
+  }
+ }
+ for(const n of ns){const x=X(n),y=Y(n);s+='<g data-node-id="'+esc(n.id)+'"><rect x="'+x+'" y="'+y+'" width="'+total+'" height="48" rx="5" fill="'+(n.id===o.activeId?T.highlight:'white')+'" stroke="'+T.ink+'"/>'+line(x+w,y,x+w,y+48)+label(x+w/2,y+29,n.value)+label(x+w/2,y-8,n.id,13)+(n.next===null?label(x+w+18,y+29,'∅'):('<circle cx="'+(x+w+18)+'" cy="'+(y+24)+'" r="3"/>'))+'</g>';}
+ if(!ns.length&&!names.length)s+=label(W/2,H/2,'∅');
+ return s;
+ });
+}
 function automata(d,o={}){
  const states=d?.states,edges=d?.edges,accept=d?.accept;
  if(!Array.isArray(states)||!states.length||states.length>12||states.some(s=>typeof s!=='string'||!s||s.length>12)||new Set(states).size!==states.length||!states.includes(d.start)||!Array.isArray(accept)||accept.some(s=>!states.includes(s))||!Array.isArray(edges)||edges.length>60)throw Error('Invalid automaton');
@@ -167,7 +203,7 @@ function bars(d,o={}){
  return s;
  });
 }
-function render(type,data,o={}){if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+function render(type,data,o={}){if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);
