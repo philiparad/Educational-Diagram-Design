@@ -17,6 +17,12 @@ async function routeResource(route,origin,blocked){
  }
  blocked.push(url);return route.abort();
 }
+function isA4(size){
+ const m=String(size).match(/^(\d+(?:\.\d+)?)\s+x\s+(\d+(?:\.\d+)?)\s+pts(?:\s+\(.*\))?$/);
+ if(!m)return false;
+ const [w,h]=m.slice(1).map(Number);
+ return Math.abs(w-210*72/25.4)<=1&&Math.abs(h-297*72/25.4)<=1;
+}
 function inspectPage(file){
  const png=PNG.sync.read(fs.readFileSync(file),{checkCRC:true});
  let ink=0,minX=png.width,minY=png.height,maxX=-1,maxY=-1;
@@ -81,7 +87,7 @@ async function run(base,out){
    entry.nearBlankPages=entry.pages.filter(p=>p.nearBlank).map(p=>p.file);
    entry.edgeInkPages=entry.pages.filter(p=>p.edgeInk).map(p=>p.file);
    entry.status='CAPTURED_NEEDS_REVIEW';
-   entry.a4=/595(?:\.\d+)?\s+x\s+84[12](?:\.\d+)?\s+pts/.test(entry.pageSize);
+   entry.a4=isA4(entry.pageSize);
   }catch(e){entry.error=e.message;}
   finally{entry.blockedExternalResources=[...new Set(blocked)];report.push(entry);await context.close();}
  }
@@ -90,5 +96,5 @@ async function run(base,out){
  console.log(JSON.stringify(report.map(({pages,blockedExternalResources,...e})=>({...e,rasterPages:pages?.length??0,blockedCount:blockedExternalResources.length})),null,2));
  if(report.some(e=>e.status!=='CAPTURED_NEEDS_REVIEW'||!e.a4||e.errors.length||e.layout.cardCount!==e.expectedQuestionCount||e.layout.unrenderedMath||e.layout.codeDirectionWarnings||e.nearBlankPages.length||e.edgeInkPages.length))process.exitCode=1;
 }
-module.exports={inspectPage};
+module.exports={inspectPage,isA4};
 if(require.main===module){if(!process.argv[2]||!process.argv[3])throw Error('Specify website checkout and evidence directory');run(path.resolve(process.argv[2]),path.resolve(process.argv[3])).catch(e=>{console.error(e);process.exitCode=1;});}
