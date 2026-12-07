@@ -346,6 +346,29 @@ function probabilityTree(svg){
  if(!near(terminalTotal,1))fail('TERMINAL_SUM',String(terminalTotal));
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'probability-tree',nodes,edges,references:{root},labels},errors};
 }
+/* Legacy Complexity bank adapter. Compare rendered cells to an independently
+ specified question-specific loop predicate; never infer the predicate from the cells. */
+function complexityGrid(grid,questionId){
+ const rules={'cx-ws-13':{n:3,test:()=>true},'cx-ws-18':{n:4,test:(i,j)=>j>=i},'cx-ws-19':{n:5,test:(i,j)=>j<i},'cx-ws-23':{n:5,test:(i,j)=>j>i}};
+ if(!Object.hasOwn(rules,questionId)||!grid?.matches('div.diagram[data-edd-style="gallery"]'))return {status:'UNAVAILABLE',model:null,errors:[]};
+ const {n,test}=rules[questionId],errors=[],nodes=[],ordered=[],labels=[],counts=Array(n).fill(0);
+ const fail=(code,detail)=>errors.push({code,detail});
+ const cells=[...grid.children];
+ if(cells.length!==n*n)fail('GRID_SIZE',String(cells.length));
+ if(grid.style.gridTemplateColumns.replace(/\s+/g,'')!=='repeat('+n+',32px)')fail('GRID_COLUMNS',grid.style.gridTemplateColumns);
+ for(const [k,cell] of cells.entries()){
+  const i=Math.floor(k/n),j=k%n,id=i+':'+j,on=cell.classList.contains('on');
+  if(cell.localName!=='span'||cell.children.length||cell.textContent!==(on?'✓':'·'))fail('GRID_CELL_LABEL',id);
+  if(i>=n||on!==test(i,j))fail('GRID_PREDICATE',id);
+  if(i<n&&on)counts[i]++;
+  nodes.push({id,value:on});ordered.push(id);
+ }
+ const summary=grid.nextElementSibling;
+ const expected='מספר הפעולות בכל שורה: '+counts.join(', ');
+ if(!summary?.matches('p.small')||summary.textContent.trim()!==expected)fail('GRID_ROW_COUNTS',summary?.textContent||'');
+ labels.push('n:'+n,...counts.map((c,i)=>'row:'+i+':'+c),'total:'+counts.reduce((a,b)=>a+b,0));
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'complexity-grid',nodes,edges:[],ordered,labels},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -396,5 +419,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract});
+root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid});
 })(globalThis);
