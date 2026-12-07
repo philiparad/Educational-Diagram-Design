@@ -5,6 +5,9 @@ on:
     paths:
       - 'qa/bank-inventory.js'
       - 'qa/run-bank-inventory.js'
+      - 'qa/semantic-compare.js'
+      - 'qa/compare-bank-inventories.js'
+      - 'tests/semantic-compare.test.js'
       - 'tests/bank-inventory.test.js'
       - '.github/workflows/bank-inventory.yml'
   workflow_dispatch:
@@ -46,6 +49,8 @@ jobs:
         run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
       - name: Run all five bank inventories
         run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
+      - name: Validate inventory baseline integrity
+        run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
