@@ -71,6 +71,6 @@ function compareDirectories(a,b,diffDir){
 module.exports={readEvidence,compareDirectories,pixelDifference,hash};
 if(require.main===module){try{
  const [a,b,out]=process.argv.slice(2);if(!a||!b||!out)throw Error('Specify baseline, candidate and output paths');
- const result=compareDirectories(a,b,process.argv[5]);fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(result,null,2));console.log(JSON.stringify({mode:result.mode,summary:result.summary,comparisonStatus:result.comparisonStatus,releaseStatus:result.releaseStatus},null,2));
+ const result=compareDirectories(a,b,process.argv[5]);fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(result,null,2));console.log(JSON.stringify({mode:result.mode,summary:result.summary,comparisonStatus:result.comparisonStatus,releaseStatus:result.releaseStatus,reviewItems:result.results.filter(r=>!['EXACT_PNG','EXACT_PIXELS'].includes(r.status)).map(r=>({bank:r.bank,identity:r.identity,status:r.status,pixelDifference:r.pixelDifference??null,diffPath:r.diffPath??null}))},null,2));
  if(result.comparisonStatus!=='EXACT_PIXELS')process.exitCode=1;
 }catch(e){console.error(e.message);process.exitCode=1;}}
