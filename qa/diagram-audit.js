@@ -1,7 +1,7 @@
 /* Host-document QA adapter; no runtime dependencies. */
 (function(root){
 'use strict';
-function audit(doc=document){
+function audit(doc=document,options={}){
  const findings=[],warnings=[],nodes=[...doc.querySelectorAll('edu-diagram,edu-visual')],staticSVG=[...doc.querySelectorAll('svg[data-edd-style="gallery"]')];
  const policy=doc.querySelector('meta[name="edu-diagram-policy"]')?.content;
  const add=(scope,code,message)=>findings.push({scope,code,message});
@@ -33,8 +33,13 @@ function audit(doc=document){
  if(policy==='v2'&&nodes.length&&!pins.length)warnings.push({scope:'document',code:'EDD-PIN',message:'Confirm locally copied or version-pinned distribution and its provenance'});
  if(pins.some(s=>/alpha|beta|rc\./i.test(s)))warnings.push({scope:'document',code:'EDD-PRERELEASE',message:'Prerelease distribution requires explicit release approval before student publication'});
  if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)add('document','EDD-OVERFLOW','Document overflows viewport');
- const count=nodes.length+staticSVG.length,status=findings.length?'FAIL':count?'PASS':'NOT_APPLICABLE';
- return {count,status,findings,warnings,releaseStatus:count?'NEEDS_REVIEW':'NOT_APPLICABLE',manualRequired:['semantic accuracy','label readability and collision inspection','RTL visual review','A4 inspection','export fidelity','version approval']};
+ const count=nodes.length+staticSVG.length;
+ const expected=options.expectedCount;
+ if(expected!==undefined&&(!Number.isSafeInteger(expected)||expected<0))throw new TypeError('expectedCount must be a nonnegative integer');
+ if(expected!==undefined&&count!==expected)add('document','EDD-COVERAGE','Expected '+expected+' recognized diagrams; found '+count);
+ if(policy==='v2'&&count===0)add('document','EDD-COVERAGE','V2 policy declared but no recognized diagrams found');
+ const status=findings.length?'FAIL':count?'PASS':'NOT_APPLICABLE';
+ return {schemaVersion:1,count,expectedCount:expected??null,policy:policy??null,pins,status,findings,warnings,releaseStatus:findings.length?'BLOCKED':count?'NEEDS_REVIEW':'NOT_APPLICABLE',manualRequired:['semantic accuracy','label readability and collision inspection','RTL visual review','A4 inspection','export fidelity','version approval']};
 }
 root.EducationalDiagramQA=Object.freeze({audit});
 })(globalThis);
