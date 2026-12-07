@@ -105,10 +105,62 @@ function binaryTree(svg){
  if(seen.size!==positions.size)fail('DISCONNECTED_TREE','Unreachable nodes');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'binary-tree',nodes,edges,references:{root},ordered},errors};
 }
+function multiQueue(svg){
+ const errors=[],nodes=[],edges=[],references=Object.create(null),ordered=[],labels=[];
+ const fail=(code,detail)=>errors.push({code,detail});
+ const rows=[...svg.querySelectorAll('g[data-queue]')],names=new Set();
+ const count=svg.getAttribute('data-queue-count');
+ if(!/^[1-8]$/.test(count||'')||Number(count)!==rows.length)fail('QUEUE_COUNT',count);
+ let previousY=-Infinity,elementCount=0;
+ for(const [j,row] of rows.entries()){
+  const name=row.getAttribute('data-queue'),prefix='q'+j+':';
+  if(!name?.trim()||name.length>24||names.has(name))fail('QUEUE_ID',name);
+  names.add(name);labels.push(name);
+  if(row.getAttribute('data-queue-index')!==String(j))fail('QUEUE_ORDER',name);
+  const nameLabels=row.querySelectorAll('text[data-queue-label="true"]');
+  const y=Number(nameLabels[0]?.getAttribute('y'));
+  if(nameLabels.length!==1||nameLabels[0].textContent!==name)fail('QUEUE_LABEL_MISMATCH',name);
+  if(!Number.isFinite(y)||y<=previousY)fail('QUEUE_POSITION_MISMATCH',name);
+  previousY=y;
+  const len=row.getAttribute('data-queue-length'),n=Number(len),groups=[...row.querySelectorAll('g[data-sequence-index]')];
+  elementCount+=groups.length;
+  if(!/^(0|[1-9][0-9]*)$/.test(len||'')||n>24||n!==groups.length)fail('QUEUE_LENGTH',name);
+  const empty=row.querySelectorAll('[data-semantic-empty]');
+  if(n===0?(empty.length!==1||empty[0].textContent!=='Empty'):empty.length!==0)fail('EMPTY_MISMATCH',name);
+  references[prefix+'Head']=n?prefix+'0':null;
+  references[prefix+'Tail']=n?prefix+String(n-1):null;
+  let lastX=-Infinity,expectedEdges=0;
+  for(const [i,g] of groups.entries()){
+   const id=prefix+i;
+   if(g.getAttribute('data-sequence-index')!==String(i))fail('SEQUENCE_ORDER',id);
+   try{
+    if(!g.hasAttribute('data-node-value'))throw Error('Missing value');
+    const value=JSON.parse(g.getAttribute('data-node-value'));
+    if(!['number','string','boolean'].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Invalid value');
+    const visible=g.querySelectorAll('text[data-semantic-value="true"]');
+    if(visible.length!==1||visible[0].textContent!==String(value))fail('VISIBLE_VALUE_MISMATCH',id);
+    nodes.push({id,value});ordered.push(id);
+   }catch(e){fail('INVALID_NODE_METADATA',id);}
+   const rect=g.querySelector('rect'),x=Number(rect?.getAttribute('x')),ry=Number(rect?.getAttribute('y')),h=Number(rect?.getAttribute('height'));
+   if(!rect||!Number.isFinite(x)||!Number.isFinite(ry)||!Number.isFinite(h)||h<=0||x<=lastX||Math.abs(ry+h/2-(y-5))>.5)fail('VISIBLE_ORDER_MISMATCH',id);
+   lastX=x;
+   const expected=[...(i===0?['Head']:[]),...(i===n-1?['Tail']:[])],refs=[...g.querySelectorAll('[data-semantic-reference]')];
+   if(refs.length!==expected.length||refs.some((e,k)=>e.getAttribute('data-semantic-reference')!==expected[k]||e.textContent!==expected[k]))fail('REFERENCE_RENDER_MISMATCH',id);
+   const paths=[...g.querySelectorAll('[data-sequence-from],[data-sequence-to]')],need=i<n-1;
+   if(paths.length!==(need?1:0)||paths.some(p=>p.localName!=='path'||p.getAttribute('data-sequence-from')!==String(i)||p.getAttribute('data-sequence-to')!==String(i+1)||!p.getAttribute('marker-end')))fail('QUEUE_EDGE_MISMATCH',id);
+   if(need){expectedEdges++;edges.push({from:id,to:prefix+(i+1),role:'next'});}
+  }
+  if(row.querySelectorAll('[data-sequence-from],[data-sequence-to]').length!==expectedEdges)fail('UNASSOCIATED_POINTER',name);
+ }
+ if(svg.querySelectorAll('[data-semantic-value]').length!==elementCount)fail('UNASSOCIATED_VALUE','multi-queue');
+ if(svg.querySelectorAll('[data-sequence-from],[data-sequence-to]').length!==edges.length)fail('UNASSOCIATED_POINTER','multi-queue');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'multi-queue',nodes,edges,references,ordered,labels},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
  if(kind==='binary-tree')return binaryTree(svg);
+ if(kind==='multi-queue')return multiQueue(svg);
  if(['array','queue','stack','linked'].includes(kind))return sequence(svg,kind);
  const nodes=[],edges=[],references=Object.create(null),errors=[];
  const fail=(code,detail)=>errors.push({code,detail});
