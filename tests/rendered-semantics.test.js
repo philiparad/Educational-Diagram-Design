@@ -87,5 +87,37 @@ const {compareModels}=require('../qa/semantic-compare.js');
   const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
  }
  await renderMQ();await page.locator('[data-queue="q"] [data-sequence-index="0"]').evaluate(e=>document.querySelector('[data-queue="temp"]').append(e));assert.equal((await extract()).status,'FAIL');
+ const recData={call:'F(2)',result:2,children:[{call:'F(1)',result:1},{call:'F(0)',result:1}]};
+ const renderRec=step=>page.evaluate(([d,s])=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('recursion-tree',d,{step:s})},[recData,step]);
+ const expectedFrames=[
+ ['call','0',['0'],['0'],[]],
+ ['call','1',['1','0'],['0','1'],[]],
+ ['base','1',['1','0'],['0','1'],[]],
+ ['return','1',['1','0'],['0','1'],['1']],
+ ['call','2',['2','0'],['0','1','2'],['1']],
+ ['base','2',['2','0'],['0','1','2'],['1']],
+ ['return','2',['2','0'],['0','1','2'],['1','2']],
+ ['return','0',['0'],['0','1','2'],['0','1','2']],
+ ['complete',null,[],['0','1','2'],['0','1','2']]
+ ];
+ for(const [step,[phase,active,ordered,visited,done]] of expectedFrames.entries()){
+  await renderRec(step);const got=await extract();assert.equal(got.status,'EXTRACTED',JSON.stringify({step,errors:got.errors}));
+  const names=['F(2)','F(1)','F(0)'],values=[2,1,1];
+  const nodes=visited.flatMap(id=>[{id,value:names[Number(id)],label:done.includes(id)?'returned':id===active?'active':'visited'},...(done.includes(id)?[{id:'result:'+id,value:values[Number(id)]}]:[])]);
+  const edges=[...visited.filter(id=>id!=='0').map(id=>({from:'0',to:id,role:'call'})),...done.map(id=>({from:id,to:'result:'+id,role:'return'}))];
+  assert.equal(compareModels({schema:1,kind:'recursion-tree',nodes,edges,references:{root:'0',active},ordered,labels:['step:'+step,'phase:'+phase]},got.model).status,'MODEL_MATCH');
+  assert.equal(await page.locator('[data-call-result]').count(),done.length);
+ }
+ for(const [step,selector,attr,value,code] of [
+ [1,'[data-call-id="1"]','data-call-result','1','PREMATURE_RESULT'],
+ [3,'[data-call-id="1"] [data-semantic-result]','textContent','return 99','RETURN_LABEL_MISMATCH'],
+ [4,'[data-call-to="2"]','d','M0 0 L10 10','CALL_EDGE_ENDPOINT'],
+ [4,'[data-stack-index="0"]','data-stack-call','0','ACTIVE_STACK_MISMATCH'],
+ [4,'[data-stack-index="1"] [data-stack-label]','textContent','Other','STACK_LABEL_MISMATCH'],
+ [8,'svg','data-recursion-active','0','COMPLETE_STATE']
+ ]){
+  await renderRec(step);await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
