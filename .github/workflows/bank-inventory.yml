@@ -50,6 +50,8 @@ jobs:
       - name: Record source revision
         run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
       - name: Run all five bank inventories
+        env:
+          EDD_CAPTURE_VISUAL: '1'
         run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
       - name: Validate inventory baseline integrity
         run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
