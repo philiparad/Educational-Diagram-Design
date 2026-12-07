@@ -76,6 +76,17 @@ jobs:
         run: |
           test -f evidence/bank-inventory/repeat/summary.json
           node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-visual.json evidence/bank-inventory/repeat-diffs
+      - name: Capture mobile diagram evidence
+        if: success() || failure()
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+          EDD_VIEWPORT: mobile
+        run: |
+          test -f evidence/bank-inventory/summary.json
+          mkdir -p evidence/bank-inventory/mobile
+          git -C website-source rev-parse HEAD > evidence/bank-inventory/mobile/website-commit.txt
+          node qa/run-bank-inventory.js website-source evidence/bank-inventory/mobile
+          node qa/compare-visual-evidence.js evidence/bank-inventory/mobile evidence/bank-inventory/mobile evidence/bank-inventory/mobile/visual-baseline.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
