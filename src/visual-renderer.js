@@ -28,10 +28,10 @@ function probability(data,o={}){
  const depth=Math.max(...g.nodes.map(n=>Math.round((n.x-100)/240)));
  return frame(w+80+depth*step,g.height,o.title||'Probability tree',()=>{
  let s='';
- for(const e of g.edges){const a=position(g.nodes[e.from]),b=position(g.nodes[e.to]);s+=line(a.x+w/2,a.y,b.x-w/2,b.y)+label((a.x+b.x)/2,(a.y+b.y)/2-9,e.p,14);}
- for(const n of g.nodes){const p=position(n);s+=node(p.x,p.y,w,42,n.label,n.id===o.activeId);if(!g.edges.some(e=>e.from===n.id))s+=label(p.x,p.y+36,'P = '+Number(n.weight.toPrecision(10)),14);}
+ for(const e of g.edges){const a=position(g.nodes[e.from]),b=position(g.nodes[e.to]);s+='<g data-prob-from="'+e.from+'" data-prob-to="'+e.to+'" data-branch-probability="'+e.p+'">'+line(a.x+w/2,a.y,b.x-w/2,b.y)+label((a.x+b.x)/2,(a.y+b.y)/2-9,e.p,14).replace('<text ','<text data-branch-label="true" ')+'</g>';}
+ for(const n of g.nodes){const p=position(n),terminal=!g.edges.some(e=>e.from===n.id);s+='<g data-prob-id="'+n.id+'" data-prob-label="'+esc(n.label)+'" data-path-probability="'+n.weight+'" data-prob-terminal="'+terminal+'">'+node(p.x,p.y,w,42,n.label,n.id===o.activeId).replace('<text ','<text data-semantic-value="true" ');if(terminal)s+=label(p.x,p.y+36,'P = '+Number(n.weight.toPrecision(10)),14).replace('<text ','<text data-terminal-probability="true" ');s+='</g>';}
  return s;
- });
+ }).replace('<svg ','<svg data-semantic-kind="probability-tree" data-prob-root="0" data-prob-count="'+g.nodes.length+'" ');
 }
 function sequence(type,data,o={}){
  if(!Array.isArray(data)||data.length>60||data.some(x=>!['string','number','boolean'].includes(typeof x)||String(x).length>60||(typeof x==='number'&&!Number.isFinite(x))))throw Error('Expected up to 60 scalar values');
