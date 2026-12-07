@@ -22,5 +22,31 @@ const {compareModels}=require('../qa/semantic-compare.js');
  }
  await render();await page.locator('[data-next-from="A"]').evaluate(e=>e.parentNode.append(e.cloneNode(true)));assert.ok((await extract()).errors.some(e=>e.code==='POINTER_MISMATCH'));
  await page.locator('main').evaluate(e=>e.innerHTML='<svg></svg>');assert.equal((await extract()).status,'UNAVAILABLE');
+ const renderSequence=(kind,values)=>page.evaluate(([k,v])=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render(k,v)},[kind,values]);
+ for(const kind of ['array','queue','stack','linked']){
+  for(const values of [[],[12],[12,'7',true]]){
+   await renderSequence(kind,values);
+   const got=await extract();assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));
+   const ordered=values.map((_,i)=>String(i)),nodes=values.map((value,i)=>({id:String(i),value}));
+   const references=values.length?(kind==='queue'?{Head:'0',Tail:String(values.length-1)}:kind==='stack'?{Top:'0'}:{}):{};
+   const edges=kind==='linked'?ordered.slice(1).map((to,i)=>({from:String(i),to,role:'next'})):[];
+   assert.equal(compareModels({schema:1,kind,nodes,edges,references,ordered},got.model).status,'MODEL_MATCH');
+  }
+ }
+ for(const [kind,selector,attr,value,code] of [
+ ['array','[data-sequence-index="1"]','data-sequence-index','0','SEQUENCE_ORDER'],
+ ['array','[data-sequence-index="1"] text[data-semantic-index]','textContent','[0]','INDEX_LABEL_MISMATCH'],
+ ['queue','[data-semantic-reference="Head"]','textContent','Tail','REFERENCE_RENDER_MISMATCH'],
+ ['stack','[data-sequence-index="1"] rect','y','0','VISIBLE_ORDER_MISMATCH'],
+ ['linked','[data-sequence-from="0"]','data-sequence-to','2','POINTER_MISMATCH'],
+ ['linked','[data-semantic-null]','textContent','next = 0','NULL_LABEL_MISMATCH'],
+ ['queue','[data-semantic-value="true"]','textContent','99','VISIBLE_VALUE_MISMATCH'],
+ ['array','svg','data-sequence-length','4','SEQUENCE_LENGTH']
+ ]){
+  await renderSequence(kind,[12,'7',true]);
+  await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderSequence('array',[]);await page.locator('[data-semantic-empty]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='EMPTY_MISMATCH'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
