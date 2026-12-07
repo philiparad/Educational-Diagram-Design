@@ -29,23 +29,24 @@ function probability(data,o={}){
  });
 }
 function sequence(type,data,o={}){
- if(!Array.isArray(data)||data.length>60||data.some(x=>!['string','number','boolean'].includes(typeof x)||String(x).length>60))throw Error('Expected up to 60 scalar values');
+ if(!Array.isArray(data)||data.length>60||data.some(x=>!['string','number','boolean'].includes(typeof x)||String(x).length>60||(typeof x==='number'&&!Number.isFinite(x))))throw Error('Expected up to 60 scalar values');
  const w=Math.max(80,...data.map(x=>Array.from(String(x)).length*16+28)),vertical=type==='stack',gap=type==='linked'?64:28;
  const W=vertical?w+140:Math.max(320,80+data.length*(w+gap)),H=vertical?Math.max(160,100+data.length*76):180;
  return frame(W,H,o.title||type,id=>{
  let s='';
- if(!data.length)return label(W/2,H/2,'∅');
+ if(!data.length)return label(W/2,H/2,'∅').replace('<text ','<text data-semantic-empty="true" ');
  for(let i=0;i<data.length;i++){
  const x=vertical?W/2:40+w/2+i*(w+gap),y=vertical?64+i*76:78;
- s+=node(x,y,w,48,data[i],i===o.activeId);
- if(type==='array')s+=label(x,y-34,'['+i+']',14);
- if(type==='linked'&&i<data.length-1)s+=line(x+w/2,y,x+w/2+gap-5,y,id);
- if(type==='queue'&&i===0)s+=label(x,y+45,'Head',14);
- if(type==='queue'&&i===data.length-1)s+=label(x,y+65,'Tail',14);
- if(type==='stack'&&i===0)s+=label(x,y-34,'Top',14);
- if(type==='linked'&&i===data.length-1)s+=label(x,y+46,'next = null',14);
+ s+='<g data-sequence-index="'+i+'" data-node-value="'+esc(JSON.stringify(data[i]))+'">'+node(x,y,w,48,data[i],i===o.activeId).replace('<text ','<text data-semantic-value="true" ');
+ if(type==='array')s+=label(x,y-34,'['+i+']',14).replace('<text ','<text data-semantic-index="true" ');
+ if(type==='linked'&&i<data.length-1)s+=line(x+w/2,y,x+w/2+gap-5,y,id).replace('<path ','<path data-sequence-from="'+i+'" data-sequence-to="'+(i+1)+'" ');
+ if(type==='queue'&&i===0)s+=label(x,y+45,'Head',14).replace('<text ','<text data-semantic-reference="Head" ');
+ if(type==='queue'&&i===data.length-1)s+=label(x,y+65,'Tail',14).replace('<text ','<text data-semantic-reference="Tail" ');
+ if(type==='stack'&&i===0)s+=label(x,y-34,'Top',14).replace('<text ','<text data-semantic-reference="Top" ');
+ if(type==='linked'&&i===data.length-1)s+=label(x,y+46,'next = null',14).replace('<text ','<text data-semantic-null="true" ');
+ s+='</g>';
  }return s;
- });
+ }).replace('<svg ','<svg data-semantic-kind="'+type+'" data-sequence-length="'+data.length+'" ');
 }
 function linked(data,o={}){
  const values=Array.isArray(data)?data:data?.values,refs=Array.isArray(data)?{first:0}:data?.references??{first:0};
