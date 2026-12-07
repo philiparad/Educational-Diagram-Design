@@ -82,5 +82,8 @@ window.EducationalStudioTemplates = [
     "title": "התפלגות שכיחויות",
     "data": "{\"items\":[{\"label\":\"1\",\"value\":5},{\"label\":\"2\",\"value\":12},{\"label\":\"3\",\"value\":18},{\"label\":\"4\",\"value\":9},{\"label\":\"5\",\"value\":6}]}",
     "active-id": "2"
-  }
+  },
+  {"type":"linked-graph","title":"חוליה משותפת","lang":"he","data":"{\"nodes\":[{\"id\":\"A\",\"value\":12,\"next\":\"C\",\"row\":0,\"col\":0},{\"id\":\"B\",\"value\":7,\"next\":\"C\",\"row\":1,\"col\":0},{\"id\":\"C\",\"value\":9,\"next\":null,\"row\":0,\"col\":1}],\"references\":{\"first\":\"A\",\"second\":\"B\"}}"},
+  {"type":"multi-queue","title":"שני תורים","lang":"he","data":"{\"queues\":[{\"name\":\"q\",\"values\":[2,4,6]},{\"name\":\"temp\",\"values\":[]}]}"},
+  {"type":"trace-table","title":"טבלת מעקב לתלמיד","lang":"he","data":"{\"columns\":[\"Operation\",\"Queue state\",\"Return\"],\"rows\":[[\"Head()\",null,null],[\"Remove()\",null,null],[\"Insert(6)\",null,null],[\"Head()\",null,null]]}"}
 ];
