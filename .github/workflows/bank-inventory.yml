@@ -4,6 +4,8 @@ on:
     branches: [v2-visual-system]
     paths:
       - 'qa/bank-inventory.js'
+      - 'qa/run-print-evidence.js'
+      - 'tests/print-evidence.test.js'
       - 'qa/compare-visual-evidence.js'
       - 'tests/visual-evidence.test.js'
       - 'qa/rendered-semantics.js'
@@ -20,7 +22,7 @@ permissions:
 jobs:
   inventory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0 mathjax@3.2.2
       - run: npx playwright install --with-deps chromium
       - run: mkdir -p evidence/bank-inventory
       - name: Inventory fixture regression
@@ -37,6 +39,10 @@ jobs:
           node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
       - name: Visual evidence regression
         run: node tests/visual-evidence.test.js
+      - name: Install PDF raster utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: A4 raster diagnostics regression
+        run: node tests/print-evidence.test.js
       - name: Checkout public website source
         uses: actions/checkout@v4
         with:
@@ -87,6 +93,11 @@ jobs:
           git -C website-source rev-parse HEAD > evidence/bank-inventory/mobile/website-commit.txt
           node qa/run-bank-inventory.js website-source evidence/bank-inventory/mobile
           node qa/compare-visual-evidence.js evidence/bank-inventory/mobile evidence/bank-inventory/mobile evidence/bank-inventory/mobile/visual-baseline.json
+      - name: Capture native A4 print evidence
+        if: success() || failure()
+        run: |
+          test -f evidence/bank-inventory/website-commit.txt
+          node qa/run-print-evidence.js website-source evidence/bank-inventory/print
       - uses: actions/upload-artifact@v4
         if: always()
         with:
