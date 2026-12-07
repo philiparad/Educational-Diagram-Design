@@ -43,12 +43,33 @@ async function run(base,out){
    await page.locator(b.root+' '+b.cardSelector).first().waitFor({timeout:15000});
    await page.addScriptTag({path:path.join(__dirname,'rendered-semantics.js')});
    await page.addScriptTag({path:path.join(__dirname,'bank-inventory.js')});
-   const states=[],visited=new Set(),identityErrors=[];
+   const states=[],visited=new Set(),identityErrors=[],visualEvidence=[];
+   const capture=process.env.EDD_CAPTURE_VISUAL==='1';
+   if(capture)fs.mkdirSync(path.join(out,'screenshots',b.name),{recursive:true});
    async function snapshot(name,currentQuestionId){
-    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute});
+    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute,captureMarkers:capture&&name==='expanded',capturePrefix:b.name});
     for(const q of data.questions)if(q.id)visited.add(q.id);
     if(data.summary.missingQuestionIds||data.summary.duplicateQuestionIds.length)identityErrors.push({state:name,summary:data.summary});
     for(const d of [...data.records,...data.outside])d.markupSha256=hash(d.markup);
+    if(capture&&name==='expanded'){
+     for(const d of data.records){
+      const identity=JSON.stringify([b.name,d.questionId,d.role,d.diagramId||d.ordinal]);
+      const filename=hash(identity)+'.png';
+      const relativePath='screenshots/'+b.name+'/'+filename;
+      const entry={identity,questionId:d.questionId,role:d.role,diagramId:d.diagramId,ordinal:d.ordinal,markupSha256:d.markupSha256,status:'NEEDS_REVIEW'};
+      try{
+       if(d.hidden)throw Error('Diagram remains hidden in expanded state');
+       const target=page.locator('[data-inventory-capture='+JSON.stringify(d.captureKey)+']');
+       if(await target.count()!==1)throw Error('Nonunique capture locator');
+       const box=await target.boundingBox();
+       if(!box||box.width<=0||box.height<=0)throw Error('Empty capture bounds');
+       const buffer=await target.screenshot({path:path.join(out,relativePath),animations:'disabled',timeout:5000});
+       Object.assign(entry,{status:'CAPTURED',path:relativePath,sha256:hash(buffer),width:box.width,height:box.height});
+      }catch(e){entry.error=e.message;}
+      visualEvidence.push(entry);
+     }
+     await page.evaluate(()=>document.querySelectorAll('[data-inventory-capture]').forEach(e=>e.removeAttribute('data-inventory-capture')));
+    }
     states.push({state:name,...data});
    }
    async function setSolutions(open){await page.locator(b.root+' '+b.cardSelector).evaluateAll((cards,open)=>{for(const card of cards)for(const d of card.querySelectorAll('details.solution,details.solution-detail'))d.open=open;},open);}
@@ -66,8 +87,9 @@ async function run(base,out){
    const report={bank:b.name,sourcePath:b.path,sourceSha256:hash(source),expectedQuestionIds:expected,visitedQuestionIds:[...visited],missing,unexpected,errors,identityErrors,blockedExternalResources:[...new Set(blocked)],states,coverage:expected&&!missing.length&&!unexpected.length&&!errors.length&&!identityErrors.length?'PASS':'NEEDS_REVIEW',limitations:['Print, lazy content and non-details solution controls require separate coverage','External resources intentionally blocked; not visual certification']};
    const semanticCounts={EXTRACTED:0,FAIL:0,UNAVAILABLE:0};
    for(const snapshot of states.filter(s=>s.state==='expanded'))for(const d of snapshot.records)semanticCounts[d.semanticStatus]++;
+   if(capture){report.visualEvidence=visualEvidence;report.visualStatus=visualEvidence.every(e=>e.status==='CAPTURED')?'CAPTURED_NEEDS_REVIEW':'NEEDS_REVIEW';}
    report.semanticCounts=semanticCounts;report.semanticStatus=semanticCounts.FAIL?'FAIL':semanticCounts.UNAVAILABLE?'NEEDS_REVIEW':'EXTRACTED';
-   fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,semanticCounts,semanticStatus:report.semanticStatus,errors});
+   fs.writeFileSync(path.join(out,b.name+'.json'),JSON.stringify(report,null,2));summary.push({bank:b.name,visited:visited.size,expected:expected?.length??null,coverage:report.coverage,semanticCounts,semanticStatus:report.semanticStatus,visualStatus:report.visualStatus,visualCaptured:visualEvidence.filter(e=>e.status==='CAPTURED').length,visualExpected:visualEvidence.length,errors});
   }catch(e){summary.push({bank:b.name,coverage:'FAIL',error:e.message});}finally{await context.close();}
  }
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
