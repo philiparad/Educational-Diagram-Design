@@ -108,5 +108,38 @@ function regression(points){
  const slope=xy/xx,intercept=my-slope*mx,r=yy===0?null:Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy)));
  return {slope,intercept,r,meanX:mx,meanY:my};
 }
-const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion,simulateAutomaton,regression};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+// Teacher-authored ordered call trees. Results are supplied, never inferred or executed.
+function callTree(data){
+ const nodes=[],edges=[],steps=[],seen=new Set(),stack=[],completed=new Set(),visited=new Set();
+ const scalar=v=>v===null||(['string','number','boolean'].includes(typeof v)&&String(v).length<=60&&(typeof v!=='number'||Number.isFinite(v)));
+ let leaf=0,maxDepth=0;
+ function build(n,depth,parent){
+  if(!n||typeof n!=='object'||Array.isArray(n)||seen.has(n)||depth>12||nodes.length>=80||typeof n.call!=='string'||!n.call.trim()||n.call.length>80||!Object.hasOwn(n,'result')||!scalar(n.result))throw Error('Invalid or oversized declared call tree');
+  if(Object.keys(n).some(k=>!['call','result','children'].includes(k)))throw Error('Unknown call field');
+  seen.add(n);
+  const children=n.children??[];
+  if(!Array.isArray(children)||children.length>8)throw Error('Invalid child calls');
+  const p={id:nodes.length,call:n.call,result:n.result,depth,children:[],x:0,y:65+depth*110};
+  nodes.push(p);maxDepth=Math.max(maxDepth,depth);
+  if(parent!==null)edges.push({from:parent,to:p.id});
+  p.children=children.map(c=>build(c,depth+1,p.id));
+  p.x=p.children.length?(nodes[p.children[0]].x+nodes[p.children.at(-1)].x)/2:leaf++;
+  return p.id;
+ }
+ build(data,0,null);
+ const cell=Math.max(160,...nodes.map(n=>Math.max(n.call.length,String(n.result).length)*10+50));
+ nodes.forEach(n=>{n.x=cell/2+40+n.x*(cell+32);n.width=cell;});
+ function snap(phase,p){
+  const result=phase==='return'?p.result:undefined;
+  steps.push({phase,id:p?.id??null,stack:stack.slice(),visited:[...visited],completed:[...completed],label:phase==='call'?p.call:phase==='base'?p.call+' — base case':phase==='return'?p.call+' = '+String(result):'Complete: '+data.call+' = '+String(data.result)});
+ }
+ function visit(id){
+  const p=nodes[id];stack.unshift(id);visited.add(id);snap('call',p);
+  if(!p.children.length)snap('base',p);
+  p.children.forEach(visit);completed.add(id);snap('return',p);stack.shift();
+ }
+ visit(0);snap('complete',null);
+ return {nodes,edges,steps,width:Math.max(320,80+leaf*(cell+32)-32),height:140+maxDepth*110,result:data.result};
+}
+const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion,callTree,simulateAutomaton,regression};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);
