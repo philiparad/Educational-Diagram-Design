@@ -56,3 +56,16 @@ assert.throws(()=>R.render('linked-graph',{...graph,nodes:[...graph.nodes,{...gr
 assert.throws(()=>R.render('linked-graph',{...graph,references:{first:'missing'}}));
 assert.throws(()=>R.render('linked-graph',{nodes:[{id:'A',value:1,next:'missing',row:0,col:0}]}));
 assert.match(R.render('linked-graph',{nodes:[{id:'A',value:1,next:'A',row:0,col:0}]}),/data-next-from="A" data-next-to="A"/);
+
+const mq={queues:[{name:'q',values:[2,4,6]},{name:'temp',values:[]}]};
+const mqs=R.render('multi-queue',mq);
+assert.match(mqs,/data-queue="q"/);assert.match(mqs,/data-queue="temp"/);assert.match(mqs,/Empty/);assert.match(mqs,/Head/);assert.match(mqs,/Tail/);
+assert.throws(()=>R.render('multi-queue',{queues:[mq.queues[0],mq.queues[0]]}));
+assert.throws(()=>R.render('multi-queue',{queues:[{name:'q',values:[null]}]}));
+const worksheet={columns:['Operation','Queue state','Return'],rows:[['Head()',null,null],['Remove()',null,null],['Insert(6)',null,null]]};
+const ws=R.render('trace-table',worksheet);
+assert.equal((ws.match(/data-worksheet-blank="true"/g)||[]).length,6);
+assert.match(ws,/Remove\(\)/);assert.ok(!ws.includes('data-answer'));
+assert.throws(()=>R.render('trace-table',{...worksheet,solutions:['secret-answer']}));
+assert.throws(()=>R.render('trace-table',{columns:['A','B'],rows:[['A']]}));
+assert.throws(()=>R.render('trace-table',{columns:['A','B'],rows:[['A',{answer:'secret'}]]}));
