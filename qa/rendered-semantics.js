@@ -549,6 +549,35 @@ function scatter(svg,expected){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'scatter',nodes,edges:[],ordered,labels:[expected.xLabel||'x',expected.yLabel||'y']},errors};
 }
+// Independently check bar chart values against visible labels, heights and baseline.
+function barChart(svg,expected){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail});
+ if(!Array.isArray(expected?.items)||!expected.items.length||expected.items.some(i=>typeof i.label!=='string'||!Number.isFinite(i.value)||i.value<0))throw Error('Independent expected bar data required');
+ const items=expected.items,near=(a,b,t=.001)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const texts=[...svg.querySelectorAll('text')],bars=[...svg.querySelectorAll('rect:not(defs rect)')].filter(e=>e.getAttribute('width')!=='100%'||e.getAttribute('height')!=='100%');
+ const vb=svg.viewBox.baseVal,w=(vb.width-120)/items.length,max=Math.max(1,...items.map(i=>i.value));
+ if(!near(vb.height,400)||!near(vb.x,0)||!near(vb.y,0)||!(w>0))fail('BAR_BOUNDS','Invalid plot domain');
+ if(bars.length!==items.length)fail('BAR_COUNT','Bar inventory');
+ const nodes=[],ordered=[],labels=[];
+ for(const [i,item] of items.entries()){
+  const b=bars[i],x=80+i*w,center=x+w/2,height=item.value/max*285;
+  if(!b||!near(num(b,'x'),x+w*.2)||!near(num(b,'width'),w*.6)||!near(num(b,'height'),height)||!near(num(b,'y')+num(b,'height'),320)||b.hasAttribute('transform'))fail('BAR_GEOMETRY',String(i));
+  const category=texts.filter(e=>near(num(e,'x'),center)&&near(num(e,'y'),345));
+  if(category.length!==1||category[0].textContent!==item.label)fail('BAR_CATEGORY',String(i));
+  const values=texts.filter(e=>near(num(e,'x'),center)&&near(num(e,'y'),311-height));
+  if(values.length!==1||values[0].textContent!==String(item.value))fail('BAR_VALUE',String(i));
+  nodes.push({id:String(i),value:num(b,'height')/285*max,label:category[0]?.textContent??''});ordered.push(String(i));labels.push(item.label);
+ }
+ const ticks=texts.filter(e=>near(num(e,'x'),33));
+ if(ticks.length!==5)fail('BAR_SCALE','Tick count');
+ for(let j=0;j<=4;j++){
+  const pos=324-285*j/4,want=String(Number((max*j/4).toPrecision(4))),matches=ticks.filter(e=>near(num(e,'y'),pos));
+  if(matches.length!==1||matches[0].textContent!==want)fail('BAR_SCALE',String(j));
+ }
+ if(texts.length!==5+2*items.length)fail('BAR_LABEL_COUNT','Unexpected visible labels');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'bar-chart',nodes,edges:[],ordered,labels},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -599,5 +628,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,scatter,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);

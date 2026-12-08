@@ -249,5 +249,23 @@ const {compareModels}=require('../qa/semantic-compare.js');
  }
  await renderScatter();await page.locator('circle[data-point="1"]').evaluate(e=>e.remove());assert.ok((await extractScatter()).errors.some(e=>e.code==='SCATTER_COUNT'));
  for(const d of [{points:[[1,2],[2,2]]},{points:[[-2,4],[0,0],[2,-4]]},{points:[[.1,.3],[.2,.6]],trend:false}]){await renderScatter(d);const got=await extractScatter(d);assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));}
+ // Independent bar values, category order, and scale mutation checks.
+ const barData={items:[{label:'א',value:0},{label:'B',value:5},{label:'C',value:10}]};
+ const renderBars=(d=barData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('bar-chart',d)},d);
+ const extractBars=(d=barData)=>page.evaluate(d=>EducationalRenderedSemantics.barChart(document.querySelector('main svg'),d),d);
+ await renderBars();let barResult=await extractBars();assert.equal(barResult.status,'EXTRACTED',JSON.stringify(barResult.errors));
+ assert.equal(compareModels({schema:1,kind:'bar-chart',nodes:[{id:'0',value:0,label:'א'},{id:'1',value:5,label:'B'},{id:'2',value:10,label:'C'}],edges:[],ordered:['0','1','2'],labels:['א','B','C']},barResult.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['rect[height="142.5"]','height','150','BAR_GEOMETRY'],
+ ['rect[height="285"]','y','40','BAR_GEOMETRY'],
+ ['text[y="345"]','textContent','wrong','BAR_CATEGORY'],
+ ['text[y="311"]','textContent','7','BAR_VALUE'],
+ ['text[x="33"]','textContent','99','BAR_SCALE']
+ ]){
+  await renderBars();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extractBars();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderBars();await page.locator('rect[height="285"]').evaluate(e=>e.remove());assert.ok((await extractBars()).errors.some(e=>e.code==='BAR_COUNT'));
+ for(const d of [{items:[{label:'zero',value:0}]},{items:[{label:'same',value:.25},{label:'same',value:.75}]}]){await renderBars(d);const got=await extractBars(d);assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));}
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
