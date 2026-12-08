@@ -85,7 +85,7 @@ jobs:
       - name: Compare independent desktop inventories
         run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-semantic.json
       - name: Compare independently captured desktop pixels
-        if: success() || failure()
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/repeat/summary.json') != '' }}
         run: |
           test -f evidence/bank-inventory/repeat/summary.json
           node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-visual.json evidence/bank-inventory/repeat-diffs

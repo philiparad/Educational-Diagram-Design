@@ -3953,7 +3953,7 @@
     {
       "key": "[\"linked-list\",\"Q-0054\",\"question\",1]",
       "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
-      "markupSha256": "b0b885342b564dd524746a820c90c9d5fe472904aae981199a03c973c2823e",
+      "markupSha256": "b0b885342b564dd524746a820c90c9b9d5fe472904aae981199a03c973c2823e",
       "independent": true,
       "provenance": "Transcribed from original textual sample Q-0054 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,0,1,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
       "model": {
