@@ -77,7 +77,13 @@ async function run(base,out){
        const box=await target.boundingBox();
        if(!box||box.width<=0||box.height<=0)throw Error('Empty capture bounds');
        entry.layout=await target.evaluate(e=>{const r=e.getBoundingClientRect(),width=document.documentElement.clientWidth;let clipping=[];for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p),b=p.getBoundingClientRect();if(['hidden','clip','auto','scroll'].includes(s.overflowX)&&p.clientWidth>0&&(r.left<b.left+p.clientLeft-1||r.right>b.left+p.clientLeft+p.clientWidth+1))clipping.push({tag:p.localName,overflowX:s.overflowX,id:p.id||null});}return {viewportWidth:width,diagramWidth:r.width,viewportOverflow:r.width>width+1,documentOverflow:document.documentElement.scrollWidth>width+1,clippingAncestors:clipping};});
-       const buffer=await target.screenshot({path:path.join(out,relativePath),animations:'disabled',timeout:5000});
+       // Record fractional capture geometry for repeatability diagnosis.
+       // Capture the entire element; do not crop or ignore its bottom edge.
+       const captureGeometry=await target.evaluate(e=>{
+        const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,scrollX:window.scrollX,scrollY:window.scrollY,devicePixelRatio:window.devicePixelRatio};
+       });
+       entry.captureGeometry=captureGeometry;
+       const buffer=await target.screenshot({path:path.join(out,relativePath),animations:'disabled',timeout:5000,scale:'css'});
        Object.assign(entry,{status:'CAPTURED',path:relativePath,sha256:hash(buffer),width:box.width,height:box.height});
       }catch(e){entry.error=e.message;}
       visualEvidence.push(entry);
