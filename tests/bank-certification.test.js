@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),{certify,banks}=require('../qa/certify-bank-semantics'),{digest,key}=require('../qa/semantic-compare');
+const model={schema:1,kind:'array',nodes:[{id:'0',value:1}],edges:[],ordered:['0']};
+const d={questionId:'q',role:'question',ordinal:1,markup:'<svg/>',markupSha256:digest('<svg/>'),semanticStatus:'EXTRACTED',semanticModel:model};
+const reports=banks.map(bank=>({bank,coverage:'PASS',sourceSha256:digest(bank),visitedQuestionIds:['q'],states:[{state:'expanded',records:[{...d}]}]}));
+const ref={key:key(banks[0],d),sourceSha256:reports[0].sourceSha256,markupSha256:d.markupSha256,model,provenance:'Independently specified test fixture',independent:true};
+const run=references=>certify(reports,{schemaVersion:1,references});
+assert.equal(run([]).summary.REFERENCE_MISSING,5);
+assert.equal(run([ref]).summary.REFERENCE_MATCH,1);
+assert.equal(run([ref]).releaseStatus,'BLOCKED');
+assert.equal(run([{...ref,sourceSha256:digest('stale')}]).summary.REFERENCE_STALE,1);
+assert.equal(run([{...ref,model:{...model,nodes:[{id:'0',value:9}]}}]).technicalStatus,'FAIL');
+assert.throws(()=>run([ref,ref]));assert.throws(()=>run([{...ref,independent:false}]));
+reports[1].states[0].records[0].semanticStatus='UNAVAILABLE';
+assert.equal(run([]).summary.EXTRACTION_UNAVAILABLE,1);
+reports[2].states[0].records[0].semanticStatus='FAIL';
+assert.equal(run([]).technicalStatus,'FAIL');
+console.log('Bank semantic certification fixtures passed');
