@@ -150,11 +150,26 @@ const queue=page.locator('edu-visual[type="queue"]:not(#solution-example)');
 await queue.getByRole('button',{name:'הבא',exact:true}).click();
 assert.ok((await queue.locator('svg').textContent()).includes('40'));
 await page.screenshot({path:'evidence/v2-gallery-desktop.png',fullPage:true});
+for(const width of [320,375,390,768]){
+ await page.setViewportSize({width,height:812});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const layouts=await page.locator('edu-visual').evaluateAll(nodes=>nodes.map(e=>{const v=e.shadowRoot.querySelector('.viewport'),s=v.querySelector('svg');return {size:v.dataset.size,width:v.clientWidth,svg:s.getBoundingClientRect().width,scroll:v.scrollWidth};}));
+ assert.ok(layouts.every(v=>v.size==='fit'&&v.svg<=v.width+1&&v.scroll<=v.width+1),JSON.stringify(layouts));
+ await page.screenshot({path:'evidence/v2-gallery-mobile-'+width+'.png',fullPage:true});
+}
 await page.setViewportSize({width:375,height:812});
-assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+const wide=page.locator('edu-visual[type="flowchart"]');
+await wide.locator('.size-toggle').click();
+assert.equal(await wide.locator('.size-toggle').getAttribute('aria-pressed'),'true');
+assert.ok(await wide.locator('.viewport').evaluate(v=>v.scrollWidth>v.clientWidth));
+await wide.locator('.size-toggle').click();
+assert.equal(await wide.locator('.size-toggle').getAttribute('aria-pressed'),'false');
+assert.ok(await wide.locator('.viewport').evaluate(v=>v.scrollWidth<=v.clientWidth+1));
 await page.screenshot({path:'evidence/v2-gallery-mobile.png',fullPage:true});
 await page.emulateMedia({media:'print'});
 assert.equal(await rec.locator('.controls').isVisible(),false);
+assert.equal(await rec.locator('.size-toggle').isVisible(),false);
+assert.ok(await page.locator('edu-visual').evaluateAll(nodes=>nodes.every(e=>parseFloat(getComputedStyle(e.shadowRoot.querySelector('svg')).maxHeight)<=210*96/25.4+1)));
 await page.pdf({path:'evidence/v2-gallery-a4.pdf',preferCSSPageSize:true});
 assert.deepEqual(errors,[]);
 
