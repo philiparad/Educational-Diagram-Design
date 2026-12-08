@@ -765,5 +765,24 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,flowchart,traceTable,recursionChain,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+// Explicit coverage registry; unsupported or unreviewed cases fail closed.
+const supportedTypes=Object.freeze(['array','queue','stack','linked','linked-graph','binary-tree','multi-queue','recursion-tree','automata','probability-tree','scatter','bar-chart','uml','flowchart','trace-table','recursion']);
+function validate(type,target,expected){
+ if(!supportedTypes.includes(type))return {status:'UNAVAILABLE',model:null,errors:[{code:'SEM_UNSUPPORTED',detail:String(type)}]};
+ if(!expected||typeof expected!=='object')return {status:'UNAVAILABLE',model:null,errors:[{code:'SEM_EXPECTED_REQUIRED',detail:type}]};
+ try{
+  if(type==='recursion')return recursionChain(target,expected);
+  const svg=target?.localName==='svg'?target:target?.shadowRoot?.querySelector('svg');
+  if(!svg)return {status:'FAIL',model:null,errors:[{code:'SEM_MISSING_SVG',detail:type}]};
+  const direct={scatter, 'bar-chart':barChart,uml,flowchart,'trace-table':traceTable};
+  if(Object.hasOwn(direct,type))return direct[type](svg,expected);
+  const got=extract(svg);
+  if(got.status!=='EXTRACTED')return got;
+  if(got.model.kind!==type||expected.schema!==1||expected.kind!==type)return {status:'FAIL',model:null,errors:[{code:'SEM_KIND_MISMATCH',detail:type}]};
+  const canon=m=>JSON.stringify([m.kind,m.nodes.map(n=>[n.id,n.value,n.label??null]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),m.edges.map(e=>[e.from,e.to,e.role,e.label??null]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),Object.entries(m.references??{}).sort(([a],[b])=>a.localeCompare(b)),m.ordered??[],m.labels??[]]);
+  if(canon(got.model)!==canon(expected))return {status:'FAIL',model:null,errors:[{code:'SEM_MODEL_MISMATCH',detail:type}]};
+  return got;
+ }catch(e){return {status:'FAIL',model:null,errors:[{code:'SEM_VALIDATOR_ERROR',detail:String(e.message)}]};}
+}
+root.EducationalRenderedSemantics=Object.freeze({supportedTypes,validate,extract,scatter,barChart,uml,flowchart,traceTable,recursionChain,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);

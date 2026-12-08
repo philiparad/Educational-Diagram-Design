@@ -4,11 +4,17 @@ const {compareModels}=require('../qa/semantic-compare.js');
 (async()=>{const browser=await chromium.launch();try{
  const page=await browser.newPage();await page.setContent('<main></main>');
  for(const name of ['src/visual-foundation.js','src/visual-renderer.js','qa/rendered-semantics.js'])await page.addScriptTag({path:path.resolve(__dirname,'..',name)});
+ const coverage=new Map();
+ const unified=async(type,expected,selector='main svg')=>{
+  const got=await page.locator(selector).evaluate((e,[type,expected])=>EducationalRenderedSemantics.validate(type,e,expected),[type,expected]);
+  assert.equal(got.status,'EXTRACTED',JSON.stringify({type,errors:got.errors}));
+  coverage.set(type,(coverage.get(type)||0)+1);return got;
+ };
  const data={nodes:[{id:'A',value:12,next:'C',row:0,col:0},{id:'B',value:'7',next:'C',row:1,col:0},{id:'C',value:9,next:null,row:0,col:1}],references:{first:'A',second:'B',empty:null}};
  const expected={schema:1,kind:'linked-graph',nodes:[{id:'A',value:12},{id:'B',value:'7'},{id:'C',value:9}],edges:[{from:'A',to:'C',role:'next'},{from:'B',to:'C',role:'next'}],references:{first:'A',second:'B',empty:null}};
  const render=()=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('linked-graph',d)},data);
  const extract=()=>page.evaluate(()=>EducationalRenderedSemantics.extract(document.querySelector('main svg')));
- await render();const result=await extract();assert.equal(result.status,'EXTRACTED',JSON.stringify(result.errors));assert.equal(compareModels(expected,result.model).status,'MODEL_MATCH');
+ await render();const result=await extract();assert.equal(result.status,'EXTRACTED',JSON.stringify(result.errors));assert.equal(compareModels(expected,result.model).status,'MODEL_MATCH');await unified('linked-graph',expected);
  for(const [selector,attr,value,code] of [
  ['[data-node-id="A"] text[data-semantic-value]','textContent','13','VISIBLE_VALUE_MISMATCH'],
  ['[data-next-from="A"]','data-next-to','B','POINTER_MISMATCH'],
@@ -30,7 +36,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
    const ordered=values.map((_,i)=>String(i)),nodes=values.map((value,i)=>({id:String(i),value}));
    const references=values.length?(kind==='queue'?{Head:'0',Tail:String(values.length-1)}:kind==='stack'?{Top:'0'}:kind==='linked'?{first:'0'}:{}):{};
    const edges=kind==='linked'?ordered.slice(1).map((to,i)=>({from:String(i),to,role:'next'})):[];
-   assert.equal(compareModels({schema:1,kind,nodes,edges,references,ordered},got.model).status,'MODEL_MATCH');
+   assert.equal(compareModels({schema:1,kind,nodes,edges,references,ordered},got.model).status,'MODEL_MATCH');await unified(kind,{schema:1,kind,nodes,edges,references,ordered});
   }
  }
  for(const [kind,selector,attr,value,code] of [
@@ -51,7 +57,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
  const treeData={value:8,left:{value:'3',right:{value:6}},right:{value:10,right:{value:14}}};
  const renderTree=(data=treeData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('binary-tree',d)},data);
  const expectedTree={schema:1,kind:'binary-tree',nodes:[{id:'0',value:8},{id:'1',value:'3'},{id:'2',value:6},{id:'3',value:10},{id:'4',value:14}],edges:[{from:'0',to:'1',role:'left'},{from:'1',to:'2',role:'right'},{from:'0',to:'3',role:'right'},{from:'3',to:'4',role:'right'}],references:{root:'0'},ordered:['1','2','0','3','4']};
- await renderTree();let treeResult=await extract();assert.equal(treeResult.status,'EXTRACTED',JSON.stringify(treeResult.errors));assert.equal(compareModels(expectedTree,treeResult.model).status,'MODEL_MATCH');
+ await renderTree();let treeResult=await extract();assert.equal(treeResult.status,'EXTRACTED',JSON.stringify(treeResult.errors));assert.equal(compareModels(expectedTree,treeResult.model).status,'MODEL_MATCH');await unified('binary-tree',expectedTree);
  await renderTree({value:true});treeResult=await extract();assert.equal(treeResult.status,'EXTRACTED',JSON.stringify(treeResult.errors));assert.equal(compareModels({schema:1,kind:'binary-tree',nodes:[{id:'0',value:true}],edges:[],references:{root:'0'},ordered:['0']},treeResult.model).status,'MODEL_MATCH');
  for(const [selector,attr,value,code] of [
  ['svg','data-tree-root','1','TREE_STRUCTURE'],
@@ -70,7 +76,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
  const mqData={queues:[{name:'q',values:[2,'4',true]},{name:'temp',values:[]},{name:'out',values:[9]}]};
  const renderMQ=()=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('multi-queue',d)},mqData);
  const expectedMQ={schema:1,kind:'multi-queue',nodes:[{id:'q0:0',value:2},{id:'q0:1',value:'4'},{id:'q0:2',value:true},{id:'q2:0',value:9}],edges:[{from:'q0:0',to:'q0:1',role:'next'},{from:'q0:1',to:'q0:2',role:'next'}],references:{'q0:Head':'q0:0','q0:Tail':'q0:2','q1:Head':null,'q1:Tail':null,'q2:Head':'q2:0','q2:Tail':'q2:0'},ordered:['q0:0','q0:1','q0:2','q2:0'],labels:['q','temp','out']};
- await renderMQ();const mq=await extract();assert.equal(mq.status,'EXTRACTED',JSON.stringify(mq.errors));assert.equal(compareModels(expectedMQ,mq.model).status,'MODEL_MATCH');
+ await renderMQ();const mq=await extract();assert.equal(mq.status,'EXTRACTED',JSON.stringify(mq.errors));assert.equal(compareModels(expectedMQ,mq.model).status,'MODEL_MATCH');await unified('multi-queue',expectedMQ);
  for(const [selector,attr,value,code] of [
  ['svg','data-queue-count','4','QUEUE_COUNT'],
  ['[data-queue="temp"]','data-queue','q','QUEUE_ID'],
@@ -106,7 +112,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
   const nodes=visited.flatMap(id=>[{id,value:names[Number(id)],label:done.includes(id)?'returned':id===active?'active':'visited'},...(done.includes(id)?[{id:'result:'+id,value:values[Number(id)]}]:[])]);
   const edges=[...visited.filter(id=>id!=='0').map(id=>({from:'0',to:id,role:'call'})),...done.map(id=>({from:id,to:'result:'+id,role:'return'}))];
   assert.equal(compareModels({schema:1,kind:'recursion-tree',nodes,edges,references:{root:'0',active},ordered,labels:['step:'+step,'phase:'+phase]},got.model).status,'MODEL_MATCH');
-  assert.equal(await page.locator('[data-call-result]').count(),done.length);
+  await unified('recursion-tree',{schema:1,kind:'recursion-tree',nodes,edges,references:{root:'0',active},ordered,labels:['step:'+step,'phase:'+phase]});assert.equal(await page.locator('[data-call-result]').count(),done.length);
  }
  for(const [step,selector,attr,value,code] of [
  [1,'[data-call-id="1"]','data-call-result','1','PREMATURE_RESULT'],
@@ -124,7 +130,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
  for(const active of [[],[0],[0,1],[2]]){
   await renderAuto(active);const got=await extract();assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));
   const expected={schema:1,kind:'automata',nodes:[{id:'q0',value:'q0',label:'ordinary'},{id:'q1',value:'q1',label:'ordinary'},{id:'q2',value:'q2',label:'accepting'}],edges:[{from:'q0',to:'q0',role:'transition',label:'0'},{from:'q0',to:'q1',role:'transition',label:'1'},{from:'q0',to:'q1',role:'transition',label:'0'},{from:'q1',to:'q0',role:'transition',label:'1'},{from:'q1',to:'q2',role:'transition',label:'0'},{from:'q2',to:'q2',role:'transition',label:'1'}],references:{start:'q0'},ordered:['q0','q1','q2'],labels:active.map(i=>'active:q'+i)};
-  assert.equal(compareModels(expected,got.model).status,'MODEL_MATCH');
+  assert.equal(compareModels(expected,got.model).status,'MODEL_MATCH');await unified('automata',expected);
  }
  const dfa={states:['even','odd'],start:'even',accept:['even'],edges:[['even','even','0'],['even','odd','1'],['odd','odd','0'],['odd','even','1']]};
  await page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('automata',d,{activeId:0})},dfa);
@@ -151,7 +157,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
  const renderProb=(data=probData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('probability-tree',d)},data);
  await renderProb();const prob=await extract();assert.equal(prob.status,'EXTRACTED',JSON.stringify(prob.errors));
  const expectedProb={schema:1,kind:'probability-tree',nodes:[{id:'0',value:'Start',label:'event'},{id:'1',value:'A',label:'event'},{id:'2',value:'B',label:'terminal'},{id:'3',value:'not B',label:'terminal'},{id:'4',value:'not A',label:'event'},{id:'5',value:'B',label:'terminal'},{id:'6',value:'not B',label:'terminal'}],edges:[{from:'0',to:'1',role:'branch',label:0.5},{from:'1',to:'2',role:'branch',label:0.75},{from:'1',to:'3',role:'branch',label:0.25},{from:'0',to:'4',role:'branch',label:0.5},{from:'4',to:'5',role:'branch',label:0},{from:'4',to:'6',role:'branch',label:1}],references:{root:'0'},labels:['0:1','1:0.5','2:0.375','3:0.125','4:0.5','5:0','6:0.5']};
- assert.equal(compareModels(expectedProb,prob.model).status,'MODEL_MATCH');
+ assert.equal(compareModels(expectedProb,prob.model).status,'MODEL_MATCH');await unified('probability-tree',expectedProb);
  await renderProb({label:'Certain'});const singleton=await extract();assert.equal(singleton.status,'EXTRACTED',JSON.stringify(singleton.errors));
  assert.equal(compareModels({schema:1,kind:'probability-tree',nodes:[{id:'0',value:'Certain',label:'terminal'}],edges:[],references:{root:'0'},labels:['0:1']},singleton.model).status,'MODEL_MATCH');
  for(const [selector,attr,value,code] of [
@@ -348,5 +354,23 @@ const {compareModels}=require('../qa/semantic-compare.js');
  await chain.locator('[data-semantic-value]').first().evaluate(e=>e.textContent='Factorial(9)');assert.equal((await auditChain(chainFixtures[0],1)).status,'FAIL');
  await mountChain(chainFixtures[0]);await chain.locator('output').evaluate(e=>e.textContent='1 / 8 — Factorial(2) = 99');assert.ok((await auditChain(chainFixtures[0],0)).errors.some(e=>e.code==='RECURSION_CHAIN_STATUS'));
  await mountChain(chainFixtures[0]);await chain.locator('.controls button').first().evaluate(e=>e.disabled=false);assert.ok((await auditChain(chainFixtures[0],0)).errors.some(e=>e.code==='RECURSION_CHAIN_CONTROLS'));
+ await renderScatter();await unified('scatter',scatterData);
+ await renderBars();await unified('bar-chart',barData);
+ await renderUml();await unified('uml',umlData);
+ await renderFlow();await unified('flowchart',flowData);
+ await renderTrace();await unified('trace-table',traceData);
+ await mountChain(chainFixtures[0]);await unified('recursion',{stack:chainFixtures[0].frames[0][0],label:chainFixtures[0].frames[0][1],step:0,total:chainFixtures[0].frames.length},'edu-visual');
+ await renderSequence('array',[1]);
+ const rejected=await page.locator('main svg').evaluate(e=>{
+  const v=EducationalRenderedSemantics.validate;
+  return [v('unknown',e,{}),v('array',e,null),v('queue',e,{schema:1,kind:'queue',nodes:[],edges:[]}),v('array',e,{schema:1,kind:'array',nodes:[{id:'0',value:9}],edges:[],ordered:['0']})];
+ });
+ assert.deepEqual(rejected.map(r=>r.status),['UNAVAILABLE','UNAVAILABLE','FAIL','FAIL']);
+ const types=await page.evaluate(()=>EducationalRenderedSemantics.supportedTypes);
+ assert.equal(types.length,16);assert.deepEqual([...coverage.keys()].sort(),[...types].sort());
+ const fs=require('node:fs');fs.mkdirSync('evidence',{recursive:true});
+ const report={schemaVersion:1,scope:'independent component regression fixtures',technicalStatus:'PASS',releaseStatus:'NEEDS_REVIEW',supported:types.length,verified:coverage.size,components:types.map(type=>({type,verifiedFixtures:coverage.get(type),status:'PASS'})),limitations:['Fixture coverage is not individual diagram or question-bank educational certification.','Visual inspection and independent question-specific expected data remain mandatory.']};
+ fs.writeFileSync('evidence/semantic-coverage.json',JSON.stringify(report,null,2));
+ console.log('Unified semantic coverage: '+coverage.size+'/'+types.length);
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
