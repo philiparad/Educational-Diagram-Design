@@ -284,5 +284,23 @@ const {compareModels}=require('../qa/semantic-compare.js');
  }
  await renderUml();await page.locator('text').filter({hasText:'- radius'}).evaluate(e=>e.textContent='- diameter');assert.ok((await extractUml()).errors.some(e=>e.code==='UML_FIELD'));
  await renderUml();await page.locator('text').filter({hasText:'+ Area()'}).first().evaluate(e=>e.textContent='+ Perimeter()');assert.ok((await extractUml()).errors.some(e=>e.code==='UML_METHOD'));
+ // Flowchart fixture: all five categories, decision branches and a reverse edge.
+ const flowData={nodes:[{id:'s',kind:'start',label:'Start',row:0,col:0},{id:'i',kind:'io',label:'קלט',row:1,col:0},{id:'d',kind:'decision',label:'x > 0?',row:2,col:0},{id:'p',kind:'process',label:'Update',row:2,col:1},{id:'e',kind:'end',label:'End',row:3,col:0}],edges:[{from:'s',to:'i'},{from:'i',to:'d'},{from:'d',to:'p',label:'Yes'},{from:'d',to:'e',label:'No'},{from:'p',to:'i'}]};
+ const renderFlow=()=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('flowchart',d)},flowData);
+ const extractFlow=()=>page.evaluate(d=>EducationalRenderedSemantics.flowchart(document.querySelector('main svg'),d),flowData);
+ await renderFlow();const flowResult=await extractFlow();assert.equal(flowResult.status,'EXTRACTED',JSON.stringify(flowResult.errors));
+ assert.equal(compareModels({schema:1,kind:'flowchart',nodes:flowData.nodes.map(n=>({id:n.id,value:n.label,label:n.kind})),edges:flowData.edges.map(e=>({from:e.from,to:e.to,role:'flow',label:e.label??''}))},flowResult.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['rect[rx="38"]','rx','5','FLOW_NODE_SHAPE'],
+ ['path[fill="white"]','d','M0 0 L10 10 Z','FLOW_NODE_SHAPE'],
+ ['path[marker-end]','d','M0 0 L10 10','FLOW_EDGE'],
+ ['path[marker-end]','marker-end','url(#missing)','FLOW_EDGE']
+ ]){
+  await renderFlow();await page.locator(selector).first().evaluate((e,[a,v])=>e.setAttribute(a,v),[attr,value]);
+  const bad=await extractFlow();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderFlow();await page.locator('text').filter({hasText:'Yes'}).evaluate(e=>e.textContent='No');assert.ok((await extractFlow()).errors.some(e=>e.code==='FLOW_EDGE_LABEL'));
+ await renderFlow();await page.locator('text').filter({hasText:'Update'}).evaluate(e=>e.textContent='Delete');assert.ok((await extractFlow()).errors.some(e=>e.code==='FLOW_NODE_LABEL'));
+ await renderFlow();await page.locator('path[marker-end]').first().evaluate(e=>e.remove());assert.ok((await extractFlow()).errors.some(e=>e.code==='FLOW_EDGE'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -618,6 +618,49 @@ function uml(svg,expected){
  if(usedPaths.size!==paths.length)fail('UML_EDGE_COUNT','Unexpected paths');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'uml',nodes,edges},errors};
 }
+// Validate flowchart against an independently provided graph and visible SVG geometry.
+function flowchart(svg,expected){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail});
+ if(!Array.isArray(expected?.nodes)||!expected.nodes.length||!Array.isArray(expected.edges))throw Error('Independent expected flowchart required');
+ const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<.01;
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const nodes=expected.nodes,edges=expected.edges,map=new Map(nodes.map(n=>[n.id,n]));
+ const maxCol=Math.max(...nodes.map(n=>n.col)),maxRow=Math.max(...nodes.map(n=>n.row)),vb=svg.viewBox.baseVal,w=(vb.width-100-76*maxCol)/(1+maxCol);
+ const cx=n=>50+w/2+n.col*(w+76),cy=n=>60+n.row*136;
+ if(!(w>=160)||!near(vb.height,120+maxRow*136)||!near(vb.x,0)||!near(vb.y,0))fail('FLOW_BOUNDS','Invalid diagram bounds');
+ const rects=[...svg.querySelectorAll('rect:not(defs rect)')].filter(e=>e.getAttribute('width')!=='100%'||e.getAttribute('height')!=='100%');
+ const paths=[...svg.querySelectorAll('path:not(defs path)')],connectors=paths.filter(p=>p.hasAttribute('marker-end')),shapes=paths.filter(p=>!p.hasAttribute('marker-end'));
+ const texts=[...svg.querySelectorAll('text')],usedText=new Set(),usedShapes=new Set(),usedEdges=new Set(),resultNodes=[],resultEdges=[];
+ function textAt(x,y,value,code){const t=texts.find(e=>!usedText.has(e)&&near(num(e,'x'),x)&&near(num(e,'y'),y)&&e.textContent===value&&!e.hasAttribute('transform'));if(!t)fail(code,value);else usedText.add(t);}
+ function polygon(p,points){
+  if(p.hasAttribute('transform'))return false;
+  try{let at=0;const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);for(let i=0;i<=points.length;i++){const a=points[i%points.length];if(i)at+=dist(points[i-1],a);const q=p.getPointAtLength(at);if(!near(q.x,a[0])||!near(q.y,a[1]))return false;}return near(p.getTotalLength(),at)&&/z\s*$/i.test(p.getAttribute('d')||'');}catch{return false;}
+ }
+ for(const n of nodes){
+  const x=cx(n),y=cy(n);let shape;
+  if(n.kind==='decision'||n.kind==='io'){
+   const pts=n.kind==='decision'?[[x,y-38],[x+w/2,y],[x,y+38],[x-w/2,y]]:[[x-w/2+20,y-38],[x+w/2,y-38],[x+w/2-20,y+38],[x-w/2,y+38]];
+   shape=shapes.find(p=>!usedShapes.has(p)&&polygon(p,pts));
+  }else shape=rects.find(e=>!usedShapes.has(e)&&!e.hasAttribute('transform')&&near(num(e,'x'),x-w/2)&&near(num(e,'y'),y-38)&&near(num(e,'width'),w)&&near(num(e,'height'),76)&&near(num(e,'rx'),n.kind==='process'?5:38));
+  if(!shape)fail('FLOW_NODE_SHAPE',n.id);else usedShapes.add(shape);
+  textAt(x,y+5,n.label,'FLOW_NODE_LABEL');
+  resultNodes.push({id:n.id,value:n.label,label:n.kind});
+ }
+ for(const e of edges){
+  const a=map.get(e.from),b=map.get(e.to);
+  if(!a||!b){fail('FLOW_EDGE',String(e.from));continue;}
+  const x=cx(a),y=cy(a),X=cx(b),Y=cy(b),horizontal=a.row===b.row,sign=Math.sign(horizontal?X-x:Y-y),rail=y+sign*68;
+  const start=horizontal?[x+sign*w/2,y]:[x,y+sign*38],end=horizontal?[X-sign*(w/2+5),Y]:[X,Y-sign*43];
+  const path=connectors.find(p=>{if(usedEdges.has(p)||p.hasAttribute('transform'))return false;try{const s=p.getPointAtLength(0),t=p.getPointAtLength(p.getTotalLength());const id=p.getAttribute('marker-end')?.match(/^url\(#(.+)\)$/)?.[1],marker=[...svg.querySelectorAll('marker')].find(m=>m.id===id);return marker?.getAttribute('orient')==='auto'&&near(s.x,start[0])&&near(s.y,start[1])&&near(t.x,end[0])&&near(t.y,end[1]);}catch{return false;}});
+  if(!path)fail('FLOW_EDGE',e.from+' → '+e.to);else usedEdges.add(path);
+  if(e.label)textAt((x+X)/2,horizontal?y-10:rail-9,e.label,'FLOW_EDGE_LABEL');
+  resultEdges.push({from:e.from,to:e.to,role:'flow',label:e.label??''});
+ }
+ if(usedShapes.size!==rects.length+shapes.length)fail('FLOW_NODE_COUNT','Unexpected shapes');
+ if(usedEdges.size!==connectors.length)fail('FLOW_EDGE_COUNT','Unexpected connections');
+ if(usedText.size!==texts.length)fail('FLOW_LABEL_COUNT','Unexpected text');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'flowchart',nodes:resultNodes,edges:resultEdges},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -668,5 +711,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,flowchart,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);
