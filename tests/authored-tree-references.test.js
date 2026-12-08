@@ -11,6 +11,6 @@ const m={schemaVersion:1,sourceSha256:sha,references:[{key,tree,provenance:'fixt
 assert.equal(compareAuthored(html,report,m).summary.matches,1);
 assert.equal(compareAuthored(html,report,{...m,references:[{...m.references[0],tree:[8,null,[3,null,null]]}]}).records[0].comparison.status,'MODEL_MISMATCH');
 assert.throws(()=>compareAuthored('changed',report,m),/Pinned source mismatch/);
-assert.equal(manifest.references.length,5);
+assert.equal(manifest.references.length,17);
 assert.equal(treeModel(manifest.references[1].tree).nodes.filter(n=>n.value===27).length,3);
 console.log('Authored tree reference fixtures PASS');

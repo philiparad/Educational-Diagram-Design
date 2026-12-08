@@ -131,6 +131,390 @@
         ]
       ],
       "provenance": "Written counterexample specifies 23 as right child of 10 in left subtree of 20."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2023-factor\",\"solution\",\"bt-bagrut-2023-factor-D1\"]",
+      "tree": [
+        150,
+        [
+          2,
+          null,
+          null
+        ],
+        [
+          75,
+          [
+            3,
+            null,
+            null
+          ],
+          [
+            25,
+            [
+              5,
+              null,
+              null
+            ],
+            [
+              5,
+              null,
+              null
+            ]
+          ]
+        ]
+      ],
+      "provenance": "Question specifies smallest divisor; independently factor 150=2×75, 75=3×25, 25=5×5."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-rebuild-02\",\"solution\",\"bt-extract-rebuild-02-D1\"]",
+      "tree": [
+        "A",
+        [
+          "B",
+          [
+            "D",
+            null,
+            null
+          ],
+          [
+            "E",
+            null,
+            null
+          ]
+        ],
+        [
+          "C",
+          [
+            "F",
+            null,
+            null
+          ],
+          [
+            "G",
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder A B D E C F G and inorder D B E A F C G."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-rebuild-03\",\"solution\",\"bt-extract-rebuild-03-D1\"]",
+      "tree": [
+        15,
+        [
+          7,
+          [
+            3,
+            null,
+            null
+          ],
+          [
+            9,
+            null,
+            null
+          ]
+        ],
+        [
+          20,
+          [
+            18,
+            null,
+            null
+          ],
+          [
+            25,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-rebuild-05\",\"solution\",\"bt-extract-rebuild-05-D1\"]",
+      "tree": [
+        30,
+        [
+          10,
+          [
+            5,
+            null,
+            null
+          ],
+          [
+            20,
+            null,
+            null
+          ]
+        ],
+        [
+          40,
+          [
+            35,
+            null,
+            null
+          ],
+          [
+            50,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-rebuild-06\",\"solution\",\"bt-extract-rebuild-06-D1\"]",
+      "tree": [
+        9,
+        [
+          7,
+          [
+            2,
+            null,
+            null
+          ],
+          [
+            8,
+            null,
+            null
+          ]
+        ],
+        [
+          15,
+          [
+            11,
+            null,
+            null
+          ],
+          [
+            20,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-path-rebuild-58\",\"solution\",\"bt-path-rebuild-58-D1\"]",
+      "tree": [
+        "M",
+        [
+          "E",
+          [
+            "R",
+            [
+              "G",
+              null,
+              null
+            ],
+            null
+          ],
+          null
+        ],
+        [
+          "L",
+          null,
+          [
+            "P",
+            null,
+            [
+              "Q",
+              [
+                "F",
+                null,
+                null
+              ],
+              [
+                "K",
+                null,
+                null
+              ]
+            ]
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from character traversal sequences and written solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-rebuild-01\",\"solution\",\"bt-rebuild-01-D1\"]",
+      "tree": [
+        8,
+        [
+          4,
+          [
+            2,
+            null,
+            null
+          ],
+          [
+            6,
+            null,
+            null
+          ]
+        ],
+        [
+          12,
+          [
+            10,
+            null,
+            null
+          ],
+          [
+            14,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-rebuild-04\",\"solution\",\"bt-rebuild-04-D1\"]",
+      "tree": [
+        1,
+        [
+          2,
+          [
+            4,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null
+          ]
+        ],
+        [
+          3,
+          null,
+          [
+            6,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-rebuild-07\",\"solution\",\"bt-rebuild-07-D1\"]",
+      "tree": [
+        1,
+        null,
+        [
+          2,
+          null,
+          [
+            3,
+            null,
+            [
+              4,
+              null,
+              [
+                5,
+                null,
+                null
+              ]
+            ]
+          ]
+        ]
+      ],
+      "provenance": "Equal ascending preorder and inorder imply right-only chain."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-rebuild-08\",\"solution\",\"bt-rebuild-08-D1\"]",
+      "tree": [
+        5,
+        [
+          3,
+          [
+            2,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null
+          ]
+        ],
+        [
+          9,
+          [
+            7,
+            null,
+            [
+              8,
+              null,
+              null
+            ]
+          ],
+          null
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-rebuild-09\",\"solution\",\"bt-extract-rebuild-09-D1\"]",
+      "tree": [
+        10,
+        [
+          6,
+          [
+            4,
+            null,
+            null
+          ],
+          [
+            8,
+            null,
+            null
+          ]
+        ],
+        [
+          14,
+          [
+            12,
+            null,
+            null
+          ],
+          [
+            16,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Reconstructed from given preorder and inorder."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-rebuild-10\",\"solution\",\"bt-extract-rebuild-10-D1\"]",
+      "tree": [
+        1,
+        [
+          2,
+          [
+            4,
+            null,
+            null
+          ],
+          null
+        ],
+        [
+          3,
+          [
+            4,
+            null,
+            null
+          ],
+          null
+        ]
+      ],
+      "provenance": "Given traversals partition duplicate 4 into distinct left and right subtrees."
     }
   ]
 }
