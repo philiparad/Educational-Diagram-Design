@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {treeModel,derive}=require('../qa/reference-models/derive-tree-candidates');
+const t=treeModel([8,[3,[1,null,null],[6,null,null]],[10,null,[14,null,null]]]);
+assert.deepEqual(t.ordered,['rootLL','rootL','rootLR','root','rootR','rootRR']);
+assert.deepEqual(t.edges.map(e=>e.role),['left','left','right','right','right']);
+assert.equal(t.nodes.length,6);
+assert.deepEqual(treeModel([7,null,[7,null,null]]).nodes,[{id:'root',value:7},{id:'rootR',value:7}]);
+assert.deepEqual(treeModel(['*',['3',null,null],null]).nodes.map(n=>n.value),['*','3']);
+assert.throws(()=>treeModel([1,2,null]),/Invalid question tree/);
+assert.throws(()=>treeModel(null),/Empty tree/);
+assert.throws(()=>derive('wrong revision',{}),/Pinned source mismatch/);
+console.log('Binary tree source candidate fixtures PASS');

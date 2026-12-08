@@ -6,6 +6,7 @@ on:
       - 'qa/bank-inventory.js'
       - 'qa/certify-bank-semantics.js'
       - 'tests/bank-certification.test.js'
+      - 'tests/tree-reference-candidates.test.js'
       - 'qa/reference-models/**'
       - 'qa/run-print-evidence.js'
       - 'tests/print-evidence.test.js'
@@ -42,6 +43,8 @@ jobs:
           node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
       - name: Semantic certification fixtures
         run: node tests/bank-certification.test.js
+      - name: Binary tree source reference fixtures
+        run: node tests/tree-reference-candidates.test.js
       - name: Visual evidence regression
         run: node tests/visual-evidence.test.js
       - name: Install PDF raster utilities
@@ -70,6 +73,8 @@ jobs:
         run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
       - name: Generate per-diagram semantic certification report
         run: node qa/certify-bank-semantics.js evidence/bank-inventory qa/reference-models/banks.json evidence/bank-inventory/certification.json
+      - name: Compare original question tree states
+        run: node qa/reference-models/derive-tree-candidates.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-reference-candidates.json
       - name: Validate inventory baseline integrity
         run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
       - name: Verify captured visual baseline integrity
