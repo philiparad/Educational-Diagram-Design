@@ -504,6 +504,51 @@ function legacyCallTrace(svg,model){
  labels.push(show?'returns:visible':'returns:omitted');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'call-trace',nodes,edges,ordered,labels},errors};
 }
+// Scatter audit: reconstruct values from visible tick text and circle geometry.
+function scatter(svg,expected){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail});
+ const near=(a,b,t=0.001)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const texts=[...svg.querySelectorAll('text')];
+ const ticks=(axis)=>texts.filter(e=>axis==='x'?near(num(e,'y'),387):near(num(e,'x'),50)).map(e=>({v:Number(e.textContent),p:num(e,axis==='x'?'x':'y'),text:e.textContent})).sort((a,b)=>a.v-b.v);
+ const xs=ticks('x'),ys=ticks('y');
+ function scale(a,start,end){
+  if(a.length<2||a.some(t=>!t.text.trim()||!Number.isFinite(t.v)||!Number.isFinite(t.p)))return null;
+  const lo=a[0].v,hi=a.at(-1).v;
+  if(!(hi>lo)||!near(a[0].p,start)||!near(a.at(-1).p,end))return null;
+  const step=a[1].v-lo;
+  if(!(step>0)||a.some((t,i)=>!near(t.v,lo+i*step,Math.max(Math.abs(step)*1e-8,Number.EPSILON*Math.abs(hi)*4))||!near(t.p,start+(t.v-lo)/(hi-lo)*(end-start))))return null;
+  return {value:p=>lo+(p-start)/(end-start)*(hi-lo),pixel:v=>start+(v-lo)/(hi-lo)*(end-start),lo,hi};
+ }
+ const X=scale(xs,90,700),Y=scale(ys,365,40);
+ if(!X||!Y)fail('SCATTER_AXIS','Missing or inconsistent visible scale');
+ if(!expected||!Array.isArray(expected.points)||expected.points.length<2||expected.points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('Independent expected scatter data required');
+ const points=expected.points,marks=[...svg.querySelectorAll('circle[data-point]')],nodes=[],ordered=[];
+ if(marks.length!==points.length||svg.querySelectorAll('circle:not(defs circle)').length!==points.length)fail('SCATTER_COUNT','Point inventory');
+ marks.forEach((e,i)=>{
+  const x=num(e,'cx'),y=num(e,'cy'),p=points[i];
+  if(e.getAttribute('data-point')!==String(i)||!p||!X||!Y||!near(x,X.pixel(p[0]))||!near(y,Y.pixel(p[1]))||x<89.999||x>700.001||y<39.999||y>365.001||!(num(e,'r')>0)||e.hasAttribute('transform'))fail('SCATTER_POINT',String(i));
+  if(p&&X&&Y){nodes.push({id:String(i)+':x',value:X.value(x)},{id:String(i)+':y',value:Y.value(y)});ordered.push(String(i)+':x',String(i)+':y');}
+ });
+ for(const [y,want] of [[415,expected.xLabel||'x'],[24,expected.yLabel||'y']]){
+  const matches=texts.filter(e=>near(num(e,'y'),y)&&near(num(e,'x'),395));
+  if(matches.length!==1||matches[0].textContent!==want)fail('SCATTER_LABEL',want);
+ }
+ // Pairwise centered sums computed independently of renderer regression function.
+ let xx=0,yy=0,xy=0;
+ for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){const dx=points[i][0]-points[j][0],dy=points[i][1]-points[j][1];xx+=dx*dx;yy+=dy*dy;xy+=dx*dy;}
+ const slope=xy/xx,mx=points.reduce((s,p)=>s+p[0],0)/points.length,my=points.reduce((s,p)=>s+p[1],0)/points.length;
+ const r=yy===0?null:Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy)));
+ const trend=[...svg.querySelectorAll('path[stroke-width="2"]:not(defs path)')],rlabels=texts.filter(e=>near(num(e,'y'),442));
+ if(expected.trend===false){if(trend.length||rlabels.length)fail('SCATTER_UNEXPECTED_TREND','Trend disabled');}
+ else{
+  const want='r = '+(r===null?'undefined':String(Number(r.toPrecision(5))));
+  if(rlabels.length!==1||rlabels[0].textContent!==want)fail('SCATTER_CORRELATION',want);
+  if(trend.length!==1||!X||!Y||!Number.isFinite(slope))fail('SCATTER_TREND','Missing trend');
+  else try{const e=trend[0],a=e.getPointAtLength(0),b=e.getPointAtLength(e.getTotalLength());if(e.hasAttribute('transform')||!near(a.x,90)||!near(b.x,700)||!near(a.y,Y.pixel(my+slope*(X.lo-mx)))||!near(b.y,Y.pixel(my+slope*(X.hi-mx))))fail('SCATTER_TREND','Regression endpoints');}catch(e){fail('SCATTER_TREND',e.message);}
+ }
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'scatter',nodes,edges:[],ordered,labels:[expected.xLabel||'x',expected.yLabel||'y']},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -554,5 +599,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+root.EducationalRenderedSemantics=Object.freeze({extract,scatter,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);

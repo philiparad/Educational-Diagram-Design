@@ -231,5 +231,23 @@ const {compareModels}=require('../qa/semantic-compare.js');
  await mountLegacy(treeMarkup);await page.locator('main svg line').first().evaluate(e=>e.parentNode.append(e.cloneNode(true)));
  assert.ok((await extractLegacyTree()).errors.some(e=>e.code==='TREE_EDGE_MULTIPLICITY'));
  await mountLegacy(treeMarkup);await page.locator('line[x1="75"]').evaluate(e=>e.remove());assert.equal((await extractLegacyTree()).status,'FAIL');
+ // Scatter expected points are independent of the renderer's visible coordinates.
+ const scatterData={points:[[1,3],[2,5],[3,7]],xLabel:'ציון',yLabel:'שעות'};
+ const renderScatter=(d=scatterData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('scatter',d)},d);
+ const extractScatter=(d=scatterData)=>page.evaluate(d=>EducationalRenderedSemantics.scatter(document.querySelector('main svg'),d),d);
+ await renderScatter();assert.equal((await extractScatter()).status,'EXTRACTED');
+ for(const [selector,attr,value,code] of [
+ ['circle[data-point="1"]','cx','99','SCATTER_POINT'],
+ ['circle[data-point="0"]','data-point','1','SCATTER_POINT'],
+ ['text[y="387"]','textContent','100','SCATTER_AXIS'],
+ ['text[y="415"]','textContent','wrong','SCATTER_LABEL'],
+ ['text[y="442"]','textContent','r = 0','SCATTER_CORRELATION'],
+ ['path[stroke-width="2"]','d','M90 40 L700 365','SCATTER_TREND']
+ ]){
+  await renderScatter();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extractScatter();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderScatter();await page.locator('circle[data-point="1"]').evaluate(e=>e.remove());assert.ok((await extractScatter()).errors.some(e=>e.code==='SCATTER_COUNT'));
+ for(const d of [{points:[[1,2],[2,2]]},{points:[[-2,4],[0,0],[2,-4]]},{points:[[.1,.3],[.2,.6]],trend:false}]){await renderScatter(d);const got=await extractScatter(d);assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));}
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
