@@ -27,15 +27,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1 jsxgraph@1.10.1 mathjax@3.2.2
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 jsxgraph@1.10.1 mathjax@3.2.2 pngjs@7.0.0
       - run: mkdir -p evidence
       - run: npx playwright install --with-deps chromium
+      - name: Install PDF raster utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: |
           mkdir -p evidence
           python3 -m http.server 8765 --bind 127.0.0.1 > evidence/server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
           node tests/browser.js
           node tests/rendered-semantics.test.js
+          node tests/gallery-pagination.test.js
+          node qa/check-gallery-pagination.js evidence/v2-gallery-a4.pdf evidence/gallery-pagination
       - uses: actions/upload-artifact@v4
         if: always()
         with:
