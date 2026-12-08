@@ -15,3 +15,42 @@ assert.equal(run([]).summary.EXTRACTION_UNAVAILABLE,1);
 reports[2].states[0].records[0].semanticStatus='FAIL';
 assert.equal(run([]).technicalStatus,'FAIL');
 console.log('Bank semantic certification fixtures passed');
+
+const {canonicalModel}=require('../qa/semantic-compare');
+const named={...d,diagramId:'tree-D1'};
+const fixtures=banks.map(bank=>({bank,coverage:'PASS',sourceSha256:digest(bank),visitedQuestionIds:['q'],states:[{state:'expanded',records:[{...named}]}]}));
+const mkRef=(r,d)=>({key:key(r.bank,d),sourceSha256:r.sourceSha256,markupSha256:d.markupSha256,independent:true,model:d.semanticModel,provenance:'Independently authored exact fixture'});
+const exact=fixtures.filter(x=>x.bank!=='binary-tree').map(x=>mkRef(x,named));
+const tree=fixtures.find(x=>x.bank==='binary-tree');
+const scoped={...mkRef(tree,named),verdict:'PASS',strategy:'BANK_TEXT_CONSTRAINTS',finding:'Constraint independently checked; exact example not specified.',modelSha256:digest(JSON.stringify(canonicalModel(model)))};
+delete scoped.model;
+const assess=(reviews,refs=exact,data=fixtures)=>certify(data,{schemaVersion:1,references:refs},{schemaVersion:1,policy:'nonunique-source-evidence-v1',reviews});
+assert.equal(assess([]).semanticGate,'BLOCKED');
+assert.equal(assess([scoped]).semanticGate,'PASS');
+assert.equal(assess([scoped]).releaseStatus,'BLOCKED');
+assert.equal(assess([scoped]).summary.REFERENCE_MATCH,4);
+assert.equal(assess([scoped]).summary.NONUNIQUE_REVIEW_PASS,1);
+for(const field of ['sourceSha256','markupSha256','modelSha256']){
+ const changed=assess([{...scoped,[field]:digest('stale')}]);
+ assert.equal(changed.summary.NONUNIQUE_REVIEW_STALE,1);
+ assert.equal(changed.semanticGate,'BLOCKED');
+}
+assert.equal(assess([{...scoped,verdict:'FAIL'}]).semanticGate,'FAIL');
+assert.equal(assess([{...scoped,key:JSON.stringify(['binary-tree','unused','question','tree-D1'])}]).semanticGate,'FAIL');
+const noExtraction=structuredClone(fixtures);
+noExtraction.find(r=>r.bank==='binary-tree').states[0].records[0].semanticStatus='UNAVAILABLE';
+assert.equal(assess([scoped],exact,noExtraction).semanticGate,'BLOCKED');
+const changedExact=exact.map((r,i)=>i===0?{...r,model:{...model,nodes:[{id:'0',value:9}]}}:r);
+assert.equal(assess([scoped],changedExact).semanticGate,'FAIL');
+assert.throws(()=>assess([scoped,scoped]));
+assert.throws(()=>assess([scoped],[...exact,mkRef(tree,named)]));
+assert.throws(()=>assess([{...scoped,independent:false}]));
+assert.throws(()=>assess([{...scoped,strategy:'EXACT_REFERENCE'}]));
+assert.throws(()=>assess([{...scoped,finding:''}]));
+const rec=fixtures.find(x=>x.bank==='recursion');
+const executed={...scoped,key:key('recursion',named),sourceSha256:rec.sourceSha256,strategy:'EXECUTED_MATRIX_ILLUSTRATION',
+ detail:{caption:'Example only',contract:'Rectangular array',input:[[1,2]],oracle:{result:2},actual:{result:2,extra:true}}};
+const recReviewExact=[...exact.filter(x=>x.key!==executed.key),mkRef(tree,named)];
+assert.equal(assess([executed],recReviewExact).semanticGate,'PASS');
+assert.throws(()=>assess([{...executed,detail:{...executed.detail,actual:{result:9}}}],recReviewExact));
+console.log('Nonunique policy fixtures passed: exact path untouched, fail-closed binding, scope and executable oracle checks');

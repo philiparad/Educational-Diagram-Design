@@ -33,9 +33,9 @@ For repeatable authoring, start with the matching gallery template, retain its g
 **Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
 
 
-## V2.0.0-alpha.12 (development only)
+## V2.0.0-alpha.14 — opt-in Gallery compatibility release
 
-The versioned browser bundle is available on the `v2-visual-system` branch at `dist/v2.0.0-alpha.12/educational-diagrams.js`. It has not been promoted to GitHub Pages or approved for production use. Copy this file beside an experimental HTML document and load it with a deferred script:
+The reviewed V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This is an opt-in prerelease, not a replacement for the V1.3.0 default. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>
@@ -58,4 +58,4 @@ The [Question Bank Inventory workflow](.github/workflows/bank-inventory.yml) cap
 
 ### Verified regression update — December 8, 2026
 
-Inventory run [47903422424](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424) passed all technical steps on commit `819fc72ff712b7755cd5744b884055e5ecfde7c4`: 499/499 independent desktop PNGs matched exactly; mobile capture and native A4 checks passed; 1,409 print pages across ten modes had no near-blank or edge-ink warnings. The earlier three pixel discrepancies and A4 rounding blocker are resolved in this run. Evidence artifact: [16099071533](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424/artifacts/16099071533). Inventory comparison covers 864 questions, 499 diagrams, and 353 extracted semantic models; repeatability is not independent semantic validation. The newer [Diagram QA run 47948360879](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47948360879) passed unit, deterministic build, all distribution syntax, and browser tests on `e466fff34f31cdeaba4cfa926dd8d5c4bb637000`. Independent visual and semantic reviews and external QA completion are still required; production remains BLOCKED.
+Inventory run [47903422424](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424) passed all technical steps on commit `819fc72ff712b7755cd5744b884055e5ecfde7c4`: 499/499 independent desktop PNGs matched exactly; mobile capture and native A4 checks passed; 1,409 print pages across ten modes had no near-blank or edge-ink warnings. The earlier three pixel discrepancies and A4 rounding blocker are resolved in this run. Evidence artifact: [16099071533](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424/artifacts/16099071533). Inventory comparison covers 864 questions, 499 diagrams, and 353 extracted semantic models; repeatability is not independent semantic validation. The newer [Diagram QA run 47948360879](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47948360879) passed unit, deterministic build, all distribution syntax, and browser tests on `e466fff34f31cdeaba4cfa926dd8d5c4bb637000`. These are historical development runs. For the staged alpha.14 release, see the coordinated inventory, browser, and companion website checks on the release pull requests.

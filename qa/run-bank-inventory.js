@@ -2,6 +2,7 @@
    Usage: node qa/run-bank-inventory.js <local website checkout> <output directory> */
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const {chromium}=require('playwright');
+const {PNG}=require('pngjs');
 const banks=[
  {name:'complexity',path:'computers/complexity/Complexity_Questions_Bank.html',root:'#host',cardSelector:'article[data-id]',navigation:'hash',json:'bankData'},
  {name:'recursion',path:'computers/recursion/Recursion_Bank.html',root:'#questionHost',cardSelector:'article.card',navigation:'hash',json:'bankData'},
@@ -47,12 +48,13 @@ async function run(base,out){
    await page.locator(b.root+' '+b.cardSelector).first().waitFor({timeout:15000});
    await page.addScriptTag({path:path.join(__dirname,'rendered-semantics.js')});
    await page.addScriptTag({path:path.join(__dirname,'bank-inventory.js')});
+   if(b.name==='queue')await page.addScriptTag({path:path.join(__dirname,'legacy-queue.js')});
    await page.evaluate(()=>document.fonts.ready);
    const states=[],visited=new Set(),identityErrors=[],visualEvidence=[];
    const capture=process.env.EDD_CAPTURE_VISUAL==='1';
    if(capture)fs.mkdirSync(path.join(out,'screenshots',b.name),{recursive:true});
    async function snapshot(name,currentQuestionId){
-    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute,captureMarkers:capture&&name==='expanded',capturePrefix:b.name,legacyLinked:b.name==='linked-list',legacyTree:b.name==='binary-tree',legacyRecursion:b.name==='recursion'});
+    const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute,captureMarkers:capture&&name==='expanded',capturePrefix:b.name,legacyLinked:b.name==='linked-list',legacyTree:b.name==='binary-tree',legacyRecursion:b.name==='recursion',legacyQueue:b.name==='queue'});
     for(const q of data.questions)if(q.id)visited.add(q.id);
     if(data.summary.missingQuestionIds||data.summary.duplicateQuestionIds.length)identityErrors.push({state:name,summary:data.summary});
     for(const d of [...data.records,...data.outside])d.markupSha256=hash(d.markup);
@@ -68,8 +70,8 @@ async function run(base,out){
        if(await target.count()!==1)throw Error('Nonunique capture locator');
        // Wait for fonts and painted frames after hash navigation and details expansion.
        // Keep strict pixel comparison; do not mask differences.
-       await target.scrollIntoViewIfNeeded({timeout:5000});
        await target.evaluate(async e=>{
+        e.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
         await document.fonts.ready;
         await Promise.all(Array.from(e.querySelectorAll('img'),img=>img.decode().catch(()=>{})));
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -83,15 +85,26 @@ async function run(base,out){
         const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,scrollX:window.scrollX,scrollY:window.scrollY,devicePixelRatio:window.devicePixelRatio};
        });
        entry.captureGeometry=captureGeometry;
-       // Use an integer-aligned enclosing rectangle rather than the element screenshot
-       // implementation's fractional clip. Preserve every boundary pixel.
-       const bounds=await target.evaluate(e=>{
+       // Crop an unchanged viewport raster, not a full-page screenshot: full-page
+       // capture can relayout the document between measuring and painting.
+       const rect=await target.evaluate(e=>{
         const r=e.getBoundingClientRect();
-        const x=Math.floor(r.left+window.scrollX),y=Math.floor(r.top+window.scrollY);
-        return {x,y,width:Math.ceil(r.right+window.scrollX)-x,height:Math.ceil(r.bottom+window.scrollY)-y};
+        const x=Math.floor(r.left),y=Math.floor(r.top);
+        return {x,y,width:Math.ceil(r.right)-x,height:Math.ceil(r.bottom)-y};
        });
-       entry.captureBounds=bounds;
-       const buffer=await page.screenshot({path:path.join(out,relativePath),clip:bounds,fullPage:true,animations:'disabled',timeout:5000,scale:'css'});
+       const raster=PNG.sync.read(await page.screenshot({animations:'allow',caret:'initial',timeout:5000,scale:'css'}));
+       const after=await target.evaluate(e=>{
+        const r=e.getBoundingClientRect();
+        const x=Math.floor(r.left),y=Math.floor(r.top);
+        return {x,y,width:Math.ceil(r.right)-x,height:Math.ceil(r.bottom)-y};
+       });
+       if(JSON.stringify(rect)!==JSON.stringify(after))throw Error('Diagram moved during viewport capture');
+       if(rect.x<0||rect.y<0||rect.x+rect.width>raster.width||rect.y+rect.height>raster.height)throw Error('Diagram does not fit fully inside viewport');
+       const image=new PNG({width:rect.width,height:rect.height});
+       PNG.bitblt(raster,image,rect.x,rect.y,rect.width,rect.height,0,0);
+       const buffer=PNG.sync.write(image);
+       entry.captureBounds={...rect,coordinateSpace:'viewport'};
+       fs.writeFileSync(path.join(out,relativePath),buffer);
        Object.assign(entry,{status:'CAPTURED',path:relativePath,sha256:hash(buffer),width:box.width,height:box.height});
       }catch(e){entry.error=e.message;}
       visualEvidence.push(entry);

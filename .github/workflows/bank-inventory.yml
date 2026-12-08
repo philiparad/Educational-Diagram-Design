@@ -1,9 +1,12 @@
 name: Question Bank Inventory
 on:
   push:
-    branches: [v2-visual-system]
+    branches: [v2-visual-system, staging/edd-v2-20261208, main]
     paths:
       - 'qa/bank-inventory.js'
+      - 'qa/check-classes-staging.js'
+      - 'qa/legacy-queue.js'
+      - 'tests/legacy-queue.test.js'
       - 'qa/certify-bank-semantics.js'
       - 'tests/bank-certification.test.js'
       - 'tests/tree-reference-candidates.test.js'
@@ -23,6 +26,11 @@ on:
       - 'tests/bank-inventory.test.js'
       - '.github/workflows/bank-inventory.yml'
   workflow_dispatch:
+    inputs:
+      website_ref:
+        description: Pinned companion website commit SHA
+        required: true
+        default: a42fb61278ba9e28aaeec891465dca7837f40405
 permissions:
   contents: read
 jobs:
@@ -43,6 +51,8 @@ jobs:
         run: |
           set -o pipefail
           node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
+      - name: Queue semantic extraction fixtures
+        run: node tests/legacy-queue.test.js
       - name: Semantic certification fixtures
         run: node tests/bank-certification.test.js
       - name: Binary tree source reference fixtures
@@ -61,7 +71,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: philiparad/philiparad.github.io
-          ref: main
+          ref: ${{ inputs.website_ref || 'a42fb61278ba9e28aaeec891465dca7837f40405' }}
           path: website-source
           persist-credentials: false
           sparse-checkout: |
@@ -70,15 +80,22 @@ jobs:
             computers/queue
             computers/LinkedList
             computers/binaryTrees
+            computers/Classes_and_Objects
+            assets/diagram-gallery
             icons
       - name: Record source revision
         run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
+      - name: Verify separate Classes & Objects candidate
+        run: node qa/check-classes-staging.js website-source evidence/bank-inventory/classes-staging-a4.pdf
       - name: Run all five bank inventories
         env:
           EDD_CAPTURE_VISUAL: '1'
         run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
+      - name: Verify Queue diagrams against independently authored expectations
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/queue.json') != '' }}
+        run: node qa/reference-models/queue-authored.js evidence/bank-inventory/queue.json evidence/bank-inventory/queue-authored-comparison.json
       - name: Generate per-diagram semantic certification report
-        run: node qa/certify-bank-semantics.js evidence/bank-inventory qa/reference-models/banks.json evidence/bank-inventory/certification.json
+        run: node qa/certify-bank-semantics.js evidence/bank-inventory qa/reference-models/banks.json evidence/bank-inventory/certification.json qa/reference-models/nonunique-evidence.json --require-semantic-pass
       - name: Compare original question tree states
         run: node qa/reference-models/derive-tree-candidates.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-reference-candidates.json
       - name: Compare authored question and solution trees
