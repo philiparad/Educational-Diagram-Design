@@ -510,7 +510,7 @@ function scatter(svg,expected){
  const near=(a,b,t=0.001)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
  const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
  const texts=[...svg.querySelectorAll('text')];
- const ticks=(axis)=>texts.filter(e=>axis==='x'?near(num(e,'y'),387):near(num(e,'x'),50)).map(e=>({v:Number(e.textContent),p:num(e,axis==='x'?'x':'y'),text:e.textContent})).sort((a,b)=>a.v-b.v);
+ const ticks=(axis)=>texts.filter(e=>axis==='x'?near(num(e,'y'),387):near(num(e,'x'),50)).map(e=>({v:Number(e.textContent),p:num(e,axis==='x'?'x':'y')-(axis==='y'?4:0),text:e.textContent})).sort((a,b)=>a.v-b.v);
  const xs=ticks('x'),ys=ticks('y');
  function scale(a,start,end){
   if(a.length<2||a.some(t=>!t.text.trim()||!Number.isFinite(t.v)||!Number.isFinite(t.p)))return null;
@@ -578,6 +578,46 @@ function barChart(svg,expected){
  if(texts.length!==5+2*items.length)fail('BAR_LABEL_COUNT','Unexpected visible labels');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'bar-chart',nodes,edges:[],ordered,labels},errors};
 }
+// Audit visible UML class boxes, compartment content, and inheritance endpoints.
+function uml(svg,expected){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail});
+ if(!Array.isArray(expected?.classes)||!expected.classes.length)throw Error('Independent UML model required');
+ const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<.01;
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const rects=[...svg.querySelectorAll('rect:not(defs rect)')].filter(e=>e.getAttribute('width')!=='100%'||e.getAttribute('height')!=='100%');
+ const boxes=rects.filter(e=>e.getAttribute('rx')==='5'),texts=[...svg.querySelectorAll('text')],paths=[...svg.querySelectorAll('path:not(defs path)')];
+ const positions=new Map(),used=new Set(),usedPaths=new Set(),nodes=[],edges=[];
+ if(boxes.length!==expected.classes.length||rects.length!==2*expected.classes.length)fail('UML_COUNT','Class boxes');
+ function endpoints(p){try{return [p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())];}catch{return [{x:NaN,y:NaN},{x:NaN,y:NaN}];}}
+ function divider(x,y,w){return paths.find(p=>{const [a,b]=endpoints(p);return !usedPaths.has(p)&&!p.hasAttribute('transform')&&near(a.x,x)&&near(a.y,y)&&near(b.x,x+w)&&near(b.y,y);});}
+ for(const c of expected.classes){
+  const match=boxes.filter(b=>texts.some(t=>t.textContent===c.name&&near(num(t,'x'),num(b,'x')+num(b,'width')/2)&&near(num(t,'y'),num(b,'y')+25)));
+  if(match.length!==1){fail('UML_CLASS',c.name);continue;}
+  const b=match[0],x=num(b,'x'),y=num(b,'y'),w=num(b,'width'),h=num(b,'height'),cx=x+w/2;
+  const split=y+40+Math.max(1,c.fields.length)*26+12;
+  if(b.hasAttribute('transform')||!near(h,40+Math.max(1,c.fields.length)*26+12+Math.max(1,c.methods.length)*26+12))fail('UML_COMPARTMENT',c.name);
+  const header=rects.filter(r=>near(num(r,'x'),x+1)&&near(num(r,'y'),y+1)&&near(num(r,'width'),w-2)&&near(num(r,'height'),38));
+  if(header.length!==1)fail('UML_HEADER',c.name);
+  for(const dy of [y+40,split]){const p=divider(x,dy,w);if(!p)fail('UML_COMPARTMENT',c.name);else usedPaths.add(p);}
+  const check=(value,ty,code)=>{const matches=texts.filter(t=>near(num(t,'x'),cx)&&near(num(t,'y'),ty));if(matches.length!==1||matches[0].textContent!==value||used.has(matches[0]))fail(code,c.name+': '+value);else used.add(matches[0]);};
+  check(c.name,y+25,'UML_CLASS');
+  c.fields.forEach((v,i)=>check(v,y+62+i*26,'UML_FIELD'));
+  c.methods.forEach((v,i)=>check(v,split+22+i*26,'UML_METHOD'));
+  positions.set(c.name,{x:cx,y,bottom:y+h});nodes.push({id:c.name,value:c.name});
+ }
+ for(const r of expected.relations??[]){
+  const a=positions.get(r.child),b=positions.get(r.parent);
+  if(!a||!b||a.y<=b.bottom){fail('UML_INHERITANCE',r.child);continue;}
+  const connector=paths.find(p=>{const [s,e]=endpoints(p);return !usedPaths.has(p)&&!p.hasAttribute('transform')&&near(s.x,a.x)&&near(s.y,a.y)&&near(e.x,b.x)&&near(e.y,b.bottom+16);});
+  const arrow=paths.find(p=>!usedPaths.has(p)&&p.getAttribute('d')==='M'+b.x+' '+b.bottom+' l-10 16 h20 Z'&&p.getAttribute('fill')==='white'&&!p.hasAttribute('transform'));
+  if(!connector||!arrow)fail('UML_INHERITANCE',r.child+' → '+r.parent);
+  if(connector)usedPaths.add(connector);if(arrow)usedPaths.add(arrow);
+  edges.push({from:r.child,to:r.parent,role:'inherits'});
+ }
+ if(used.size!==texts.length)fail('UML_LABEL_COUNT','Unexpected visible labels');
+ if(usedPaths.size!==paths.length)fail('UML_EDGE_COUNT','Unexpected paths');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'uml',nodes,edges},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -628,5 +668,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);

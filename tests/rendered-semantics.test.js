@@ -235,7 +235,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
  const scatterData={points:[[1,3],[2,5],[3,7]],xLabel:'ציון',yLabel:'שעות'};
  const renderScatter=(d=scatterData)=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('scatter',d)},d);
  const extractScatter=(d=scatterData)=>page.evaluate(d=>EducationalRenderedSemantics.scatter(document.querySelector('main svg'),d),d);
- await renderScatter();assert.equal((await extractScatter()).status,'EXTRACTED');
+ await renderScatter();const initialScatter=await extractScatter();assert.equal(initialScatter.status,'EXTRACTED',JSON.stringify(initialScatter.errors));
  for(const [selector,attr,value,code] of [
  ['circle[data-point="1"]','cx','99','SCATTER_POINT'],
  ['circle[data-point="0"]','data-point','1','SCATTER_POINT'],
@@ -267,5 +267,22 @@ const {compareModels}=require('../qa/semantic-compare.js');
  }
  await renderBars();await page.locator('rect[height="285"]').evaluate(e=>e.remove());assert.ok((await extractBars()).errors.some(e=>e.code==='BAR_COUNT'));
  for(const d of [{items:[{label:'zero',value:0}]},{items:[{label:'same',value:.25},{label:'same',value:.75}]}]){await renderBars(d);const got=await extractBars(d);assert.equal(got.status,'EXTRACTED',JSON.stringify(got.errors));}
+ // UML fixture and negative mutations of visible content and inheritance.
+ const umlData={classes:[{name:'Shape',fields:[],methods:['+ Area()']},{name:'Circle',fields:['- radius'],methods:['+ Area()']},{name:'Square',fields:['- side'],methods:[]}],relations:[{child:'Circle',parent:'Shape'},{child:'Square',parent:'Shape'}]};
+ const renderUml=()=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('uml',d)},umlData);
+ const extractUml=()=>page.evaluate(d=>EducationalRenderedSemantics.uml(document.querySelector('main svg'),d),umlData);
+ await renderUml();const umlResult=await extractUml();assert.equal(umlResult.status,'EXTRACTED',JSON.stringify(umlResult.errors));
+ assert.equal(compareModels({schema:1,kind:'uml',nodes:umlData.classes.map(c=>({id:c.name,value:c.name})),edges:umlData.relations.map(r=>({from:r.child,to:r.parent,role:'inherits'}))},umlResult.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['text','textContent','wrong','UML_CLASS'],
+ ['text','y','0','UML_CLASS'],
+ ['path[fill="white"]','d','M0 0 L10 10 Z','UML_INHERITANCE'],
+ ['rect[rx="5"]','height','50','UML_COMPARTMENT']
+ ]){
+  await renderUml();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extractUml();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderUml();await page.locator('text').filter({hasText:'- radius'}).evaluate(e=>e.textContent='- diameter');assert.ok((await extractUml()).errors.some(e=>e.code==='UML_FIELD'));
+ await renderUml();await page.locator('text').filter({hasText:'+ Area()'}).first().evaluate(e=>e.textContent='+ Perimeter()');assert.ok((await extractUml()).errors.some(e=>e.code==='UML_METHOD'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
