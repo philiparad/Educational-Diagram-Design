@@ -472,6 +472,241 @@
           "total:10"
         ]
       }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0002\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "a7235a9d16f119139f42c00246a93631b3c75e6ade86a12d784d6036604fe87e",
+      "independent": true,
+      "provenance": "Independently transcribed question sample at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6 (not diagrams array). Print sample explicitly lists 4,7,2. Artifact 16121885111 supplies fingerprints and identity.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "7"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0003\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "748474d3a77d56418be9e916b8e866da019634f3e0e69f4626e7c88214eaa946",
+      "independent": true,
+      "provenance": "Independently transcribed question sample at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6 (not diagrams array). GetAt input 8,3,6; position 2 returns 3. Artifact 16121885111 supplies fingerprints and identity.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0005\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "1e498d23e47a2feff79c6830483c2ce0f2f78fd3183f026a23db87572b221a98",
+      "independent": true,
+      "provenance": "Independently transcribed question sample at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6 (not diagrams array). Nondecreasing example includes equal adjacent 2 values. Artifact 16121885111 supplies fingerprints and identity.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          },
+          {
+            "id": "3",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0006\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "0d2dfbe26dd8c7148f516669b469d970ec495cd9ac75bfc05dffd995ca4c23f9",
+      "independent": true,
+      "provenance": "Independently transcribed question sample at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6 (not diagrams array). Strict descending positive example. Artifact 16121885111 supplies fingerprints and identity.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "9"
+          },
+          {
+            "id": "1",
+            "value": "6"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0006\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "173d47cfec8cf4f87fb673a4371f258565ccecc8dfb15788b0632d45ecd23dee",
+      "independent": true,
+      "provenance": "Independently transcribed question sample at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6 (not diagrams array). Strict descending negative example with repeated 9. Artifact 16121885111 supplies fingerprints and identity.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "9"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
     }
   ],
   "note": "Independent references are derived from question code or independently reviewed solutions, not copied from extraction. Educational approval remains separate."
