@@ -784,5 +784,53 @@ function validate(type,target,expected){
   return got;
  }catch(e){return {status:'FAIL',model:null,errors:[{code:'SEM_VALIDATOR_ERROR',detail:String(e.message)}]};}
 }
-root.EducationalRenderedSemantics=Object.freeze({supportedTypes,validate,extract,scatter,barChart,uml,flowchart,traceTable,recursionChain,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+
+// Recursion bank uses a distinct legacy format, not the linked-list bank template.
+function legacyRecursionTree(svg,model){
+ if(!svg?.matches('svg[data-edd-style="gallery"]')||!Array.isArray(model?.nodes)||!Array.isArray(model?.edges))return {status:'UNAVAILABLE',model:null,errors:[]};
+ const errors=[],fail=(code,detail)=>errors.push({code,detail}),direct=tag=>[...svg.children].filter(e=>e.localName===tag&&!e.hasAttribute('data-gg-artboard'));
+ const boxes=direct('rect'),texts=direct('text'),paths=direct('path'),n=model.nodes.length;
+ const attr=(e,k)=>Number(e.getAttribute(k)),eq=(a,b)=>Math.abs(a-b)<.01;
+ const coords=boxes.map(r=>({x:attr(r,'x')+43,y:attr(r,'y')+18}));
+ if(!n||boxes.length!==n||texts.length!==n||paths.length!==model.edges.length||model.edges.length!==n-1)fail('RECURSION_TREE_COUNT','Element count');
+ const parents=new Set();
+ for(let i=0;i<n;i++){
+  const b=boxes[i],c=coords[i];
+  if(!b||!c){fail('RECURSION_TREE_NODE',String(i));continue;}
+  if(attr(b,'width')!==86||attr(b,'height')!==36||!Number.isFinite(c.x)||!Number.isFinite(c.y)||boxes.filter(r=>eq(attr(r,'x'),c.x-43)&&eq(attr(r,'y'),c.y-18)).length!==1)fail('RECURSION_TREE_BOX',String(i));
+  const matches=texts.filter(t=>eq(attr(t,'x'),c.x)&&eq(attr(t,'y'),c.y));
+  if(matches.length!==1||matches[0].textContent!==String(model.nodes[i]))fail('RECURSION_TREE_VALUE',String(i));
+  if(i===0?b.getAttribute('fill')!=='#f3e2da':b.getAttribute('fill')!=='#ffffff')fail('RECURSION_TREE_FOCUS',String(i));
+ }
+ const edges=[];
+ for(const [a,b] of model.edges){
+  const u=coords[a],v=coords[b];
+  if(!u||!v||a>=b||parents.has(b)||v.y-u.y!==76){fail('RECURSION_TREE_TOPOLOGY',a+':'+b);continue;}
+  parents.add(b);
+  const want=[u.x,u.y+18,(u.y+18+v.y-18)/2,v.x,v.y-18];
+  const matches=paths.filter(p=>{const m=p.getAttribute('d')?.match(/^M([-\d.]+) ([-\d.]+) V([-\d.]+) H([-\d.]+) V([-\d.]+)$/);return m&&m.slice(1).every((v,i)=>eq(Number(v),want[i]));});
+  if(matches.length!==1)fail('RECURSION_TREE_EDGE',a+':'+b);
+  edges.push({from:String(a),to:String(b),role:'call'});
+ }
+ if(parents.size!==n-1)fail('RECURSION_TREE_CONNECTIVITY','Missing parent');
+ for(let i=0;i<coords.length;i++)for(let j=i+1;j<coords.length;j++)if(eq(coords[i].y,coords[j].y)&&Math.abs(coords[i].x-coords[j].x)<86)fail('RECURSION_TREE_OVERLAP',i+':'+j);
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'recursion-tree',nodes:model.nodes.map((value,i)=>({id:String(i),value})),edges,references:{root:'0'}},errors};
+}
+function legacyRecursionLinked(svg,model){
+ if(!svg?.matches('svg[data-edd-style="gallery"]')||!Array.isArray(model?.values))return {status:'UNAVAILABLE',model:null,errors:[]};
+ const errors=[],fail=(code,detail)=>errors.push({code,detail}),direct=tag=>[...svg.children].filter(e=>e.localName===tag&&!e.hasAttribute('data-gg-artboard'));
+ const values=model.values,n=values.length,boxes=direct('rect'),texts=direct('text'),lines=direct('line'),arrows=direct('polygon');
+ const attrs=(e,a)=>!!e&&Object.entries(a).every(([k,v])=>Number(e.getAttribute(k))===v);
+ if(!n||boxes.length!==n||texts.length!==n+1||lines.length!==n||arrows.length!==n)fail('RECURSION_LINKED_COUNT','Element count');
+ for(let i=0;i<n;i++){
+  const x=8+i*62,end=x+60;
+  if(!attrs(boxes[i],{x,y:12,width:42,height:38})||!attrs(texts[i],{x:x+21,y:31})||texts[i]?.textContent!==String(values[i]))fail('RECURSION_LINKED_NODE',String(i));
+  const points=arrows[i]?.getAttribute('points')?.trim().split(/[ ,]+/).map(Number),want=[end,31,end-7,27.5,end-7,34.5];
+  if(!attrs(lines[i],{x1:x+42,y1:31,x2:end,y2:31})||points?.length!==6||!points.every((v,j)=>v===want[j]))fail('RECURSION_LINKED_POINTER',String(i));
+ }
+ if(texts[n]?.textContent!=='null'||!attrs(texts[n],{x:26+n*62,y:31}))fail('RECURSION_LINKED_NULL','Terminal label');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked',nodes:values.map((value,i)=>({id:String(i),value})),edges:values.slice(1).map((_,i)=>({from:String(i),to:String(i+1),role:'next'})),ordered:values.map((_,i)=>String(i))},errors};
+}
+
+root.EducationalRenderedSemantics=Object.freeze({supportedTypes,validate,extract,scatter,barChart,uml,flowchart,traceTable,recursionChain,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace,legacyRecursionTree,legacyRecursionLinked});
 })(globalThis);

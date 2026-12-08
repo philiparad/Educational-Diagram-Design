@@ -53,7 +53,8 @@ function collect(doc=document,options={}){
     if(!source||seenRecursion.has(id)||source.placement!==placement||!svg||!extractor)semantic={status:'FAIL',model:null,errors:[{code:'LEGACY_RECURSION_SOURCE_MISMATCH',detail:id}]};
     else if(['indexed-array','matrix'].includes(source.kind))semantic=extractor.legacyRecursionCells(svg,source.kind,source.model);
     else if(source.kind==='call-trace')semantic=extractor.legacyCallTrace(svg,source.model);
-    else if(source.kind==='linked-nodes')semantic=extractor.legacyLinked(svg,source.model);
+    else if(source.kind==='linked-nodes')semantic=extractor.legacyRecursionLinked(svg,source.model);
+    else if(source.kind==='tree')semantic=extractor.legacyRecursionTree(svg,source.model);
     if(semantic.status==='EXTRACTED')semanticProvenance='structured-source-model';
     seenRecursion.add(id);
    }
