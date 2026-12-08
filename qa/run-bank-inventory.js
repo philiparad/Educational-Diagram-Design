@@ -83,7 +83,15 @@ async function run(base,out){
         const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,scrollX:window.scrollX,scrollY:window.scrollY,devicePixelRatio:window.devicePixelRatio};
        });
        entry.captureGeometry=captureGeometry;
-       const buffer=await target.screenshot({path:path.join(out,relativePath),animations:'disabled',timeout:5000,scale:'css'});
+       // Use an integer-aligned enclosing rectangle rather than the element screenshot
+       // implementation's fractional clip. Preserve every boundary pixel.
+       const bounds=await target.evaluate(e=>{
+        const r=e.getBoundingClientRect();
+        const x=Math.floor(r.left+window.scrollX),y=Math.floor(r.top+window.scrollY);
+        return {x,y,width:Math.ceil(r.right+window.scrollX)-x,height:Math.ceil(r.bottom+window.scrollY)-y};
+       });
+       entry.captureBounds=bounds;
+       const buffer=await page.screenshot({path:path.join(out,relativePath),clip:bounds,fullPage:true,animations:'disabled',timeout:5000,scale:'css'});
        Object.assign(entry,{status:'CAPTURED',path:relativePath,sha256:hash(buffer),width:box.width,height:box.height});
       }catch(e){entry.error=e.message;}
       visualEvidence.push(entry);
