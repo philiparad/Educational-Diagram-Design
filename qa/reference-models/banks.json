@@ -4934,6 +4934,2941 @@
           "3"
         ]
       }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0066\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "86f171bc8ba47303968519c093918e164002a0d22d6c0c8d1ea6f27aba1f4a40",
+      "independent": true,
+      "provenance": "Original textual sample Q-0066 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,3,7,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0067\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "e5d25767fae6978fa97afb71ad46b1d4af097ecddb1d84e9506e0ce7e7ffd65d",
+      "independent": true,
+      "provenance": "Original textual sample Q-0067 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,2,5,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0068\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "80198abb0c0b87d07eac8172aa5a9f344973abb26320ac4eb46bc4b29be41524",
+      "independent": true,
+      "provenance": "Original textual sample Q-0068 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,-4,4,7,15,9 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "-4"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          },
+          {
+            "id": "4",
+            "value": "15"
+          },
+          {
+            "id": "5",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0068\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "f4d815a1ec34df6ff68e86c59023166ae1703b7a600ca6bc81805efc904fe6e6",
+      "independent": true,
+      "provenance": "Original textual sample Q-0068 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,8,3,9 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "8"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          },
+          {
+            "id": "3",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0069\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "3383cc22130f7b4d1543b7d46618a1253cb4c8715b60d7061d588e57cc974181",
+      "independent": true,
+      "provenance": "Original textual sample Q-0069 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,5,6,9 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          },
+          {
+            "id": "3",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0070\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "83d93155bb2eb774648001b3ca32684a379c91ccc4b75c8bae4029898fc4fcdf",
+      "independent": true,
+      "provenance": "Original textual sample Q-0070 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5,3,5,3,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          },
+          {
+            "id": "4",
+            "value": "3"
+          },
+          {
+            "id": "5",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0070\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "ec762e0966488c698d9bc7f4326d3e859784e712a995facd401ee0f4aaeaf409",
+      "independent": true,
+      "provenance": "Original textual sample Q-0070 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,3,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0071\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "93eed08feb9df6a59a757111806b97f4207231abda531d8e0f18f6987dbfe98a",
+      "independent": true,
+      "provenance": "Original textual sample Q-0071 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,4,1,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          },
+          {
+            "id": "2",
+            "value": "1"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0072\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "0674fa2ed242b63926a68ce05d8d6d5980827d785c3a0e2a1a57ddcaa589a0ea",
+      "independent": true,
+      "provenance": "Original textual sample Q-0072 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,15,20,20,19,4,10,5,50 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "15"
+          },
+          {
+            "id": "2",
+            "value": "20"
+          },
+          {
+            "id": "3",
+            "value": "20"
+          },
+          {
+            "id": "4",
+            "value": "19"
+          },
+          {
+            "id": "5",
+            "value": "4"
+          },
+          {
+            "id": "6",
+            "value": "10"
+          },
+          {
+            "id": "7",
+            "value": "5"
+          },
+          {
+            "id": "8",
+            "value": "50"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "role": "next"
+          },
+          {
+            "from": "7",
+            "to": "8",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0074\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "04074b195e53436005b8af49275af5f71cb26d1909e26736bb6d8e4b6c0988bb",
+      "independent": true,
+      "provenance": "Original textual sample Q-0074 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5,5,3,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          },
+          {
+            "id": "3",
+            "value": "3"
+          },
+          {
+            "id": "4",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0075\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "92753f960ac66ed333dddf0a5cd4a0283642a61daba4d2dcc1a71724782991c2",
+      "independent": true,
+      "provenance": "Original textual sample Q-0075 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain -9,-1,1,22,10,-2,9,-10,4 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "-9"
+          },
+          {
+            "id": "1",
+            "value": "-1"
+          },
+          {
+            "id": "2",
+            "value": "1"
+          },
+          {
+            "id": "3",
+            "value": "22"
+          },
+          {
+            "id": "4",
+            "value": "10"
+          },
+          {
+            "id": "5",
+            "value": "-2"
+          },
+          {
+            "id": "6",
+            "value": "9"
+          },
+          {
+            "id": "7",
+            "value": "-10"
+          },
+          {
+            "id": "8",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "role": "next"
+          },
+          {
+            "from": "7",
+            "to": "8",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0076\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "30a902fc1bb7bfc54a7b81d6a199b1112135a0d870bd8831eec264da7061a7f9",
+      "independent": true,
+      "provenance": "Original textual sample Q-0076 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,5,8,2,4,7,9,1 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "8"
+          },
+          {
+            "id": "3",
+            "value": "2"
+          },
+          {
+            "id": "4",
+            "value": "4"
+          },
+          {
+            "id": "5",
+            "value": "7"
+          },
+          {
+            "id": "6",
+            "value": "9"
+          },
+          {
+            "id": "7",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0077\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "23147223fb223a1ca9c580fb4dc1fcba60b4d4248603de9a5fc349b706cad417",
+      "independent": true,
+      "provenance": "Original textual sample Q-0077 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,1,3,2,3,3 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          },
+          {
+            "id": "3",
+            "value": "2"
+          },
+          {
+            "id": "4",
+            "value": "3"
+          },
+          {
+            "id": "5",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0077\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "864df8183888313a965b1ca5bb4ea3b58f3ca151f363ab4f136d5caf6424ffcd",
+      "independent": true,
+      "provenance": "Original textual sample Q-0077 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,2,4 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0078\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "cbf3e2a64af2dd3830a250adb87d3ae46e0e5660e938d379f8e8daef547d1417",
+      "independent": true,
+      "provenance": "Original textual sample Q-0078 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,8,4,7,7,2,9,1 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "8"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          },
+          {
+            "id": "4",
+            "value": "7"
+          },
+          {
+            "id": "5",
+            "value": "2"
+          },
+          {
+            "id": "6",
+            "value": "9"
+          },
+          {
+            "id": "7",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0079\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "9664ccd0e5dbf3ed93c1f39836ddccb6d2555f096de78aed6732eb081fd15275",
+      "independent": true,
+      "provenance": "Original textual sample Q-0079 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 10,7,14,-5,-1,3,10 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "10"
+          },
+          {
+            "id": "1",
+            "value": "7"
+          },
+          {
+            "id": "2",
+            "value": "14"
+          },
+          {
+            "id": "3",
+            "value": "-5"
+          },
+          {
+            "id": "4",
+            "value": "-1"
+          },
+          {
+            "id": "5",
+            "value": "3"
+          },
+          {
+            "id": "6",
+            "value": "10"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0080\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "00454c032d692821bfbc37604f6eab61e18975b8256906712895d064875ffbc6",
+      "independent": true,
+      "provenance": "Original textual sample Q-0080 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 7,34,57,20,5,6 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "7"
+          },
+          {
+            "id": "1",
+            "value": "34"
+          },
+          {
+            "id": "2",
+            "value": "57"
+          },
+          {
+            "id": "3",
+            "value": "20"
+          },
+          {
+            "id": "4",
+            "value": "5"
+          },
+          {
+            "id": "5",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0082\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "a4c024ab93d65377b77825c0c08ff133fc0c5e21837276cb4f06365774e1ab0e",
+      "independent": true,
+      "provenance": "Original textual sample Q-0082 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,1,3 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0082\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "de6c39217a67010e544c952de51bbd74e8ea90530c8462c34ead3f509b1c3bfd",
+      "independent": true,
+      "provenance": "Original textual sample Q-0082 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,3,4 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0082\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "94f44f87589a6736d64d0f04f9e6851396c0cf813b9c2b24a989304e487fdb39",
+      "independent": true,
+      "provenance": "Original textual sample Q-0082 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,1,2,4 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0083\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "22e46dae026bacc40f65990d456188feece23bcbacca7bf449b1988b34f506d2",
+      "independent": true,
+      "provenance": "Original textual sample Q-0083 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,2,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0083\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "57bd1f9fff280d82aea1192aa93bdbaeb10d52d422a4c9cb68fac38091982fac",
+      "independent": true,
+      "provenance": "Original textual sample Q-0083 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,3,5,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0083\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "6382cbd8275b863b7bf7b7d53b0d914cde2f26b09c76fd36b74e6a083fd93dcb",
+      "independent": true,
+      "provenance": "Original textual sample Q-0083 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,3,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0084\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "07b3e6ac314c6321cd30bcfde7f8473536f29a544cccf9d77e99df184fc5885c",
+      "independent": true,
+      "provenance": "Original textual sample Q-0084 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0084\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "acc346d4a686dd65e576b40f2af1783882adde22baa8498efbb2e9363f41de3a",
+      "independent": true,
+      "provenance": "Original textual sample Q-0084 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0087\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "fb9a7924f3b399b168f9181a9051c90b1bbc090dbea8c93bd38af4b34f850d46",
+      "independent": true,
+      "provenance": "Original textual sample Q-0087 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,3,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0087\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "fb077cf966da495b8de269200027b9d2629a27630519f455200b901c46484d99",
+      "independent": true,
+      "provenance": "Original textual sample Q-0087 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 9,3,5,8 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "9"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          },
+          {
+            "id": "3",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0088\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "22e46dae026bacc40f65990d456188feece23bcbacca7bf449b1988b34f506d2",
+      "independent": true,
+      "provenance": "Original textual sample Q-0088 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,2,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0088\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "57bd1f9fff280d82aea1192aa93bdbaeb10d52d422a4c9cb68fac38091982fac",
+      "independent": true,
+      "provenance": "Original textual sample Q-0088 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,3,5,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0088\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "033e0a71e72e79aea0dce9338f75d15fbf454022f2678dddb93f0954691aa058",
+      "independent": true,
+      "provenance": "Original textual sample Q-0088 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0089\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "4e883f9eb54d460e001834aef7bc99072ba3872470c6cb385dac124d4f50b12b",
+      "independent": true,
+      "provenance": "Original textual sample Q-0089 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,2,2,3 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0089\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "47e0e6c242c7f62ea0ada970aca63f8e455826716476564a1488315dcad9185b",
+      "independent": true,
+      "provenance": "Original textual sample Q-0089 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,2,5 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0089\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "836cf3f6e5ffc3ba721ac2dd7e47e1fd391c4cc6c0250c0009de7db70d23eeca",
+      "independent": true,
+      "provenance": "Original textual sample Q-0089 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,3 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0090\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "c7cd8b57ed611368c646d2a592105acca932120f33c6593bf1a6056c59ef0752",
+      "independent": true,
+      "provenance": "Original textual sample Q-0090 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,4,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0090\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "c78ec4cc5f147bfe01b96255499e28adfa542f16aa9ce1424578f723a8e35445",
+      "independent": true,
+      "provenance": "Original textual sample Q-0090 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,4,8 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          },
+          {
+            "id": "2",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0090\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "4b5ef43426d1e6289907ba68127a6c7a8b6768ee44f49dc24bbbb3a553aa875d",
+      "independent": true,
+      "provenance": "Original textual sample Q-0090 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,4,4,7,8 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          },
+          {
+            "id": "4",
+            "value": "7"
+          },
+          {
+            "id": "5",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0091\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "fb8c0558e1322b96ef1498afc2b767806e73b024f0d4f4241a5f8be909101b75",
+      "independent": true,
+      "provenance": "Original textual sample Q-0091 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,8 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0091\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "836cf3f6e5ffc3ba721ac2dd7e47e1fd391c4cc6c0250c0009de7db70d23eeca",
+      "independent": true,
+      "provenance": "Original textual sample Q-0091 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,3 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0092\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "930a411c9c347bd1fca2ef621e91376ffd5d790f5bbb0871bb10887c3d985476",
+      "independent": true,
+      "provenance": "Original textual sample Q-0092 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,3,0,10 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "0"
+          },
+          {
+            "id": "3",
+            "value": "10"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0092\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "4000c74d9e800dfe19458a4d5a1fcd595647e2f29a5ede142e18dafe05b71f12",
+      "independent": true,
+      "provenance": "Original textual sample Q-0092 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,0 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0092\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "87e3528815defec307183dffe03956f3158bcbe5d6569c6f610cc36b13d2aa12",
+      "independent": true,
+      "provenance": "Original textual sample Q-0092 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,3 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0094\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "168dfc2c5b30a0abda43baa57a6bcccf4a869a89c198ed200f345e1d5f82af98",
+      "independent": true,
+      "provenance": "Original textual sample Q-0094 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,12,40,52,77,6,165 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "12"
+          },
+          {
+            "id": "2",
+            "value": "40"
+          },
+          {
+            "id": "3",
+            "value": "52"
+          },
+          {
+            "id": "4",
+            "value": "77"
+          },
+          {
+            "id": "5",
+            "value": "6"
+          },
+          {
+            "id": "6",
+            "value": "165"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0094\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "9ad3e22a285cde2f5340c3899a4335311101d9834d1430a998070685b7dbefc7",
+      "independent": true,
+      "provenance": "Original textual sample Q-0094 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,10,77,12,165,52,500 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "10"
+          },
+          {
+            "id": "2",
+            "value": "77"
+          },
+          {
+            "id": "3",
+            "value": "12"
+          },
+          {
+            "id": "4",
+            "value": "165"
+          },
+          {
+            "id": "5",
+            "value": "52"
+          },
+          {
+            "id": "6",
+            "value": "500"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0094\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5dc6db7cf675469766e5650363c80929e27c52fed24d728bdd466167a2673053",
+      "independent": true,
+      "provenance": "Original textual sample Q-0094 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,40,6 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "40"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0095\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "d52f401525d7b85e08e8bc6b37392134f4135104ff4f278da0ad6b41a7f127ab",
+      "independent": true,
+      "provenance": "Original textual sample Q-0095 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,9,4,7,2 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          },
+          {
+            "id": "4",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0095\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "212b2fa77927f8323aa50e195aa7e361bf370fccff0e515593c4e44dc5e03727",
+      "independent": true,
+      "provenance": "Original textual sample Q-0095 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,2 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0095\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "31d49e9f3241e9f927dfa1c9b1b1c3f479d01bf2665a8c56f21f8c6404cf83c5",
+      "independent": true,
+      "provenance": "Original textual sample Q-0095 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 9,7 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "9"
+          },
+          {
+            "id": "1",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0096\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "84e68a0fd3ef096a949a74bcb1db96830b5ad4cf01c9293761180231d32973e8",
+      "independent": true,
+      "provenance": "Original textual sample Q-0096 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 23,6,105,-33 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "23"
+          },
+          {
+            "id": "1",
+            "value": "6"
+          },
+          {
+            "id": "2",
+            "value": "105"
+          },
+          {
+            "id": "3",
+            "value": "-33"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0096\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "b12bea7653453eaefa1a9c3e1303471324ed0631eb299b21146dd73925ecdf7a",
+      "independent": true,
+      "provenance": "Original textual sample Q-0096 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 82,23,99,6,105,138,-33 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "82"
+          },
+          {
+            "id": "1",
+            "value": "23"
+          },
+          {
+            "id": "2",
+            "value": "99"
+          },
+          {
+            "id": "3",
+            "value": "6"
+          },
+          {
+            "id": "4",
+            "value": "105"
+          },
+          {
+            "id": "5",
+            "value": "138"
+          },
+          {
+            "id": "6",
+            "value": "-33"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0098\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "a2d0c452f5f684e51b835403791d70843dd362952676c0e92bc31a9a738ec854",
+      "independent": true,
+      "provenance": "Original textual sample Q-0098 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 18,222,9,528,3741 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "18"
+          },
+          {
+            "id": "1",
+            "value": "222"
+          },
+          {
+            "id": "2",
+            "value": "9"
+          },
+          {
+            "id": "3",
+            "value": "528"
+          },
+          {
+            "id": "4",
+            "value": "3741"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0098\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "80822643901e0a94bfa2dd9e665b557d3717b4f8d57b880f3718a767c6fa15d5",
+      "independent": true,
+      "provenance": "Original textual sample Q-0098 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 222,528 terminates at null. Artifact 16121885111 supplies verified identity and fingerprints. Individual chain only.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "222"
+          },
+          {
+            "id": "1",
+            "value": "528"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
     }
   ],
   "note": "Independent references are derived from question code or independently reviewed solutions, not copied from extraction. Educational approval remains separate."
