@@ -661,6 +661,43 @@ function flowchart(svg,expected){
  if(usedText.size!==texts.length)fail('FLOW_LABEL_COUNT','Unexpected text');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'flowchart',nodes:resultNodes,edges:resultEdges},errors};
 }
+// Trace worksheet: audit visible cells and blanks against independently supplied prompts.
+function traceTable(svg,expected){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail});
+ if(!Array.isArray(expected?.columns)||!expected.columns.length||!Array.isArray(expected.rows)||!expected.rows.length||expected.rows.some(r=>!Array.isArray(r)||r.length!==expected.columns.length))throw Error('Independent trace worksheet required');
+ const cols=expected.columns,rows=expected.rows,near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<.01;
+ const num=(e,k)=>e?.hasAttribute(k)?Number(e.getAttribute(k)):NaN;
+ const rects=[...svg.querySelectorAll('rect:not(defs rect)')].filter(e=>e.getAttribute('width')!=='100%'||e.getAttribute('height')!=='100%');
+ const texts=[...svg.querySelectorAll('text')],blanks=rects.filter(e=>e.hasAttribute('data-worksheet-blank')),cells=rects.filter(e=>!e.hasAttribute('data-worksheet-blank'));
+ const headers=cells.filter(e=>near(num(e,'y'),16)).sort((a,b)=>num(a,'x')-num(b,'x'));
+ const usedCells=new Set(),usedBlanks=new Set(),usedTexts=new Set(),nodes=[],ordered=[],labels=[],widths=[];
+ if(headers.length!==cols.length||cells.length!==cols.length*(rows.length+1))fail('TRACE_CELL_COUNT','Grid inventory');
+ function checkText(x,y,value,code){const matches=texts.filter(t=>near(num(t,'x'),x)&&near(num(t,'y'),y));if(matches.length!==1||matches[0].textContent!==value||matches[0].hasAttribute('transform')||usedTexts.has(matches[0]))fail(code,value);else usedTexts.add(matches[0]);}
+ let x=16;
+ for(let i=0;i<cols.length;i++){
+  const cell=headers[i],w=num(cell,'width');
+  if(!cell||!near(num(cell,'x'),x)||!(w>=130)||!near(num(cell,'height'),48)||cell.hasAttribute('transform'))fail('TRACE_GRID','Header '+i);
+  widths.push(w);if(cell)usedCells.add(cell);checkText(x+w/2,45,cols[i],'TRACE_HEADER');labels.push(cols[i]);x+=w;
+ }
+ const vb=svg.viewBox.baseVal;if(!near(vb.width,x+16)||!near(vb.height,32+48*(rows.length+1))||!near(vb.x,0)||!near(vb.y,0))fail('TRACE_BOUNDS','ViewBox');
+ for(const [j,row] of rows.entries()){
+  let x=16;const y=64+j*48;
+  for(const [i,value] of row.entries()){
+   const w=widths[i],id=j+':'+i;
+   const matches=cells.filter(e=>near(num(e,'x'),x)&&near(num(e,'y'),y));
+   if(matches.length!==1||!near(num(matches[0],'width'),w)||!near(num(matches[0],'height'),48)||matches[0].getAttribute('fill')!=='white'||matches[0].hasAttribute('transform')||usedCells.has(matches[0]))fail('TRACE_GRID',id);else usedCells.add(matches[0]);
+   const blank=blanks.filter(e=>near(num(e,'x'),x+12)&&near(num(e,'y'),y+10));
+   if(value===null){
+    if(blank.length!==1||!near(num(blank[0],'width'),w-24)||!near(num(blank[0],'height'),28)||blank[0].getAttribute('fill')!=='none'||blank[0].getAttribute('data-worksheet-blank')!=='true'||blank[0].getAttribute('stroke-dasharray')!=='4 3'||blank[0].hasAttribute('transform'))fail('TRACE_BLANK',id);else usedBlanks.add(blank[0]);
+    if(texts.some(t=>num(t,'x')>=x&&num(t,'x')<x+w&&num(t,'y')>=y&&num(t,'y')<y+48))fail('TRACE_ANSWER_LEAK',id);
+   }else{if(blank.length)fail('TRACE_UNEXPECTED_BLANK',id);checkText(x+w/2,y+29,value,'TRACE_VALUE');}
+   nodes.push({id,value});ordered.push(id);x+=w;
+  }
+ }
+ if(usedCells.size!==cells.length||usedBlanks.size!==blanks.length)fail('TRACE_CELL_COUNT','Unassociated cell or blank');
+ if(usedTexts.size!==texts.length)fail('TRACE_LABEL_COUNT','Unexpected text');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'trace-table',nodes,edges:[],ordered,labels},errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -711,5 +748,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,flowchart,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,flowchart,traceTable,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);

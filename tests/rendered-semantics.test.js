@@ -302,5 +302,25 @@ const {compareModels}=require('../qa/semantic-compare.js');
  await renderFlow();await page.locator('text').filter({hasText:'Yes'}).evaluate(e=>e.textContent='No');assert.ok((await extractFlow()).errors.some(e=>e.code==='FLOW_EDGE_LABEL'));
  await renderFlow();await page.locator('text').filter({hasText:'Update'}).evaluate(e=>e.textContent='Delete');assert.ok((await extractFlow()).errors.some(e=>e.code==='FLOW_NODE_LABEL'));
  await renderFlow();await page.locator('path[marker-end]').first().evaluate(e=>e.remove());assert.ok((await extractFlow()).errors.some(e=>e.code==='FLOW_EDGE'));
+ // Trace worksheet fixture: given values, genuine empty strings, and unanswered cells.
+ const traceData={columns:['פעולה','x','y'],rows:[['init','0',null],['update','', '5'],['end',null,'8']]};
+ const renderTrace=()=>page.evaluate(d=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render('trace-table',d)},traceData);
+ const extractTrace=()=>page.evaluate(d=>EducationalRenderedSemantics.traceTable(document.querySelector('main svg'),d),traceData);
+ await renderTrace();const traceResult=await extractTrace();assert.equal(traceResult.status,'EXTRACTED',JSON.stringify(traceResult.errors));
+ const traceNodes=traceData.rows.flatMap((row,j)=>row.map((value,i)=>({id:j+':'+i,value})));
+ assert.equal(compareModels({schema:1,kind:'trace-table',nodes:traceNodes,edges:[],ordered:traceNodes.map(n=>n.id),labels:traceData.columns},traceResult.model).status,'MODEL_MATCH');
+ for(const [selector,attr,value,code] of [
+ ['text[y="45"]','textContent','wrong','TRACE_HEADER'],
+ ['text[y="93"]','textContent','wrong','TRACE_VALUE'],
+ ['rect[y="64"]','height','40','TRACE_GRID'],
+ ['rect[data-worksheet-blank]','stroke-dasharray','none','TRACE_BLANK']
+ ]){
+  await renderTrace();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extractTrace();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
+ }
+ await renderTrace();await page.locator('rect[data-worksheet-blank]').first().evaluate(e=>{const t=document.createElementNS(e.namespaceURI,'text');t.setAttribute('x',Number(e.getAttribute('x'))+20);t.setAttribute('y',Number(e.getAttribute('y'))+15);t.textContent='SECRET_ANSWER';e.parentNode.append(t);});assert.ok((await extractTrace()).errors.some(e=>e.code==='TRACE_ANSWER_LEAK'));
+ await renderTrace();await page.locator('rect[data-worksheet-blank]').first().evaluate(e=>e.remove());assert.ok((await extractTrace()).errors.some(e=>e.code==='TRACE_BLANK'));
+ await renderTrace();await page.locator('rect[y="64"]').first().evaluate(e=>e.parentNode.append(e.cloneNode(true)));assert.ok((await extractTrace()).errors.some(e=>e.code==='TRACE_CELL_COUNT'));
+ await page.evaluate(d=>{let rejected=false;try{EducationalVisualRenderer.render('trace-table',{...d,answers:['SECRET_ANSWER']});}catch{rejected=true;}if(!rejected)throw Error('Worksheet accepted solution fields');},traceData);
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
