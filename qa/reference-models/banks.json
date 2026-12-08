@@ -2140,6 +2140,2800 @@
           "2"
         ]
       }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0031\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "e2b70963c38759622a9a6a6f6f29f0893870eb879ea3196ef77cfd0bd898cf78",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0031 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,9,4,10 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "10"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0031\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "7f9bbcea99445dc1d3bf5b6df91dc35a5c7f71786258fe60962d6ec393eaa027",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0031 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,-5,6 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "-5"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0032\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "9d27dab60cee2b4b075457486e5d640e26996bb1e904f330fdd10f82f5d4633d",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0032 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,6 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0033\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "1daa206dfe8b09d8af9c75147661831bdb44746631683a0350b15abd39b17246",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0033 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,1,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0035\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "1053023df551e9d6140c20de44c8f5b76702c7b069bb2c863310e7953cac803b",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0035 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,3,4,4,9 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          },
+          {
+            "id": "4",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0036\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "c42820c93407daa771d670f0913244da051e6a7c6834a8c1befa5e1701ea938c",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0036 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,3,4,5,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "5"
+          },
+          {
+            "id": "4",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0037\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "2d3169cbf307573cfee296a517721351cd1932ba44398395f26fbe40b16759bc",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0037 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5,8,11 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "8"
+          },
+          {
+            "id": "3",
+            "value": "11"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0037\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5b1d7c23b64c367e74318a9d70f3ce5e41ef03146c27479f6789605d91a0880c",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0037 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5,7 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0038\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "7ade4472c835231cb250a186eda34c6c85fb5d3e47732d3ffe3e6e872a4ddefd",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0038 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,2,4 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0038\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "8ad6e1979e974f7def3a4595e7471b6bcbef5ddeb387646a87c5b92f5c1ee69f",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0038 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,2,4,7 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0038\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "0c2db4fa7bc7ae44ad3db8b12529370388c9c917a70e79cdd5c16bd8e945c554",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0038 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 9,3,2,4 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "9"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0039\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "d1bf1deff065f84f4d6e9868a30283fdc04d4247e0087947407fa179a688786d",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0039 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,4 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0039\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "d1bf1deff065f84f4d6e9868a30283fdc04d4247e0087947407fa179a688786d",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0039 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,4 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0040\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "033e0a71e72e79aea0dce9338f75d15fbf454022f2678dddb93f0954691aa058",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0040 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0040\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "879bc073b3c36ed920bb192ad211a274139ef16599d841df811421ea3488222c",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0040 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 7,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "7"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0040\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5bc30a8edd057ce5c7fbf60437d4b6c139c36d3aaaf0cbfa1690cba6cf57f82c",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0040 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,5,7,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          },
+          {
+            "id": "3",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0041\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "e36b27d4913d9589c0d05adf0068ba69ef08893e576ae37b4c5ab563e306320f",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0041 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,4,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0041\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "f13d15c09863664f2e352dd05186b4aabbe77ce4e5149b46561cf05406573426",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0041 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,9,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0042\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "489b3a6cee14d0a814a0f8e60beca9a577ef1033d4f6dbc681c5baba15d961ee",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0042 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,9,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0042\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "ad74eb7b7321da810e14a07f27d60e9cac743bea91ce865dd1932c47050d31c7",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0042 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,1,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0042\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5e87d921cc6fd87ae42652cf23004502edf0a0b88b7a3da2178cf8e9ff8d1716",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0042 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,1,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0043\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "489b3a6cee14d0a814a0f8e60beca9a577ef1033d4f6dbc681c5baba15d961ee",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0043 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 2,9,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "2"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0043\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "ad74eb7b7321da810e14a07f27d60e9cac743bea91ce865dd1932c47050d31c7",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0043 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,1,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0043\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "b18f0a57f02a460137316034d0a98ff6d0a58cdd7c4ed101e2e0ea6b42581329",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0043 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 6,10,10 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "6"
+          },
+          {
+            "id": "1",
+            "value": "10"
+          },
+          {
+            "id": "2",
+            "value": "10"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0044\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "f1b305f5a3d2d0de2e7291eb5475c80a78cd408ee8534da14d169e88d988699f",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0044 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 10,20,30 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "10"
+          },
+          {
+            "id": "1",
+            "value": "20"
+          },
+          {
+            "id": "2",
+            "value": "30"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0044\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "35e169fe85408bc3513f59924bd57efecaa03cd514d73fe0cc9a88f257d30a40",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0044 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 10,20,20,30 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "10"
+          },
+          {
+            "id": "1",
+            "value": "20"
+          },
+          {
+            "id": "2",
+            "value": "20"
+          },
+          {
+            "id": "3",
+            "value": "30"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0045\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "022441d8adb9462854263af410dc8e3c621c7cf6d341d0730bd17794160d2901",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0045 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,5,6 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "5"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0045\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "28a5803d4f47f957d7cc39d50dc672afd9f2123fecb7754e14503117e0c39762",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0045 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,6 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0048\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "b4506c765dab0820fab84158d2e85fcc9b0af28a2c44ec351804db6914380eac",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0048 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,3,2,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0048\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "7cbfff52f63b51d2a215b71698f2634baf5f1e26efd820806442feb658a112bc",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0048 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          }
+        ],
+        "edges": [],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0049\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "a3ce6c64a646a8b69c24b8c147139c09a07540b47854d116c192888d049bcd16",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0049 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,2,8,3,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "8"
+          },
+          {
+            "id": "3",
+            "value": "3"
+          },
+          {
+            "id": "4",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0049\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "c3fcbe155b761bdb04e4e2fd6c11305788b79674cf8159185ced9c59efce4180",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0049 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,3 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0050\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "b54146e6d744386454f905d4d4a233e4334186a09f608e635c49b3fca9b546b7",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0050 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,2,8,3 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "8"
+          },
+          {
+            "id": "3",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0050\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "9dbd4bbf4301bf2f281189bc838d70b2676f56e035f760e3910016e54db94b58",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0050 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain -10,-5,-20 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "-10"
+          },
+          {
+            "id": "1",
+            "value": "-5"
+          },
+          {
+            "id": "2",
+            "value": "-20"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0051\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5efc3e2fb239a55e1f9fd19edf754d22e0c54d90047b7ce1099005e1dcb1e4a6",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0051 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,3,4,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          },
+          {
+            "id": "4",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0051\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5a352ef6cb848d56b77d2107f6af7b557d2252ae6fd60707dbe6eca65a116eff",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0051 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 10,-5,7 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "10"
+          },
+          {
+            "id": "1",
+            "value": "-5"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0052\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5efc3e2fb239a55e1f9fd19edf754d22e0c54d90047b7ce1099005e1dcb1e4a6",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0052 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,2,3,4,5 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "3"
+          },
+          {
+            "id": "3",
+            "value": "4"
+          },
+          {
+            "id": "4",
+            "value": "5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0052\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "95b67284268c2c4fe8fc792397b65c4c63cdf3160b23d0aa4c5f9c859462b8d8",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0052 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain -2,0,7 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "-2"
+          },
+          {
+            "id": "1",
+            "value": "0"
+          },
+          {
+            "id": "2",
+            "value": "7"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0054\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "b0b885342b564dd524746a820c90c9d5fe472904aae981199a03c973c2823e",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0054 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 1,0,1,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "1"
+          },
+          {
+            "id": "1",
+            "value": "0"
+          },
+          {
+            "id": "2",
+            "value": "1"
+          },
+          {
+            "id": "3",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0056\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "88694e9e2f4b17afda3250836779ff46c1f86c78021072d7a8ef0a6ae0cca2ca",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0056 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,8,6 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "8"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0057\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "ad76a6fb860b7428bb55978357835d12148617711ac49ed294546e006a2ad4cb",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0057 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 6,1,8 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "6"
+          },
+          {
+            "id": "1",
+            "value": "1"
+          },
+          {
+            "id": "2",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0058\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "68b04a559065e928dc0b3a58d544f7f6ac89564d2e4609e66a13233e36c084df",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0058 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,7,4,9,7,2,9 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "7"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "9"
+          },
+          {
+            "id": "4",
+            "value": "7"
+          },
+          {
+            "id": "5",
+            "value": "2"
+          },
+          {
+            "id": "6",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0058\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "10710c899f31205e10fb192e63ea1857482b86ccc8464aab052cb6dcc37afbd8",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0058 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,7,9,2 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "7"
+          },
+          {
+            "id": "2",
+            "value": "9"
+          },
+          {
+            "id": "3",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0060\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "cbf3e2a64af2dd3830a250adb87d3ae46e0e5660e938d379f8e8daef547d1417",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0060 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 3,8,4,7,7,2,9,1 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "3"
+          },
+          {
+            "id": "1",
+            "value": "8"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "7"
+          },
+          {
+            "id": "4",
+            "value": "7"
+          },
+          {
+            "id": "5",
+            "value": "2"
+          },
+          {
+            "id": "6",
+            "value": "9"
+          },
+          {
+            "id": "7",
+            "value": "1"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0060\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "a6054ba77a87b758993f4deb014323b1f0293ed8cb776382a6f72819b59f7655",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0060 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 8,9 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "8"
+          },
+          {
+            "id": "1",
+            "value": "9"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0061\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "b38576d5a8450e262d799fe3384ecb7eb96cccd1b8d3fd8ca7ec7d5d4c873eab",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0061 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 5,4,2 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "5"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0062\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "59e59a9fda44678fa07dc1fc7143b1b5616eeaf73ee3cca1f76c09cc2b0a6f74",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0062 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,4,2,2,4,4,3 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "4"
+          },
+          {
+            "id": "2",
+            "value": "2"
+          },
+          {
+            "id": "3",
+            "value": "2"
+          },
+          {
+            "id": "4",
+            "value": "4"
+          },
+          {
+            "id": "5",
+            "value": "4"
+          },
+          {
+            "id": "6",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0062\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "4498df37188d50fc835e1671fac8da88032c83b74758a035aa2e1c791131d8f6",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0062 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,2,4,3 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "2"
+          },
+          {
+            "id": "2",
+            "value": "4"
+          },
+          {
+            "id": "3",
+            "value": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0063\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "94681fa7d0fbe8ee23b5251679c53b03523170c1e1077ff909a96d63c257b8a9",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0063 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 4,7,1,9,11 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "4"
+          },
+          {
+            "id": "1",
+            "value": "7"
+          },
+          {
+            "id": "2",
+            "value": "1"
+          },
+          {
+            "id": "3",
+            "value": "9"
+          },
+          {
+            "id": "4",
+            "value": "11"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0063\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "76a24b09950fd17339baf7f0b093cdd03e4b248181be0a501e404274c2f232a1",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0063 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 7,11 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "7"
+          },
+          {
+            "id": "1",
+            "value": "11"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0064\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "db9a1a632cb9c44ddf0e3daaa3a8b883c55b8d9b1608814b708b168d0b71e139",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0064 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain -4,0,6,-2,8 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "-4"
+          },
+          {
+            "id": "1",
+            "value": "0"
+          },
+          {
+            "id": "2",
+            "value": "6"
+          },
+          {
+            "id": "3",
+            "value": "-2"
+          },
+          {
+            "id": "4",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0064\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "5c35f95198221eebd97b0d798629399c6001b07438a9c4e723e633b4099f56bd",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0064 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 6,8 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "6"
+          },
+          {
+            "id": "1",
+            "value": "8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0064\",\"question\",3]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "841625acb742215208b5ad0dc81be733f2b6ab81844f59fffb9a6be0e77e1964",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0064 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain -4,-2 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "-4"
+          },
+          {
+            "id": "1",
+            "value": "-2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0065\",\"question\",1]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "20e9e06ddffdea494e2fb9d298ce725047912245e239c98ea35d711c255236ed",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0065 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 10,6,11,3,5,45,18,12 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "10"
+          },
+          {
+            "id": "1",
+            "value": "6"
+          },
+          {
+            "id": "2",
+            "value": "11"
+          },
+          {
+            "id": "3",
+            "value": "3"
+          },
+          {
+            "id": "4",
+            "value": "5"
+          },
+          {
+            "id": "5",
+            "value": "45"
+          },
+          {
+            "id": "6",
+            "value": "18"
+          },
+          {
+            "id": "7",
+            "value": "12"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "role": "next"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "role": "next"
+          },
+          {
+            "from": "5",
+            "to": "6",
+            "role": "next"
+          },
+          {
+            "from": "6",
+            "to": "7",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "key": "[\"linked-list\",\"Q-0065\",\"question\",2]",
+      "sourceSha256": "bf412b4e6a4b201eff6fb134d201a4c83ad4f86f620563d8744e9b0460600333",
+      "markupSha256": "d528e6799fc33d5f96fbaa070603883e4c7bdc607094c8d2a2a40f03834e1ddf",
+      "independent": true,
+      "provenance": "Transcribed from original textual sample Q-0065 at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; chain 10,3,45,12 terminates at null. Inventory artifact 16121885111 supplies identity and fingerprints. Individual chain only; no algorithm or cross-diagram object identity approval.",
+      "model": {
+        "schema": 1,
+        "kind": "linked",
+        "nodes": [
+          {
+            "id": "0",
+            "value": "10"
+          },
+          {
+            "id": "1",
+            "value": "3"
+          },
+          {
+            "id": "2",
+            "value": "45"
+          },
+          {
+            "id": "3",
+            "value": "12"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1",
+            "role": "next"
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "role": "next"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "role": "next"
+          }
+        ],
+        "references": {
+          "head": "0"
+        },
+        "ordered": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
     }
   ],
   "note": "Independent references are derived from question code or independently reviewed solutions, not copied from extraction. Educational approval remains separate."
