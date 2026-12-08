@@ -90,3 +90,11 @@ assert.throws(()=>F.callTree({call:'F()'}));
 assert.throws(()=>F.callTree({call:'F()',result:0,children:{}}));
 const cyclic={call:'F()',result:0};cyclic.children=[cyclic];assert.throws(()=>F.callTree(cyclic));
 assert.throws(()=>R.render('recursion-tree',declaredCall,{step:999}));
+
+// Alpha.13 visual refinements: preserve data while rounding ticks and compacting layout.
+const rounded=R.render('scatter',{points:[[55,2],[95,7]],trend:false});
+for(const tick of [50,60,70,80,90,100])assert.match(rounded,new RegExp('>'+tick+'</text>'));
+assert.equal((rounded.match(/data-point=/g)||[]).length,2);
+assert.ok(!rounded.includes('51.8'));
+assert.match(R.render('flowchart',flow),/viewBox="0 0 [0-9]+ 256"/);
+assert.ok(!/NaN|Infinity/.test(R.render('uml',{classes,relations:[{child:'B',parent:'A'}]})));

@@ -144,13 +144,15 @@ function uml(d,o={}){
  function depth(name){let n=0,seen=new Set();while(parent.has(name)){if(seen.has(name))throw Error('Inheritance cycle');seen.add(name);name=parent.get(name);n++;}return n;}
  const levels=new Map();classes.forEach(c=>{const k=depth(c.name);if(!levels.has(k))levels.set(k,[]);levels.get(k).push(c);});
  const w=Math.max(220,...classes.flatMap(c=>[c.name,...c.fields,...c.methods]).map(s=>Array.from(s).length*14+36));
- const rowH=Math.max(...classes.map(c=>80+26*(c.fields.length+c.methods.length)))+110;
+ const compartment=n=>Math.max(1,n)*26+12;
+ const classHeight=c=>40+compartment(c.fields.length)+compartment(c.methods.length);
+ const rowH=Math.max(...classes.map(classHeight))+90;
  const W=Math.max(...[...levels.values()].map(a=>a.length))*(w+70)+70,H=(Math.max(...levels.keys())+1)*rowH+30;
- const positions=new Map();for(const [k,a] of levels)a.forEach((c,i)=>positions.set(c.name,{x:W/2+(i-(a.length-1)/2)*(w+70),y:40+k*rowH,h:80+26*(c.fields.length+c.methods.length)}));
+ const positions=new Map();for(const [k,a] of levels)a.forEach((c,i)=>positions.set(c.name,{x:W/2+(i-(a.length-1)/2)*(w+70),y:40+k*rowH,h:classHeight(c)}));
  return frame(W,H,o.title||'UML inheritance',()=>{
  let s='';
  for(const e of relations){const a=positions.get(e.child),b=positions.get(e.parent),end=b.y+b.h,rail=end+45;s+='<path d="M'+a.x+' '+a.y+' V'+rail+' H'+b.x+' V'+(end+16)+'" fill="none" stroke="'+T.muted+'"/><path d="M'+b.x+' '+end+' l-10 16 h20 Z" fill="white" stroke="'+T.ink+'"/>';}
- classes.forEach((c,i)=>{const p=positions.get(c.name),x=p.x-w/2,y=p.y;s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+p.h+'" rx="5" fill="white" stroke="'+T.ink+'"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(w-2)+'" height="38" fill="'+(o.activeId===i?T.highlight:T.selected)+'"/>'+label(p.x,y+25,c.name,18)+line(x,y+40,x+w,y+40);let yy=y+62;for(const v of c.fields){s+=label(p.x,yy,v);yy+=26;}s+=line(x,yy-12,x+w,yy-12);yy+=12;for(const v of c.methods){s+=label(p.x,yy,v);yy+=26;}});
+ classes.forEach((c,i)=>{const p=positions.get(c.name),x=p.x-w/2,y=p.y;s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+p.h+'" rx="5" fill="white" stroke="'+T.ink+'"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(w-2)+'" height="38" fill="'+(o.activeId===i?T.highlight:T.selected)+'"/>'+label(p.x,y+25,c.name,18)+line(x,y+40,x+w,y+40);let yy=y+62;for(const v of c.fields){s+=label(p.x,yy,v);yy+=26;}const divider=y+40+compartment(c.fields.length);s+=line(x,divider,x+w,divider);yy=divider+22;for(const v of c.methods){s+=label(p.x,yy,v);yy+=26;}});
  return s;
  });
 }
@@ -163,7 +165,7 @@ function flow(d,o={}){
  if([...map.values()].some(v=>v.row===n.row&&v.col===n.col))throw Error('Overlapping flowchart positions');
  map.set(n.id,n);
  }
- const w=Math.max(160,...nodes.map(n=>n.label.length*16+48)),h=76,dx=w+100,dy=160;
+ const w=Math.max(160,...nodes.map(n=>n.label.length*16+48)),h=76,dx=w+76,dy=136;
  const X=n=>50+w/2+n.col*dx,Y=n=>60+n.row*dy;
  const W=100+w+Math.max(...nodes.map(n=>n.col))*dx,H=120+Math.max(...nodes.map(n=>n.row))*dy;
  for(const e of edges)if(!e||!map.has(e.from)||!map.has(e.to)||e.from===e.to||(e.label!==undefined&&(typeof e.label!=='string'||e.label.length>20)))throw Error('Invalid flowchart edge');
@@ -181,17 +183,30 @@ function flow(d,o={}){
  });return s;
  });
 }
+// Rounded 1–2–5 intervals; keep the plotted domain enclosing every data point.
+function axisTicks(min,max){
+ const span=max-min,raw=span/5,power=10**Math.floor(Math.log10(raw));
+ if(!Number.isFinite(raw)||raw<=0||!Number.isFinite(power)||power===0)throw Error('Invalid axis range');
+ const step=([1,2,5,10].find(n=>n*power>=raw)||10)*power;
+ const start=Math.floor(min/step),end=Math.ceil(max/step);
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||end-start>12)throw Error('Axis precision exceeds supported range');
+ const ticks=Array.from({length:end-start+1},(_,i)=>Number(((start+i)*step).toPrecision(15)));
+ if(ticks.length<2||ticks.some((v,i)=>!Number.isFinite(v)||(i&&v<=ticks[i-1])))throw Error('Invalid tick sequence');
+ return ticks;
+}
 function scatter(d,o={}){
  const points=d?.points,fit=F.regression(points),W=760,H=460,L=90,R=700,U=40,B=365;
  let xmin=Math.min(...points.map(p=>p[0])),xmax=Math.max(...points.map(p=>p[0])),ymin=Math.min(...points.map(p=>p[1])),ymax=Math.max(...points.map(p=>p[1]));
  const xp=(xmax-xmin)*.08,yp=(ymax-ymin)*.1||Math.max(1,Math.abs(ymin)*.1);
  xmin-=xp;xmax+=xp;ymin-=yp;ymax+=yp;
+ const xticks=axisTicks(xmin,xmax);xmin=xticks[0];xmax=xticks.at(-1);
  if(d.trend!==false){const ends=[fit.slope*xmin+fit.intercept,fit.slope*xmax+fit.intercept];ymin=Math.min(ymin,...ends);ymax=Math.max(ymax,...ends);}
+ const yticks=axisTicks(ymin,ymax);ymin=yticks[0];ymax=yticks.at(-1);
  const X=x=>L+(x-xmin)/(xmax-xmin)*(R-L),Y=y=>B-(y-ymin)/(ymax-ymin)*(B-U),fmt=v=>String(Number(v.toPrecision(5)));
  return frame(W,H,o.title||'Scatter and regression',()=>{
  let s='';
- for(let i=0;i<=5;i++){const x=xmin+(xmax-xmin)*i/5,y=ymin+(ymax-ymin)*i/5;
- s+='<path d="M'+X(x)+' '+U+' V'+B+' M'+L+' '+Y(y)+' H'+R+'" stroke="#d5d8df" fill="none"/>'+label(X(x),B+22,fmt(x),13)+label(L-40,Y(y)+4,fmt(y),13);}
+ for(const x of xticks)s+='<path d="M'+X(x)+' '+U+' V'+B+'" stroke="#d5d8df" fill="none"/>'+label(X(x),B+22,String(x),13);
+ for(const y of yticks)s+='<path d="M'+L+' '+Y(y)+' H'+R+'" stroke="#d5d8df" fill="none"/>'+label(L-40,Y(y)+4,String(y),13);
  s+=line(L,U,L,B)+line(L,B,R,B);
  if(d.trend!==false)s+='<path d="M'+X(xmin)+' '+Y(fit.slope*xmin+fit.intercept)+' L'+X(xmax)+' '+Y(fit.slope*xmax+fit.intercept)+'" stroke="'+T.active+'" stroke-width="2" fill="none"/>';
  points.forEach(([x,y],i)=>s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4" fill="'+(i===o.activeId?T.active:T.muted)+'" data-point="'+i+'"/>');
