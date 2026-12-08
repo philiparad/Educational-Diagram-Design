@@ -31,3 +31,31 @@ Open [Gallery style](https://philiparad.github.io/Educational-Diagram-Design/exa
 For repeatable authoring, start with the matching gallery template, retain its geometry and styles, and replace the example's data and accessible description. Recompute numeric scales and guide lines from the real data; never reuse illustration coordinates as measurements. This pilot supports the upstream four-entity layout and a bounded scatter plot; it does not auto-convert existing documents. Keep JSXGraph for interactive mathematical plots. See the [source and license notes](examples/gallery-style/SOURCES.md).
 
 **Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
+
+
+## V2.0.0-alpha.14 — opt-in Gallery compatibility release
+
+The reviewed V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This is an opt-in prerelease, not a replacement for the V1.3.0 default. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
+
+```html
+<script defer src="educational-diagrams.js"></script>
+<edu-visual type="queue" data="[10,20]" mode="operations"
+  operations='[{"op":"Insert","value":30},{"op":"Remove"},{"op":"Head"}]'
+  lang="he" title="תור"></edu-visual>
+```
+
+The bundle retains the legacy API and adds EducationalVisualFoundation, EducationalVisualRenderer, EducationalMathGallery, EducationalMathComponents and the edu-visual element. Math graphs still require separately loaded JSXGraph and MathJax. Node is required only for development tests and bundle generation, not in the browser.
+
+- [V2 component gallery](examples/v2-gallery/index.html)
+- [Mathematical gallery](examples/math-gallery/index.html)
+- [Visual Component Studio](examples/visual-studio/index.html)
+
+Verify the bundle using `node scripts/build-v2.js --check`. Generate a development copy with `node scripts/build-v2.js`; preserve approved distribution versions and publish later source changes under a new version. Existing production documents must retain their pinned versions until migration QA and release approval are complete.
+
+### V2 release verification
+
+The [Question Bank Inventory workflow](.github/workflows/bank-inventory.yml) captures independent desktop runs, mobile evidence at 390px, and native A4 question/solution PDFs. Run 47899100416 captured all 499 diagrams on desktop and mobile; independent desktop comparison found 496 exact PNGs and three changed recursion diagrams. It also captured 1,409 print pages across ten modes, with no near-blank or edge-ink warnings. The A4 size predicate has since been corrected for Chromium point rounding. Screenshot stabilization and the corrected print check require a fresh successful CI run. Recent workflow startup failures have no job logs and are not evidence of passing tests. Automated capture is not independent visual or educational approval. Keep production pins unchanged until all release gates pass.
+
+### Verified regression update — December 8, 2026
+
+Inventory run [47903422424](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424) passed all technical steps on commit `819fc72ff712b7755cd5744b884055e5ecfde7c4`: 499/499 independent desktop PNGs matched exactly; mobile capture and native A4 checks passed; 1,409 print pages across ten modes had no near-blank or edge-ink warnings. The earlier three pixel discrepancies and A4 rounding blocker are resolved in this run. Evidence artifact: [16099071533](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424/artifacts/16099071533). Inventory comparison covers 864 questions, 499 diagrams, and 353 extracted semantic models; repeatability is not independent semantic validation. The newer [Diagram QA run 47948360879](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47948360879) passed unit, deterministic build, all distribution syntax, and browser tests on `e466fff34f31cdeaba4cfa926dd8d5c4bb637000`. These are historical development runs. For the staged alpha.14 release, see the coordinated inventory, browser, and companion website checks on the release pull requests.

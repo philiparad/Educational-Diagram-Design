@@ -1,0 +1,147 @@
+name: Question Bank Inventory
+on:
+  push:
+    branches: [v2-visual-system, staging/edd-v2-20261208, main]
+    paths:
+      - 'qa/bank-inventory.js'
+      - 'qa/check-classes-staging.js'
+      - 'qa/legacy-queue.js'
+      - 'tests/legacy-queue.test.js'
+      - 'qa/certify-bank-semantics.js'
+      - 'tests/bank-certification.test.js'
+      - 'tests/tree-reference-candidates.test.js'
+      - 'tests/authored-tree-references.test.js'
+      - 'tests/tree-transformations.test.js'
+      - 'qa/reference-models/**'
+      - 'qa/run-print-evidence.js'
+      - 'tests/print-evidence.test.js'
+      - 'qa/compare-visual-evidence.js'
+      - 'tests/visual-evidence.test.js'
+      - 'qa/rendered-semantics.js'
+      - 'tests/rendered-semantics.test.js'
+      - 'qa/run-bank-inventory.js'
+      - 'qa/semantic-compare.js'
+      - 'qa/compare-bank-inventories.js'
+      - 'tests/semantic-compare.test.js'
+      - 'tests/bank-inventory.test.js'
+      - '.github/workflows/bank-inventory.yml'
+  workflow_dispatch:
+    inputs:
+      website_ref:
+        description: Pinned companion website commit SHA
+        required: true
+        default: a42fb61278ba9e28aaeec891465dca7837f40405
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0 mathjax@3.2.2
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p evidence/bank-inventory
+      - name: Inventory fixture regression
+        run: |
+          set -o pipefail
+          node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
+      - name: Queue semantic extraction fixtures
+        run: node tests/legacy-queue.test.js
+      - name: Semantic certification fixtures
+        run: node tests/bank-certification.test.js
+      - name: Binary tree source reference fixtures
+        run: node tests/tree-reference-candidates.test.js
+      - name: Authored tree reference fixtures
+        run: node tests/authored-tree-references.test.js
+      - name: Tree transformation fixtures
+        run: node tests/tree-transformations.test.js
+      - name: Visual evidence regression
+        run: node tests/visual-evidence.test.js
+      - name: Install PDF raster utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: A4 raster diagnostics regression
+        run: node tests/print-evidence.test.js
+      - name: Checkout public website source
+        uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: ${{ inputs.website_ref || 'a42fb61278ba9e28aaeec891465dca7837f40405' }}
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/complexity
+            computers/recursion
+            computers/queue
+            computers/LinkedList
+            computers/binaryTrees
+            computers/Classes_and_Objects
+            assets/diagram-gallery
+            icons
+      - name: Record source revision
+        run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
+      - name: Verify separate Classes & Objects candidate
+        run: node qa/check-classes-staging.js website-source evidence/bank-inventory/classes-staging-a4.pdf
+      - name: Run all five bank inventories
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+        run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
+      - name: Verify Queue diagrams against independently authored expectations
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/queue.json') != '' }}
+        run: node qa/reference-models/queue-authored.js evidence/bank-inventory/queue.json evidence/bank-inventory/queue-authored-comparison.json
+      - name: Generate per-diagram semantic certification report
+        run: node qa/certify-bank-semantics.js evidence/bank-inventory qa/reference-models/banks.json evidence/bank-inventory/certification.json qa/reference-models/nonunique-evidence.json --require-semantic-pass
+      - name: Compare original question tree states
+        run: node qa/reference-models/derive-tree-candidates.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-reference-candidates.json
+      - name: Compare authored question and solution trees
+        if: success() || failure()
+        run: node qa/reference-models/compare-authored-trees.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-authored-comparison.json
+      - name: Validate question-to-solution tree transformations
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/binary-tree.json') != '' }}
+        run: node qa/reference-models/check-tree-transformations.js evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-transformations.json
+      - name: Validate inventory baseline integrity
+        run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
+      - name: Verify captured visual baseline integrity
+        run: node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/visual-baseline.json
+      - name: Capture independent desktop repeatability baseline
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+        run: |
+          mkdir -p evidence/bank-inventory/repeat
+          git -C website-source rev-parse HEAD > evidence/bank-inventory/repeat/website-commit.txt
+          cmp evidence/bank-inventory/website-commit.txt evidence/bank-inventory/repeat/website-commit.txt
+          node qa/run-bank-inventory.js website-source evidence/bank-inventory/repeat
+      - name: Compare independent desktop inventories
+        run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-semantic.json
+      - name: Compare independently captured desktop pixels
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/repeat/summary.json') != '' }}
+        run: |
+          test -f evidence/bank-inventory/repeat/summary.json
+          node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-visual.json evidence/bank-inventory/repeat-diffs
+      - name: Capture mobile diagram evidence
+        if: success() || failure()
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+          EDD_VIEWPORT: mobile
+        run: |
+          test -f evidence/bank-inventory/summary.json
+          mkdir -p evidence/bank-inventory/mobile
+          git -C website-source rev-parse HEAD > evidence/bank-inventory/mobile/website-commit.txt
+          node qa/run-bank-inventory.js website-source evidence/bank-inventory/mobile
+          node qa/compare-visual-evidence.js evidence/bank-inventory/mobile evidence/bank-inventory/mobile evidence/bank-inventory/mobile/visual-baseline.json
+      - name: Capture native A4 print evidence
+        if: success() || failure()
+        run: |
+          test -f evidence/bank-inventory/website-commit.txt
+          node qa/run-print-evidence.js website-source evidence/bank-inventory/print
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bank-inventory-evidence
+          path: evidence/bank-inventory/
+          if-no-files-found: error

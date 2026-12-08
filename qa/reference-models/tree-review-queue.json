@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+  "releaseStatus": "BLOCKED",
+  "summary": {
+    "PARTIAL_TRAVERSAL_CONSTRAINT": 2,
+    "SOURCE_EXAMPLE_REVIEW": 17,
+    "STRUCTURAL_CONSTRAINT": 1,
+    "PAIR_TRANSFORMATION": 10
+  },
+  "records": [
+    {
+      "key": "[\"binary-tree\",\"bt-doc-factor-leaf\",\"question\",\"bt-doc-factor-leaf-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PARTIAL_TRAVERSAL_CONSTRAINT",
+      "reason": "Traversal values do not uniquely specify full topology."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-acc-object-trace\",\"question\",\"bt-acc-object-trace-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PARTIAL_TRAVERSAL_CONSTRAINT",
+      "reason": "Traversal values do not uniquely specify full topology."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-freqlevel\",\"question\",\"bt-extract-freqlevel-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2020b-remainders\",\"question\",\"bt-bagrut-2020b-remainders-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-min\",\"question\",\"bt-extract-pt-min-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-findpath\",\"question\",\"bt-extract-findpath-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2020-print-paths\",\"question\",\"bt-bagrut-2020-print-paths-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2022-word\",\"question\",\"bt-bagrut-2022-word-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-search\",\"question\",\"bt-extract-pt-search-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2025-leftk\",\"solution\",\"bt-bagrut-2025-leftk-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "STRUCTURAL_CONSTRAINT",
+      "reason": "Shape constraints specified, node values not uniquely determined."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2013-amir\",\"question\",\"bt-bagrut-2013-amir-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"question\",\"bt-updateleaveswithparentvalue-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"solution\",\"bt-updateleaveswithparentvalue-D2\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"question\",\"bt-addleftchildtoleaves-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"solution\",\"bt-addleftchildtoleaves-D2\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"question\",\"bt-addsiblingtosinglechild-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"solution\",\"bt-addsiblingtosinglechild-D2\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"question\",\"bt-mirrorinplace-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"solution\",\"bt-mirrorinplace-D2\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-shoham-order-debug\",\"question\",\"bt-shoham-order-debug-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"question\",\"bt-deletesinglechildnodes-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"solution\",\"bt-deletesinglechildnodes-D2\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "PAIR_TRANSFORMATION",
+      "reason": "Initial tree not fully specified in prose; verify operation against question tree, separately review input."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-delete\",\"question\",\"bt-extract-pt-delete-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-expr-legal\",\"solution\",\"bt-extract-expr-legal-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-expr-value\",\"question\",\"bt-extract-expr-value-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-doc-cross-branch\",\"question\",\"bt-doc-cross-branch-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2015-bool-expr\",\"question\",\"bt-bagrut-2015-bool-expr-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-listpaths\",\"question\",\"bt-extract-listpaths-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-training-fence\",\"question\",\"bt-training-fence-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2019-range\",\"question\",\"bt-bagrut-2019-range-D1\"]",
+      "status": "NEEDS_REVIEW",
+      "strategy": "SOURCE_EXAMPLE_REVIEW",
+      "reason": "Written material does not establish a unique complete reference for the illustrated example; verify original source or review manually."
+    }
+  ]
+}

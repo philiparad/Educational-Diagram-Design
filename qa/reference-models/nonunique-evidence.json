@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "policy": "nonunique-source-evidence-v1",
+  "reviews": [
+    {
+      "key": "[\"binary-tree\",\"bt-doc-factor-leaf\",\"question\",\"bt-doc-factor-leaf-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "c532b82cfab6fc91e80a0601f5e6e167c95699006bf35618883ba8d25224d607",
+      "modelSha256": "60fc3acace6076f7d27143fb3aaa04817e383aa09d7effdd5dd1a039ec2857d1",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "84 factors at every internal node; in-order leaf values match the solution 2 2 3 7. Valid alternatives are possible.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-acc-object-trace\",\"question\",\"bt-acc-object-trace-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "44ca64e48aa7c1ae945bf19215b3854e6341aabf35b79fdc720003f841fd2bde",
+      "modelSha256": "5b5c4baa715eed2734bfdefdfb8bf4ca6b19f989e5de67bcd369533dcbf0730b",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Preorder increments are 4, −3, 2, 6, −1; cumulative totals match the official bank answer, not unique topology.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-freqlevel\",\"question\",\"bt-extract-freqlevel-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "8068a6a5b462676120e39106fdcd02e2be6df0b164717fb2f70623ec13ba0a8b",
+      "modelSha256": "0248646265094e9b21d2a0afcb370249419e9ca5a34d66500bf881e27c105c53",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "The two stated examples give 3 and 2; the latter is tied across levels 2 and 4, so pick earliest.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2020b-remainders\",\"question\",\"bt-bagrut-2020b-remainders-D1\"]",
+      "strategy": "ILLUSTRATIVE_BANK_EXAMPLE",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "faff8c3f5997721484377789ade5dcd97e249e81038a858c6022900450b9a2f6",
+      "modelSha256": "58f7bfb455877cf65a6d6ae63a5ad0204dcb47ed5c3e4415d385b79b72245a7a",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Nonnegative integer input. Two nodes in each modulo-3 class; valid positive example for TreeEqual. Original adapted attachment not reproduced.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-min\",\"question\",\"bt-extract-pt-min-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "da9924977006516787bff7fbbe105e136e03d81e74715937e3de58cad40e19e8",
+      "modelSha256": "e8a519f59ec9312f2302a6b44a828884b517f045e01264e62aee14ef7144f9b8",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Distinct strictly increasing preorder exactly as required for PT, not assumed to be BST; source permits multiple example trees.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-search\",\"question\",\"bt-extract-pt-search-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "cd6be4221c4084dc96e55f5692170d550667e14415041803b45fcfb8a2e9ad18",
+      "modelSha256": "e8a519f59ec9312f2302a6b44a828884b517f045e01264e62aee14ef7144f9b8",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Distinct strictly increasing preorder exactly as required for PT, not assumed to be BST; source permits multiple example trees.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-delete\",\"question\",\"bt-extract-pt-delete-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "fbd5fef7f3278b529e49343c12159d9375c58b0329d7ae13aa4ba611044fa46f",
+      "modelSha256": "e8a519f59ec9312f2302a6b44a828884b517f045e01264e62aee14ef7144f9b8",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Distinct strictly increasing preorder exactly as required for PT, not assumed to be BST; source permits multiple example trees.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-findpath\",\"question\",\"bt-extract-findpath-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "3c5b21b3984e7dc9c3cd5978da723a6e9e33efee0e66dc0e4af6a3191759be8c",
+      "modelSha256": "52d4ec1c7ecb51db01036772d526a55270c4faff750b0fbd520fd81a3a39c832",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Rendered root-5 example satisfies both matches stated for that tree (3→4 true, 8→4 false); the other described root-7 tree is not represented.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2022-word\",\"question\",\"bt-bagrut-2022-word-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "0fc252c816ae75ae8d13a7c91cffe721bbc2ebfb09834006288faacd2df4df9d",
+      "modelSha256": "a361117191fce5b205e50b92feb7284226f6038e57d19f96ffae19d7a1aa987e",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "help is a root path and p has a child; verifies the cited non-leaf prefix case.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2025-leftk\",\"solution\",\"bt-bagrut-2025-leftk-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "913d11f1d481f464d5802df9072ccb3badea4bc6666e0f2a5df0900edd1d58fa",
+      "modelSha256": "c657bb81fc73e3d20f27cab521f7788f63170f71a7a98643e67e77689fd27d6a",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Matches the construction described in the solution: four-node right spine, root-left right chain of three, second spine node with left leaf; eight nodes, at most four levels and at most one left step.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2013-amir\",\"question\",\"bt-bagrut-2013-amir-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "514d29ab75ce9ed8a48ed3186f4ff4065a1a5321bfcb66f2094c71c61c19e1a5",
+      "modelSha256": "341742f16e2ef6b1752cc61e8841fcb3d02219fc84e4ade6ef9b29c0ad43b04e",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Applying x + depth to the represented leaves gives 11 12 12; three figures and the depth order match the bank solution.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"question\",\"bt-updateleaveswithparentvalue-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "6ddc1378c767961e477a5af83de9d81b6f6557139253e62f5e430da69935d7d8",
+      "modelSha256": "0a1d61e70216d4f843493c903e560dde9b5f98fe4b06ee5f8b9b0193a0051e42",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Both original leaf values change to parent value 10, with no link change. Input checked for stated properties; not an exact attachment reconstruction.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"solution\",\"bt-updateleaveswithparentvalue-D2\"]",
+      "strategy": "PAIRED_TRANSFORMATION",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "eaf7820eeae8d36303b909b1b265821aba294b60cd2c2e2069b44dc566a5498c",
+      "modelSha256": "c1935b2c29d826e6ae80a89d62660ddc85e1ca7fa90e188c83af5fc6ccf9b1f8",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Both original leaf values change to parent value 10, with no link change.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"question\",\"bt-addleftchildtoleaves-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "5940b12109c4ec5947970f40e78f1c6d5ae9dfa2320361ee3b0d66bf2c530265",
+      "modelSha256": "0a1d61e70216d4f843493c903e560dde9b5f98fe4b06ee5f8b9b0193a0051e42",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Each of the two original leaves gains a left child with value 10, no other tree change. Input checked for stated properties; not an exact attachment reconstruction.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"solution\",\"bt-addleftchildtoleaves-D2\"]",
+      "strategy": "PAIRED_TRANSFORMATION",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "12cc85d0f508b8a75d98b2b6d94143c5776477871e3dbc9ad38dd954d2476ac4",
+      "modelSha256": "817320a8273e7c7ec8ec437bb70514abf318259f5a58c8c8d8e82c0e99b6e8ce",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Each of the two original leaves gains a left child with value 10, no other tree change.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"question\",\"bt-addsiblingtosinglechild-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "4ecdde0c8dc7662775ff5b42378c4be666e7fd03ca6c3675f22bc75263800fa2",
+      "modelSha256": "0b3aa9659d4fd76b72211a56d1fbc3d7fe990a09fd92757cb4fc8b3f8d8687dd",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "The original right-only child has value 5; its new left sibling is 4. Input checked for stated properties; not an exact attachment reconstruction.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"solution\",\"bt-addsiblingtosinglechild-D2\"]",
+      "strategy": "PAIRED_TRANSFORMATION",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "63fa177e9a9b3cbad5ee14cdf61e2b6f40243d0f01b331574dabb0037d4a8dbd",
+      "modelSha256": "8236c79cd47800098f19d7234db4e751c769985604e76810a9b8e3f441a97d68",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "The original right-only child has value 5; its new left sibling is 4.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"question\",\"bt-mirrorinplace-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "efc5ab971fecfa6e3ee77c05bc94799e8d628a3f644274b55d8d007e16d02752",
+      "modelSha256": "c98aacfca40fd79efe78939aea64903ab0671b221db13ea8a9004f317391cd22",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "An authored asymmetric input passes; each left/right path reverses and node values are preserved. The SVG cannot establish in-place identity by itself. Input checked for stated properties; not an exact attachment reconstruction.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"solution\",\"bt-mirrorinplace-D2\"]",
+      "strategy": "PAIRED_TRANSFORMATION",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "8b31fef5a79ed320a0b276adb724981d1aa2c741d95a5800024940e09ede759e",
+      "modelSha256": "2720d8c5b40e5089e51ee8aa2496c3fdc3d9d65eae0c98863308906b48fa1fe8",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "An authored asymmetric input passes; each left/right path reverses and node values are preserved. The SVG cannot establish in-place identity by itself.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"question\",\"bt-deletesinglechildnodes-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "2c3dd42068b84fc9ddf9062af2a2a57d10b505f823aabcda4e00724a4cadbf3c",
+      "modelSha256": "fc237814929908204eba5d0159d95d0ea6f9a3d7eb0ca7e1fd265178a9effcea",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "The example chain contracts to the original terminal leaf 3; no two-child branches removed. Input checked for stated properties; not an exact attachment reconstruction.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"solution\",\"bt-deletesinglechildnodes-D2\"]",
+      "strategy": "PAIRED_TRANSFORMATION",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "210f7eaf9745565782f7d0ae9bda002e7fa3b4dda7e45df95d77265f6992c407",
+      "modelSha256": "9b1019e2ea144163d9fd80c321a38bff7053e0997e5a0ed87ef63ae23a7d6c46",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "The example chain contracts to the original terminal leaf 3; no two-child branches removed.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-shoham-order-debug\",\"question\",\"bt-shoham-order-debug-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "f5b60c87b61d7d09a8100e086db2df47cecb88d3a41deba2f5565b2b78a00b41",
+      "modelSha256": "239f242e56601ee27828eed5ddfec3147770972087091cb42e62bb77c5a8fe80",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Given code checks root children first and replaces right leaf 7; correct preorder visits LL leaf 7 first.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-expr-legal\",\"solution\",\"bt-extract-expr-legal-D1\"]",
+      "strategy": "ILLUSTRATIVE_BANK_EXAMPLE",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "0f0bc49723a34c0e5bcf562e5789bbdd28189ec6b0e6b97833011957c81dc2b3",
+      "modelSha256": "9243d841df62a78c4ff1d7f94e50b0eb683ac870c146bb14edf0901eb2c950a7",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "8/(3−3) demonstrates required computed-zero denominator rejection without literal zero nodes.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-expr-value\",\"question\",\"bt-extract-expr-value-D1\"]",
+      "strategy": "ILLUSTRATIVE_BANK_EXAMPLE",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "47476d2f65ebd937768fb0d0b25a3b9ec3ea26410f3be754871c060b942ef79c",
+      "modelSha256": "50924aac7c61de008e158eb6653717e11105433f50fa44dd0c8ec72637621bb6",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "All operators have exactly two operands, all leaves single digits; (7+2)×4 evaluates to 36.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-doc-cross-branch\",\"question\",\"bt-doc-cross-branch-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "c076791f74579f13db238f185d5f09a30d2b0523b2952130820ec8e956a7a207",
+      "modelSha256": "6ea6a2feb812f4b697218e5e98b5de9fba70a05a126883ac799788c091d0265f",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Given code compares outer paths 11,8,3 and returns true while complete mirrored nodes disagree (6 vs 7).",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-listpaths\",\"question\",\"bt-extract-listpaths-D1\"]",
+      "strategy": "ILLUSTRATIVE_BANK_EXAMPLE",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "9af3440a90513eca9ce0d3e732bee16120d136d17025690efba6bf7b0c152cab",
+      "modelSha256": "52d4ec1c7ecb51db01036772d526a55270c4faff750b0fbd520fd81a3a39c832",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "The rendered tree is legal digit input; independently traced root-to-leaf paths 532, 534, 589. No particular original example dictated by bank text.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-training-fence\",\"question\",\"bt-training-fence-D1\"]",
+      "strategy": "BANK_TEXT_CONSTRAINTS",
+      "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+      "markupSha256": "1f1bbb866671d0bab86b6e6bcb3be76e0af71f66b17adf2c8432d260d913a149",
+      "modelSha256": "fcb99614d64d8312f92f8ec9de622672fecc9bd3d9bc69070f015a05187dfa67",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Right fence G C, root A, left fence B D exactly reproduces the written example; no switch to opposite branch.",
+      "provenance": "Independent source review against the pinned original question, examples, code, and solution."
+    },
+    {
+      "key": "[\"recursion\",\"rec-zip5-matrix-row-max\",\"question\",\"rec-zip5-matrix-row-max-D1\"]",
+      "strategy": "EXECUTED_MATRIX_ILLUSTRATION",
+      "sourceSha256": "3a0312d6098129014bfe9a1a696219246fdd55487cbf1b121ad88d02a018a981",
+      "markupSha256": "3fdf2c2494017d17aad96a6410610609dc0939b320db978efc11a8677f7f7598",
+      "modelSha256": "21e2374c2afec2a9dafc3ad1f152df224c6b7202776318ae2e3545cd3e81e971",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Checked illustrated input against the source contract and executed the original C# against an independent oracle.",
+      "provenance": "Independent matrix illustration audit of the pinned question and C# solution.",
+      "detail": {
+        "caption": "מטריצה להמחשה בלבד",
+        "contract": "a אינה null; לפחות עמודה אחת אם קיימת שורה; אין שינוי קלט. הניחו עומק קריאות מעשי והיעדר גלישה, אלא אם צוין אחרת.",
+        "input": [
+          [
+            3,
+            8,
+            2
+          ],
+          [
+            9,
+            -1,
+            4
+          ]
+        ],
+        "oracle": {
+          "outputLines": [
+            8,
+            9
+          ],
+          "inputUnchanged": true
+        },
+        "actual": {
+          "outputLines": [
+            8,
+            9
+          ],
+          "inputUnchanged": true
+        }
+      }
+    },
+    {
+      "key": "[\"recursion\",\"rec-zip3-maze-zero\",\"question\",\"rec-zip3-maze-zero-D1\"]",
+      "strategy": "EXECUTED_MATRIX_ILLUSTRATION",
+      "sourceSha256": "3a0312d6098129014bfe9a1a696219246fdd55487cbf1b121ad88d02a018a981",
+      "markupSha256": "36290dd98e6f4d2fc8db1b66c169e112e4cde1beed60a68b7a9c6f9688580f8b",
+      "modelSha256": "6e3a5060a61ced3e4d2203e8097cb1bfa51e2e26a34c1a8e9ddb702aaa29da78",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Checked illustrated input against the source contract and executed the original C# against an independent oracle.",
+      "provenance": "Independent matrix illustration audit of the pinned question and C# solution.",
+      "detail": {
+        "caption": "דוגמת מבוך נוספת: 0 מעבר, 1 קיר",
+        "contract": "מטריצה מלבנית int[,] שאינה null; תנועה בארבעה כיוונים ללא אלכסון (הבהרה); אין לשנות את grid. מטריצה ריקה מחזירה false. אין לולאות; נניח שעומק הקריאות מתאים למחסנית.",
+        "input": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "oracle": {
+          "result": true,
+          "inputUnchanged": true
+        },
+        "actual": {
+          "result": true,
+          "inputUnchanged": true
+        }
+      }
+    },
+    {
+      "key": "[\"recursion\",\"rec-zip6-flood-count\",\"question\",\"rec-zip6-flood-count-D1\"]",
+      "strategy": "EXECUTED_MATRIX_ILLUSTRATION",
+      "sourceSha256": "3a0312d6098129014bfe9a1a696219246fdd55487cbf1b121ad88d02a018a981",
+      "markupSha256": "e10428561a16a1e02afb41625d26de3cfcf25cc5e260bb06d883ef8d061a84e6",
+      "modelSha256": "7b94b52fe605e795aaf84f998e0961035fef1e6fbab5c0a4337f6e86ec67da10",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Checked illustrated input against the source contract and executed the original C# against an independent oracle.",
+      "provenance": "Independent matrix illustration audit of the pinned question and C# solution.",
+      "detail": {
+        "caption": "דוגמה נוספת: תא התחלתי (0,0)",
+        "contract": "a מטריצה מלבנית של 0 ו־1; שינוי המטריצה מותר; תא התחלתי מחוץ לתחום או שאינו 1 מחזיר 0. הניחו עומק קריאות מעשי והיעדר גלישה, אלא אם צוין אחרת.",
+        "input": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "oracle": {
+          "count": 4,
+          "outputGrid": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        "actual": {
+          "count": 4,
+          "outputGrid": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "key": "[\"recursion\",\"rec-zip7-maze-output\",\"question\",\"rec-zip7-maze-output-D1\"]",
+      "strategy": "EXECUTED_MATRIX_ILLUSTRATION",
+      "sourceSha256": "3a0312d6098129014bfe9a1a696219246fdd55487cbf1b121ad88d02a018a981",
+      "markupSha256": "39ea343237806022deff9e5279dbb9b052cf510f689f4c33e7a8e233f0e43a01",
+      "modelSha256": "6e3a5060a61ced3e4d2203e8097cb1bfa51e2e26a34c1a8e9ddb702aaa29da78",
+      "independent": true,
+      "verdict": "PASS",
+      "finding": "Checked illustrated input against the source contract and executed the original C# against an independent oracle.",
+      "provenance": "Independent matrix illustration audit of the pinned question and C# solution.",
+      "detail": {
+        "caption": "דוגמת קלט נוספת: 0 מעבר, 1 קיר",
+        "contract": "0 מעבר, 1 קיר (כמו בצילום); תנועה בארבעה כיוונים ללא אלכסון (כמו בקוד המצורף); מבוך לא ריק, התחלה חוקית, solution באותו גודל ומאותחלת באפסים. אין לשנות maze. הניחו עומק קריאות מעשי והיעדר גלישה, אלא אם צוין אחרת.",
+        "input": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "oracle": {
+          "result": true,
+          "inputUnchanged": true,
+          "validOrthogonalSimplePath": true
+        },
+        "actual": {
+          "result": true,
+          "inputUnchanged": true,
+          "outputGrid": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "validOrthogonalSimplePath": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache"><title>Mathematical Gallery V2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraph.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#2d3142;font:18px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px}h1{font-size:30px}h2{font-size:23px}section{border:2px solid #d5d8df;border-radius:8px;padding:18px;margin:20px 0;break-inside:avoid}.jxgbox{width:100%;height:380px;direction:ltr;border:1px solid #4f5d75;border-radius:4px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{font:inherit;background:white;color:#2d3142;border:1px solid #4f5d75;border-radius:5px;padding:8px 14px;cursor:pointer}button:focus-visible{outline:2px solid #bf4520}output{display:block;padding:12px;background:#e5edf8;direction:ltr;overflow-wrap:anywhere}.error{color:#9a2929}nav{display:flex;flex-wrap:wrap;gap:16px}@media(max-width:600px){main{padding:12px}section{padding:10px}.jxgbox{height:300px}}@page{size:A4;margin:15mm}@media print{nav,.controls{display:none}main{padding:0}section{break-inside:avoid;break-before:page;border:0}.jxgbox{height:110mm}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},startup:{typeset:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="../../src/visual-foundation.js"></script>
+<script defer src="../../src/math-gallery.js"></script>
+<script defer src="../../src/math-components.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body><main><h1>גלריית המחשות מתמטיות</h1><p>Educational Diagram Design V2 — JSXGraph</p><nav><a href="#quadratic">פונקציה ריבועית</a><a href="#integral">אינטגרל</a><a href="#circle">מעגל היחידה</a></nav>
+<section id="quadratic" data-type="quadratic"><h2>חקירת פונקציה ריבועית</h2><p dir="ltr">f(x) = x² − 4x + 3</p><div class="controls"><button data-action="reset">איפוס</button><button data-action="zoomIn">הגדלה</button><button data-action="zoomOut">הקטנה</button></div><div id="quadratic-board" class="jxgbox" aria-label="גרף פונקציה ריבועית"></div><output></output></section>
+<section id="integral" data-type="integral"><h2>אינטגרל מסוים</h2><p dir="ltr">f(x) = x²; 0 ≤ x ≤ 3</p><div class="controls"><button data-action="reset">איפוס</button><button data-action="zoomIn">הגדלה</button><button data-action="zoomOut">הקטנה</button></div><div id="integral-board" class="jxgbox" aria-label="גרף ואזור האינטגרציה"></div><output></output></section>
+<section id="circle" data-type="unit-circle"><h2>מעגל היחידה</h2><p dir="ltr">θ = 60°</p><div class="controls"><button data-action="reset">איפוס</button><button data-action="zoomIn">הגדלה</button><button data-action="zoomOut">הקטנה</button></div><div id="circle-board" class="jxgbox" aria-label="מעגל היחידה"></div><output></output></section>
+</main></body></html>

@@ -1,0 +1,3 @@
+# VIS-FIX-002 — Integer-aligned capture experiment
+
+Run 47982058044 recorded 495 exact PNGs and four changed PNGs; all 499 diagram inventory records matched. The changing set of affected questions indicates intermittent raster/capture behavior. The capture now uses an enclosing integer CSS-pixel document rectangle and records it in the evidence. Floor left/top and ceil right/bottom retain the entire element including fractional boundaries. No ignored pixels, tolerance, or comparison policy change. This is an experimental capture change, not proof of a resolved defect. Full-page clipped screenshot behavior and strict independent repeatability must be verified by CI. Student documents are unchanged.

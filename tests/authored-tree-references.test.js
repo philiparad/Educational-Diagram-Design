@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {treeModel}=require('../qa/reference-models/derive-tree-candidates');
+const {compareAuthored}=require('../qa/reference-models/compare-authored-trees');
+const {digest}=require('../qa/semantic-compare');
+const manifest=require('../qa/reference-models/tree-authored.json');
+const html='fixture',sha=digest(html),tree=[8,[3,null,null],null],key=JSON.stringify(['binary-tree','test','question','D1']),markup='<svg/>';
+const r={questionId:'test',role:'question',diagramId:'D1',ordinal:1,markup,markupSha256:digest(markup),semanticStatus:'EXTRACTED',semanticModel:treeModel(tree)};
+const report={bank:'binary-tree',sourceSha256:sha,coverage:'PASS',states:[{state:'expanded',records:[r]}]};
+const m={schemaVersion:1,sourceSha256:sha,references:[{key,tree,provenance:'fixture text'}]};
+assert.equal(compareAuthored(html,report,m).summary.matches,1);
+assert.equal(compareAuthored(html,report,{...m,references:[{...m.references[0],tree:[8,null,[3,null,null]]}]}).records[0].comparison.status,'MODEL_MISMATCH');
+assert.throws(()=>compareAuthored('changed',report,m),/Pinned source mismatch/);
+assert.equal(manifest.references.length,17);
+assert.equal(treeModel(manifest.references[1].tree).nodes.filter(n=>n.value===27).length,3);
+console.log('Authored tree reference fixtures PASS');
