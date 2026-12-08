@@ -1,5 +1,478 @@
 {
   "schemaVersion": 1,
-  "references": [],
-  "note": "Intentionally empty until independently reviewed question-specific reference models are authored. Never copy extracted candidate models into this manifest as evidence."
+  "references": [
+    {
+      "key": "[\"complexity\",\"cx-ws-13\",\"solution\",1]",
+      "sourceSha256": "d8d8348aaa8ad73696f291d241731b51324827d955e2b8542c8b6bfc42241d38",
+      "markupSha256": "ae13e57428925fc763a0360745751f4c9a1c79ea6413289ba3d2e8b0ce71b6e2",
+      "independent": true,
+      "provenance": "Derived from original question while-loop bounds at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; j starts at 0; j<n; n=3; inventory artifact 16121885111 used only for identity and fingerprints.",
+      "model": {
+        "schema": 1,
+        "kind": "complexity-grid",
+        "nodes": [
+          {
+            "id": "0:0",
+            "value": true
+          },
+          {
+            "id": "0:1",
+            "value": true
+          },
+          {
+            "id": "0:2",
+            "value": true
+          },
+          {
+            "id": "1:0",
+            "value": true
+          },
+          {
+            "id": "1:1",
+            "value": true
+          },
+          {
+            "id": "1:2",
+            "value": true
+          },
+          {
+            "id": "2:0",
+            "value": true
+          },
+          {
+            "id": "2:1",
+            "value": true
+          },
+          {
+            "id": "2:2",
+            "value": true
+          }
+        ],
+        "edges": [],
+        "ordered": [
+          "0:0",
+          "0:1",
+          "0:2",
+          "1:0",
+          "1:1",
+          "1:2",
+          "2:0",
+          "2:1",
+          "2:2"
+        ],
+        "labels": [
+          "n:3",
+          "row:0:3",
+          "row:1:3",
+          "row:2:3",
+          "total:9"
+        ]
+      }
+    },
+    {
+      "key": "[\"complexity\",\"cx-ws-18\",\"solution\",1]",
+      "sourceSha256": "d8d8348aaa8ad73696f291d241731b51324827d955e2b8542c8b6bfc42241d38",
+      "markupSha256": "175037ce08971047986507b225681a60bd4ee47aecde68df6c73da7bd57cbda2",
+      "independent": true,
+      "provenance": "Derived from original question while-loop bounds at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; j starts at i; j<n; n=4; inventory artifact 16121885111 used only for identity and fingerprints.",
+      "model": {
+        "schema": 1,
+        "kind": "complexity-grid",
+        "nodes": [
+          {
+            "id": "0:0",
+            "value": true
+          },
+          {
+            "id": "0:1",
+            "value": true
+          },
+          {
+            "id": "0:2",
+            "value": true
+          },
+          {
+            "id": "0:3",
+            "value": true
+          },
+          {
+            "id": "1:0",
+            "value": false
+          },
+          {
+            "id": "1:1",
+            "value": true
+          },
+          {
+            "id": "1:2",
+            "value": true
+          },
+          {
+            "id": "1:3",
+            "value": true
+          },
+          {
+            "id": "2:0",
+            "value": false
+          },
+          {
+            "id": "2:1",
+            "value": false
+          },
+          {
+            "id": "2:2",
+            "value": true
+          },
+          {
+            "id": "2:3",
+            "value": true
+          },
+          {
+            "id": "3:0",
+            "value": false
+          },
+          {
+            "id": "3:1",
+            "value": false
+          },
+          {
+            "id": "3:2",
+            "value": false
+          },
+          {
+            "id": "3:3",
+            "value": true
+          }
+        ],
+        "edges": [],
+        "ordered": [
+          "0:0",
+          "0:1",
+          "0:2",
+          "0:3",
+          "1:0",
+          "1:1",
+          "1:2",
+          "1:3",
+          "2:0",
+          "2:1",
+          "2:2",
+          "2:3",
+          "3:0",
+          "3:1",
+          "3:2",
+          "3:3"
+        ],
+        "labels": [
+          "n:4",
+          "row:0:4",
+          "row:1:3",
+          "row:2:2",
+          "row:3:1",
+          "total:10"
+        ]
+      }
+    },
+    {
+      "key": "[\"complexity\",\"cx-ws-19\",\"solution\",1]",
+      "sourceSha256": "d8d8348aaa8ad73696f291d241731b51324827d955e2b8542c8b6bfc42241d38",
+      "markupSha256": "c4cfc45837d2133c43adbf630ca35865bd006a154b522c692ff71f728fba7dab",
+      "independent": true,
+      "provenance": "Derived from original question while-loop bounds at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; j starts at 0; j<i; n=5; inventory artifact 16121885111 used only for identity and fingerprints.",
+      "model": {
+        "schema": 1,
+        "kind": "complexity-grid",
+        "nodes": [
+          {
+            "id": "0:0",
+            "value": false
+          },
+          {
+            "id": "0:1",
+            "value": false
+          },
+          {
+            "id": "0:2",
+            "value": false
+          },
+          {
+            "id": "0:3",
+            "value": false
+          },
+          {
+            "id": "0:4",
+            "value": false
+          },
+          {
+            "id": "1:0",
+            "value": true
+          },
+          {
+            "id": "1:1",
+            "value": false
+          },
+          {
+            "id": "1:2",
+            "value": false
+          },
+          {
+            "id": "1:3",
+            "value": false
+          },
+          {
+            "id": "1:4",
+            "value": false
+          },
+          {
+            "id": "2:0",
+            "value": true
+          },
+          {
+            "id": "2:1",
+            "value": true
+          },
+          {
+            "id": "2:2",
+            "value": false
+          },
+          {
+            "id": "2:3",
+            "value": false
+          },
+          {
+            "id": "2:4",
+            "value": false
+          },
+          {
+            "id": "3:0",
+            "value": true
+          },
+          {
+            "id": "3:1",
+            "value": true
+          },
+          {
+            "id": "3:2",
+            "value": true
+          },
+          {
+            "id": "3:3",
+            "value": false
+          },
+          {
+            "id": "3:4",
+            "value": false
+          },
+          {
+            "id": "4:0",
+            "value": true
+          },
+          {
+            "id": "4:1",
+            "value": true
+          },
+          {
+            "id": "4:2",
+            "value": true
+          },
+          {
+            "id": "4:3",
+            "value": true
+          },
+          {
+            "id": "4:4",
+            "value": false
+          }
+        ],
+        "edges": [],
+        "ordered": [
+          "0:0",
+          "0:1",
+          "0:2",
+          "0:3",
+          "0:4",
+          "1:0",
+          "1:1",
+          "1:2",
+          "1:3",
+          "1:4",
+          "2:0",
+          "2:1",
+          "2:2",
+          "2:3",
+          "2:4",
+          "3:0",
+          "3:1",
+          "3:2",
+          "3:3",
+          "3:4",
+          "4:0",
+          "4:1",
+          "4:2",
+          "4:3",
+          "4:4"
+        ],
+        "labels": [
+          "n:5",
+          "row:0:0",
+          "row:1:1",
+          "row:2:2",
+          "row:3:3",
+          "row:4:4",
+          "total:10"
+        ]
+      }
+    },
+    {
+      "key": "[\"complexity\",\"cx-ws-23\",\"solution\",1]",
+      "sourceSha256": "d8d8348aaa8ad73696f291d241731b51324827d955e2b8542c8b6bfc42241d38",
+      "markupSha256": "3e45af53da06f5386f5cf67c2e4b2a8aac3907174187225144a14ec65948f60e",
+      "independent": true,
+      "provenance": "Derived from original question while-loop bounds at website commit c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6; j starts at i+1; j<n; n=5; inventory artifact 16121885111 used only for identity and fingerprints.",
+      "model": {
+        "schema": 1,
+        "kind": "complexity-grid",
+        "nodes": [
+          {
+            "id": "0:0",
+            "value": false
+          },
+          {
+            "id": "0:1",
+            "value": true
+          },
+          {
+            "id": "0:2",
+            "value": true
+          },
+          {
+            "id": "0:3",
+            "value": true
+          },
+          {
+            "id": "0:4",
+            "value": true
+          },
+          {
+            "id": "1:0",
+            "value": false
+          },
+          {
+            "id": "1:1",
+            "value": false
+          },
+          {
+            "id": "1:2",
+            "value": true
+          },
+          {
+            "id": "1:3",
+            "value": true
+          },
+          {
+            "id": "1:4",
+            "value": true
+          },
+          {
+            "id": "2:0",
+            "value": false
+          },
+          {
+            "id": "2:1",
+            "value": false
+          },
+          {
+            "id": "2:2",
+            "value": false
+          },
+          {
+            "id": "2:3",
+            "value": true
+          },
+          {
+            "id": "2:4",
+            "value": true
+          },
+          {
+            "id": "3:0",
+            "value": false
+          },
+          {
+            "id": "3:1",
+            "value": false
+          },
+          {
+            "id": "3:2",
+            "value": false
+          },
+          {
+            "id": "3:3",
+            "value": false
+          },
+          {
+            "id": "3:4",
+            "value": true
+          },
+          {
+            "id": "4:0",
+            "value": false
+          },
+          {
+            "id": "4:1",
+            "value": false
+          },
+          {
+            "id": "4:2",
+            "value": false
+          },
+          {
+            "id": "4:3",
+            "value": false
+          },
+          {
+            "id": "4:4",
+            "value": false
+          }
+        ],
+        "edges": [],
+        "ordered": [
+          "0:0",
+          "0:1",
+          "0:2",
+          "0:3",
+          "0:4",
+          "1:0",
+          "1:1",
+          "1:2",
+          "1:3",
+          "1:4",
+          "2:0",
+          "2:1",
+          "2:2",
+          "2:3",
+          "2:4",
+          "3:0",
+          "3:1",
+          "3:2",
+          "3:3",
+          "3:4",
+          "4:0",
+          "4:1",
+          "4:2",
+          "4:3",
+          "4:4"
+        ],
+        "labels": [
+          "n:5",
+          "row:0:4",
+          "row:1:3",
+          "row:2:2",
+          "row:3:1",
+          "row:4:0",
+          "total:10"
+        ]
+      }
+    }
+  ],
+  "note": "Independent references are derived from question code or independently reviewed solutions, not copied from extraction. Educational approval remains separate."
 }
