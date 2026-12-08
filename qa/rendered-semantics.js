@@ -456,11 +456,11 @@ function legacyRecursionCells(svg,kind,model){
  const same=(e,a)=>!!e&&Object.entries(a).every(([k,v])=>typeof v==='number'?Math.abs(num(e,k)-v)<.01:e.getAttribute(k)===v);
  const checkText=(x,y,v,code)=>{const found=texts.filter(t=>same(t,{x,y}));if(found.length!==1||found[0].textContent!==String(v))fail(code,x+','+y);};
  if(rects.length!==n*m||texts.length!==n*m+m+(matrix?n:0))fail('CELL_COUNT','geometry or label count');
- for(let j=0;j<m;j++)checkText(matrix?58+j*48:39+j*60,matrix?15:20,j,'CELL_COLUMN_INDEX');
+ for(let j=0;j<m;j++)checkText(matrix?58+j*48:39+(j%5)*60,matrix?15:20+Math.floor(j/5)*76,j,'CELL_COLUMN_INDEX');
  for(let i=0;i<n;i++){
   if(matrix)checkText(14,58+i*48,i,'CELL_ROW_INDEX');
   for(let j=0;j<m;j++){
-   const id=matrix?i+':'+j:String(j),x=matrix?34+j*48:12+j*60,y=matrix?34+i*48:34,w=matrix?45:54,h=matrix?45:40,on=highlights.has(id);
+   const id=matrix?i+':'+j:String(j),x=matrix?34+j*48:12+(j%5)*60,y=matrix?34+i*48:34+Math.floor(j/5)*76,w=matrix?45:54,h=matrix?45:40,on=highlights.has(id);
    const matches=rects.filter(e=>same(e,{x,y,width:w,height:h}));
    if(matches.length!==1)fail('CELL_GEOMETRY',id);
    else if(!same(matches[0],{fill:on?'#f3e2da':'#ffffff',stroke:on?'#bf4520':'#4f5d75','stroke-width':on?2:1.4}))fail('CELL_HIGHLIGHT',id);
