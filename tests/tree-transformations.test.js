@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {operations:o,readTree}=require('../qa/reference-models/check-tree-transformations');
+const {treeModel}=require('../qa/reference-models/derive-tree-candidates');
+const l=v=>[v,null,null],t=[10,l(4),l(5)];
+assert.deepEqual(o['bt-updateleaveswithparentvalue'](t),[10,l(10),l(10)]);
+assert.deepEqual(o['bt-addleftchildtoleaves'](t),[10,[4,l(10),null],[5,l(10),null]]);
+assert.deepEqual(o['bt-addsiblingtosinglechild']([10,null,l(5)]),[10,l(4),l(5)]);
+assert.deepEqual(o['bt-mirrorinplace']([10,l(4),null]),[10,null,l(4)]);
+assert.deepEqual(o['bt-deletesinglechildnodes']([10,null,[5,l(3),null]]),l(3));
+assert.deepEqual(readTree(treeModel(t)),t);
+for(const op of Object.values(o))assert.deepEqual(op(l(7)),l(7));
+assert.throws(()=>readTree({...treeModel(t),edges:[]}));
+console.log('Tree transformation fixtures PASS');

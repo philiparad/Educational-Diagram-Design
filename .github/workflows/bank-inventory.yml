@@ -8,6 +8,7 @@ on:
       - 'tests/bank-certification.test.js'
       - 'tests/tree-reference-candidates.test.js'
       - 'tests/authored-tree-references.test.js'
+      - 'tests/tree-transformations.test.js'
       - 'qa/reference-models/**'
       - 'qa/run-print-evidence.js'
       - 'tests/print-evidence.test.js'
@@ -48,6 +49,8 @@ jobs:
         run: node tests/tree-reference-candidates.test.js
       - name: Authored tree reference fixtures
         run: node tests/authored-tree-references.test.js
+      - name: Tree transformation fixtures
+        run: node tests/tree-transformations.test.js
       - name: Visual evidence regression
         run: node tests/visual-evidence.test.js
       - name: Install PDF raster utilities
@@ -81,6 +84,9 @@ jobs:
       - name: Compare authored question and solution trees
         if: success() || failure()
         run: node qa/reference-models/compare-authored-trees.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-authored-comparison.json
+      - name: Validate question-to-solution tree transformations
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/binary-tree.json') != '' }}
+        run: node qa/reference-models/check-tree-transformations.js evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-transformations.json
       - name: Validate inventory baseline integrity
         run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
       - name: Verify captured visual baseline integrity
