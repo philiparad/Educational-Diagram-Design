@@ -698,6 +698,23 @@ function traceTable(svg,expected){
  if(usedTexts.size!==texts.length)fail('TRACE_LABEL_COUNT','Unexpected text');
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'trace-table',nodes,edges:[],ordered,labels},errors};
 }
+// Audit the actual component's stack and status against independent execution snapshots.
+function recursionChain(component,expected){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail});
+ if(!Array.isArray(expected?.stack)||typeof expected.label!=='string'||!Number.isInteger(expected.step)||!Number.isInteger(expected.total)||expected.step<0||expected.step>=expected.total)throw Error('Independent recursion snapshot required');
+ const root=component.shadowRoot,svg=root?.querySelector('svg');
+ if(!svg||component.getAttribute('data-ready')!=='true')return {status:'FAIL',model:null,errors:[{code:'RECURSION_CHAIN_INIT',detail:'Missing ready stack'}]};
+ if(svg.getAttribute('data-semantic-kind')!=='stack')fail('RECURSION_CHAIN_KIND','Expected stack');
+ const extracted=sequence(svg,'stack');
+ if(extracted.status!=='EXTRACTED')errors.push(...extracted.errors);
+ const values=extracted.model?.nodes.map(n=>n.value);
+ if(!values||JSON.stringify(values)!==JSON.stringify(expected.stack))fail('RECURSION_CHAIN_STACK','Call order or argument mismatch');
+ const status=root.querySelector('output');
+ if(status?.textContent!==(expected.step+1)+' / '+expected.total+' — '+expected.label)fail('RECURSION_CHAIN_STATUS','Call, base case or return mismatch');
+ const buttons=root.querySelectorAll('.controls button');
+ if(buttons.length!==3||buttons[0].disabled!==(expected.step===0)||buttons[1].disabled!==(expected.step===expected.total-1)||buttons[2].disabled!==(expected.step===0)||root.querySelector('.controls')?.hidden)fail('RECURSION_CHAIN_CONTROLS','Invalid execution navigation');
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:extracted.model,errors};
+}
 function extract(svg){
  if(!svg||svg.localName!=='svg')throw Error('Expected rendered SVG');
  const kind=svg.getAttribute('data-semantic-kind');
@@ -748,5 +765,5 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
-root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,flowchart,traceTable,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
+root.EducationalRenderedSemantics=Object.freeze({extract,scatter,barChart,uml,flowchart,traceTable,recursionChain,complexityGrid,legacyLinked,legacyBinaryTree,legacyRecursionCells,legacyCallTrace});
 })(globalThis);

@@ -322,5 +322,31 @@ const {compareModels}=require('../qa/semantic-compare.js');
  await renderTrace();await page.locator('rect[data-worksheet-blank]').first().evaluate(e=>e.remove());assert.ok((await extractTrace()).errors.some(e=>e.code==='TRACE_BLANK'));
  await renderTrace();await page.locator('rect[y="64"]').first().evaluate(e=>e.parentNode.append(e.cloneNode(true)));assert.ok((await extractTrace()).errors.some(e=>e.code==='TRACE_CELL_COUNT'));
  await page.evaluate(d=>{let rejected=false;try{EducationalVisualRenderer.render('trace-table',{...d,answers:['SECRET_ANSWER']});}catch{rejected=true;}if(!rejected)throw Error('Worksheet accepted solution fields');},traceData);
+ // Independently specified full execution snapshots, including call/return ordering.
+ await page.addScriptTag({path:path.resolve(__dirname,'../src/visual-component.js')});
+ const chainFixtures=[
+ {kind:'factorial',n:2,frames:[
+ [['Factorial(2)'],'Factorial(2)'],[['Factorial(1)','Factorial(2)'],'Factorial(1)'],[['Factorial(0)','Factorial(1)','Factorial(2)'],'Factorial(0)'],[['Factorial(0)','Factorial(1)','Factorial(2)'],'Factorial(0) — base case'],[['Factorial(0)','Factorial(1)','Factorial(2)'],'Factorial(0) = 1'],[['Factorial(1)','Factorial(2)'],'Factorial(1) = 1'],[['Factorial(2)'],'Factorial(2) = 2'],[[],'Factorial(2) = 2']]},
+ {kind:'sum',n:1,frames:[
+ [['Sum(1)'],'Sum(1)'],[['Sum(0)','Sum(1)'],'Sum(0)'],[['Sum(0)','Sum(1)'],'Sum(0) — base case'],[['Sum(0)','Sum(1)'],'Sum(0) = 0'],[['Sum(1)'],'Sum(1) = 1'],[[],'Sum(1) = 1']]},
+ {kind:'fibonacci',n:2,frames:[
+ [['Fib(2)'],'Fib(2)'],[['Fib(1)','Fib(2)'],'Fib(1)'],[['Fib(1)','Fib(2)'],'Fib(1) — base case'],[['Fib(1)','Fib(2)'],'Fib(1) = 1'],[['Fib(0)','Fib(2)'],'Fib(0)'],[['Fib(0)','Fib(2)'],'Fib(0) — base case'],[['Fib(0)','Fib(2)'],'Fib(0) = 0'],[['Fib(2)'],'Fib(2) = 1'],[[],'Fib(2) = 1']]}
+ ];
+ const mountChain=async fixture=>page.evaluate(({kind,n})=>{const e=document.createElement('edu-visual');e.setAttribute('type','recursion');e.setAttribute('data',JSON.stringify({kind,n}));document.querySelector('main').replaceChildren(e);},{kind:fixture.kind,n:fixture.n});
+ const chain=page.locator('edu-visual');
+ const auditChain=async(fixture,step)=>chain.evaluate((e,x)=>EducationalRenderedSemantics.recursionChain(e,x),{stack:fixture.frames[step][0],label:fixture.frames[step][1],step,total:fixture.frames.length});
+ for(const fixture of chainFixtures){
+  await mountChain(fixture);
+  for(let step=0;step<fixture.frames.length;step++){
+   const got=await auditChain(fixture,step);assert.equal(got.status,'EXTRACTED',JSON.stringify({kind:fixture.kind,step,errors:got.errors}));
+   if(step<fixture.frames.length-1)await chain.getByRole('button',{name:'Next',exact:true}).click();
+  }
+  await chain.getByRole('button',{name:'Previous',exact:true}).click();assert.equal((await auditChain(fixture,fixture.frames.length-2)).status,'EXTRACTED');
+  await chain.getByRole('button',{name:'Reset',exact:true}).click();assert.equal((await auditChain(fixture,0)).status,'EXTRACTED');
+ }
+ await mountChain(chainFixtures[0]);await chain.getByRole('button',{name:'Next',exact:true}).click();
+ await chain.locator('[data-semantic-value]').first().evaluate(e=>e.textContent='Factorial(9)');assert.equal((await auditChain(chainFixtures[0],1)).status,'FAIL');
+ await mountChain(chainFixtures[0]);await chain.locator('output').evaluate(e=>e.textContent='1 / 8 — Factorial(2) = 99');assert.ok((await auditChain(chainFixtures[0],0)).errors.some(e=>e.code==='RECURSION_CHAIN_STATUS'));
+ await mountChain(chainFixtures[0]);await chain.locator('.controls button').first().evaluate(e=>e.disabled=false);assert.ok((await auditChain(chainFixtures[0],0)).errors.some(e=>e.code==='RECURSION_CHAIN_CONTROLS'));
  console.log('Rendered semantic regression passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
