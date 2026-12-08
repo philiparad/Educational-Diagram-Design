@@ -8,12 +8,13 @@ function collect(doc=document,options={}){
  const cards=[...scope.querySelectorAll(cardSelector)].filter(e=>!e.parentElement?.closest(cardSelector)&&!e.closest('#printHost,#printRoot,#printArea,.print-only')&&!e.id.startsWith('print-'));
  const records=[],questions=[],outside=[],ignored=[];
  const linkedSources=options.legacyLinked?new Map(JSON.parse(doc.querySelector('#questionData').textContent).map(q=>[q.id,[...q.diagrams.map(values=>({values})),...(q.sharedDiagram?[{shared:true}]:[])]])):null;
+ const recursionSources=options.legacyRecursion?JSON.parse(doc.querySelector('#bankData').textContent).diagram_design.questions:null;
  const treeSources=options.legacyTree?JSON.parse(doc.querySelector('#bankData').textContent).diagram_design.questions:null;
  const treeExceptions={'bt-shoham-order-debug-D1':[0,[1,[7,null,null],null],[7,null,null]],'bt-acc-object-trace-D1':[4,[-3,[2,null,null],null],[6,null,[-1,null,null]]]};
  const selector='figure[data-diagram-id],edu-visual,edu-diagram,[data-edd-style="gallery"],svg,canvas,img';
  function inspect(container,questionId){
   const candidates=[...container.querySelectorAll(selector)].filter(e=>!e.parentElement?.closest('figure[data-diagram-id],edu-visual,edu-diagram,svg,[data-edd-style="gallery"],mjx-container,.MathJax'));
-  const result=[];let linkedIndex=0;const seenTrees=new Set();
+  const result=[];let linkedIndex=0;const seenTrees=new Set(),seenRecursion=new Set();
   for(const e of candidates){
    if(!questionId&&cards.some(c=>c.contains(e)))continue;
    if(e.closest('#printHost,#printRoot,#printArea,.print-only'))continue;
@@ -47,10 +48,20 @@ function collect(doc=document,options={}){
     }
     seenTrees.add(id);
    }
+   if(recursionSources&&questionId&&figure){
+    const id=figure.dataset.diagramId,source=(recursionSources[questionId]||[]).find(d=>d.id===id);
+    if(!source||seenRecursion.has(id)||source.placement!==placement||!svg||!extractor)semantic={status:'FAIL',model:null,errors:[{code:'LEGACY_RECURSION_SOURCE_MISMATCH',detail:id}]};
+    else if(['indexed-array','matrix'].includes(source.kind))semantic=extractor.legacyRecursionCells(svg,source.kind,source.model);
+    else if(source.kind==='call-trace')semantic=extractor.legacyCallTrace(svg,source.model);
+    else if(source.kind==='linked-nodes')semantic=extractor.legacyLinked(svg,source.model);
+    if(semantic.status==='EXTRACTED')semanticProvenance='structured-source-model';
+    seenRecursion.add(id);
+   }
    result.push({semanticProvenance,captureKey:options.captureMarkers?e.getAttribute('data-inventory-capture'):null,semanticStatus:semantic.status,semanticModel:semantic.model,semanticErrors:semantic.errors,questionId,ordinal:result.length+1,diagramId:figure?.dataset.diagramId||null,kind:e.localName,diagramKind:figure?.dataset.kind||null,placement,role,hidden,solutionState:state||null,gallery:(svg||e).getAttribute('data-edd-style')==='gallery',label,viewBox:svg?.getAttribute('viewBox')||null,markup:(svg||e).outerHTML.replace(/ data-inventory-capture="[^"]*"/g,'')});
   }
   if(linkedSources&&questionId&&linkedIndex!==(linkedSources.get(questionId)?.length??-1))throw Error('Legacy linked diagram count mismatch: '+questionId);
   if(treeSources&&questionId&&(treeSources[questionId]||[]).filter(d=>d.kind==='binary-tree').some(d=>!seenTrees.has(d.id)))throw Error('Legacy tree diagram missing: '+questionId);
+  if(recursionSources&&questionId&&(recursionSources[questionId]||[]).some(d=>!seenRecursion.has(d.id)))throw Error('Legacy recursion diagram missing: '+questionId);
   return result;
  }
  for(const c of cards){
