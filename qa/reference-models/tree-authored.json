@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+  "sourceRevision": "c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6",
+  "references": [
+    {
+      "key": "[\"binary-tree\",\"bt-doc-construct-1\",\"solution\",\"bt-doc-construct-1-D1\"]",
+      "tree": [
+        10,
+        [
+          5,
+          null,
+          null
+        ],
+        [
+          15,
+          null,
+          null
+        ]
+      ],
+      "provenance": "Question statement specifies root 10 and left 5, right 15."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-doc-identity-trace\",\"question\",\"bt-doc-identity-trace-D1\"]",
+      "tree": [
+        27,
+        [
+          82,
+          [
+            91,
+            null,
+            null
+          ],
+          [
+            27,
+            null,
+            null
+          ]
+        ],
+        [
+          34,
+          [
+            27,
+            null,
+            null
+          ],
+          [
+            54,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Independent trace of BinNode constructors and SetLeft/SetRight in given_code."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-doc-construct-2\",\"solution\",\"bt-doc-construct-2-D1\"]",
+      "tree": [
+        20,
+        [
+          10,
+          [
+            5,
+            null,
+            null
+          ],
+          null
+        ],
+        [
+          30,
+          null,
+          [
+            40,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Question statement specifies asymmetric subtrees."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-ready-slope\",\"solution\",\"bt-ready-slope-D1\"]",
+      "tree": [
+        20,
+        [
+          10,
+          [
+            5,
+            null,
+            null
+          ],
+          [
+            15,
+            null,
+            null
+          ]
+        ],
+        [
+          30,
+          [
+            25,
+            null,
+            null
+          ],
+          [
+            35,
+            null,
+            null
+          ]
+        ]
+      ],
+      "provenance": "Written solution specifies seven-node BST."
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-ready-slope\",\"solution\",\"bt-ready-slope-D2\"]",
+      "tree": [
+        20,
+        [
+          10,
+          null,
+          [
+            23,
+            null,
+            null
+          ]
+        ],
+        [
+          25,
+          null,
+          null
+        ]
+      ],
+      "provenance": "Written counterexample specifies 23 as right child of 10 in left subtree of 20."
+    }
+  ]
+}
