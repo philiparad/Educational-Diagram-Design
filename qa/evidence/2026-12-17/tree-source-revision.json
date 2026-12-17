@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "oldSourceSha256": "667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b",
+  "newSourceSha256": "efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0",
+  "questions": 213,
+  "unchangedDiagramRecords": 106,
+  "addedDiagramRecords": [
+    "bt-doc-construct-1 / bt-doc-construct-1-VQR1",
+    "bt-doc-construct-2 / bt-doc-construct-2-VQR1",
+    "bt-bagrut-2023-factor / bt-bagrut-2023-factor-VQR1",
+    "bt-acc-object-sum / bt-acc-object-sum-VQR1",
+    "bt-acc-object-max / bt-acc-object-max-VQR1",
+    "bt-acc-object-debug / bt-acc-object-debug-VQR1",
+    "bt-acc-object-stats / bt-acc-object-stats-VQR1",
+    "bt-template-counter-return / bt-template-counter-return-VQR1"
+  ],
+  "scope": "Source records preserved; new diagrams are NOT independently certified",
+  "releaseStatus": "BLOCKED"
+}

@@ -55,7 +55,7 @@ async function run(base,out){
     const data=await page.evaluate(opts=>EducationalDiagramInventory.collect(document,opts),{root:b.root,cardSelector:b.cardSelector,currentQuestionId,identityAttribute:b.identityAttribute,captureMarkers:capture&&name==='expanded',capturePrefix:b.name,legacyLinked:b.name==='linked-list',legacyTree:b.name==='binary-tree',legacyRecursion:b.name==='recursion'});
     for(const q of data.questions)if(q.id)visited.add(q.id);
     if(data.summary.missingQuestionIds||data.summary.duplicateQuestionIds.length)identityErrors.push({state:name,summary:data.summary});
-    for(const d of [...data.records,...data.outside])d.markupSha256=hash(d.markup);
+    for(const d of [...data.records,...data.outside]){d.markupSha256=hash(d.markup);if(d.alternate)d.alternate.markupSha256=hash(d.alternate.markup);}
     if(capture&&name==='expanded'){
      for(const d of data.records){
       const identity=JSON.stringify([b.name,d.questionId,d.role,d.diagramId||d.ordinal]);
@@ -63,8 +63,11 @@ async function run(base,out){
       const relativePath='screenshots/'+b.name+'/'+filename;
       const entry={identity,questionId:d.questionId,role:d.role,diagramId:d.diagramId,ordinal:d.ordinal,markupSha256:d.markupSha256,status:'NEEDS_REVIEW'};
       try{
-       if(d.hidden)throw Error('Diagram remains hidden in expanded state');
-       const target=page.locator('[data-inventory-capture='+JSON.stringify(d.captureKey)+']');
+       if(d.hidden&&!d.alternate)throw Error('Diagram remains hidden in expanded state; no visible associated alternative');
+       const kind=d.hidden?'responsive-alternate':'primary';
+       entry.representation=kind;
+       if(d.hidden){entry.alternateMarkupSha256=d.alternate.markupSha256;entry.alternateSemanticStatus=d.alternate.semanticStatus;}
+       const target=page.locator('[data-inventory-capture='+JSON.stringify(d.captureKey+(d.hidden?'-alternate':''))+']');
        if(await target.count()!==1)throw Error('Nonunique capture locator');
        // Wait for fonts and painted frames after hash navigation and details expansion.
        // Keep strict pixel comparison; do not mask differences.

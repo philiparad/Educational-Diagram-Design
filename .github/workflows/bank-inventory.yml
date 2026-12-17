@@ -78,8 +78,21 @@ jobs:
             computers/Classes_and_Objects
             assets/diagram-gallery
             icons
+      - name: Checkout original independent-reference source
+        uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6
+          path: website-reference-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/complexity
+            computers/LinkedList
+            computers/binaryTrees
       - name: Record source revision
         run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
+      - name: Verify exact tree source transition
+        run: node qa/reference-models/verify-tree-source-revision.js website-reference-source/computers/binaryTrees/Binary_Tree_Bank.html website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/tree-source-revision.json
       - name: Compare written tree constraints against current source
         run: python3 qa/reference-models/check-tree-source-constraints.py website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/tree-source-constraints.json
       - name: Checkout pre-Gallery Classes and Objects source
@@ -96,8 +109,12 @@ jobs:
         env:
           EDD_CAPTURE_VISUAL: '1'
         run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
+      - name: Rebind only unchanged independent reference models
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/summary.json') != '' }}
+        run: node qa/reference-models/rebind-unchanged-bank-references.js website-reference-source website-source evidence/bank-inventory qa/reference-models/banks.json evidence/bank-inventory
       - name: Generate per-diagram semantic certification report
-        run: node qa/certify-bank-semantics.js evidence/bank-inventory qa/reference-models/banks.json evidence/bank-inventory/certification.json
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/rebound-references.json') != '' }}
+        run: node qa/certify-bank-semantics.js evidence/bank-inventory evidence/bank-inventory/rebound-references.json evidence/bank-inventory/certification.json
       - name: Compare original question tree states
         if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/binary-tree.json') != '' }}
         run: node qa/reference-models/derive-tree-candidates.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-reference-candidates.json
@@ -140,7 +157,9 @@ jobs:
           mkdir -p evidence/bank-inventory/mobile
           git -C website-source rev-parse HEAD > evidence/bank-inventory/mobile/website-commit.txt
           node qa/run-bank-inventory.js website-source evidence/bank-inventory/mobile
-          node qa/compare-visual-evidence.js evidence/bank-inventory/mobile evidence/bank-inventory/mobile evidence/bank-inventory/mobile/visual-baseline.json
+      - name: Verify captured mobile visual integrity
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/mobile/summary.json') != '' }}
+        run: node qa/compare-visual-evidence.js evidence/bank-inventory/mobile evidence/bank-inventory/mobile evidence/bank-inventory/mobile/visual-baseline.json
       - name: Capture native A4 print evidence
         if: success() || failure()
         run: |
