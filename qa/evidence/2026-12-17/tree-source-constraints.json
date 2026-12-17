@@ -1,0 +1,189 @@
+{
+  "scope": "Written constraints and transformation checks only; no claim of original-source fidelity",
+  "releaseStatus": "BLOCKED",
+  "counts": {
+    "CONSTRAINT_MATCH": 30
+  },
+  "records": [
+    {
+      "key": "[\"binary-tree\",\"bt-doc-factor-leaf\",\"question\",\"bt-doc-factor-leaf-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "leaf order 2 2 3 7 (solution); factor topology not uniquely specified",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-acc-object-trace\",\"question\",\"bt-acc-object-trace-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "preorder cumulative values 4 1 3 9 8",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-freqlevel\",\"question\",\"bt-extract-freqlevel-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "example level(2)=3, level(7)=2",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2020b-remainders\",\"question\",\"bt-bagrut-2020b-remainders-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "illustrated equal counts for residues 0,1,2",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-min\",\"question\",\"bt-extract-pt-min-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "PT strictly increasing preorder",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-findpath\",\"question\",\"bt-extract-findpath-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "first source example 3\u21924 yes, 8\u21924 no",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2020-print-paths\",\"question\",\"bt-bagrut-2020-print-paths-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "complete explicit example: root 1, left 2, right 3",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2022-word\",\"question\",\"bt-bagrut-2022-word-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "example help is a root-prefix",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-search\",\"question\",\"bt-extract-pt-search-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "PT strictly increasing preorder",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2025-leftk\",\"solution\",\"bt-bagrut-2025-leftk-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "construct 8 nodes, \u22644 levels, \u22641 left edge per root/leaf path",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2013-amir\",\"question\",\"bt-bagrut-2013-amir-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "solution leaf depth values 11 12 12",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"question\",\"bt-updateleaveswithparentvalue-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"solution\",\"bt-updateleaveswithparentvalue-D2\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"question\",\"bt-addleftchildtoleaves-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"solution\",\"bt-addleftchildtoleaves-D2\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"question\",\"bt-addsiblingtosinglechild-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"solution\",\"bt-addsiblingtosinglechild-D2\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"question\",\"bt-mirrorinplace-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"solution\",\"bt-mirrorinplace-D2\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-shoham-order-debug\",\"question\",\"bt-shoham-order-debug-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "first preorder leaf and right child 7, written solution order",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"question\",\"bt-deletesinglechildnodes-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"solution\",\"bt-deletesinglechildnodes-D2\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "question\u2192solution transformation according to written operation",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-pt-delete\",\"question\",\"bt-extract-pt-delete-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "PT strictly increasing preorder",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-expr-legal\",\"solution\",\"bt-extract-expr-legal-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "illustrates a division by zero; original example not specified",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-expr-value\",\"question\",\"bt-extract-expr-value-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "digit leaves; exact expression absent from written source",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-doc-cross-branch\",\"question\",\"bt-doc-cross-branch-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "written Wrap result true",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2015-bool-expr\",\"question\",\"bt-bagrut-2015-bool-expr-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "complete explicit OR(AND(T,F),T) example",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-extract-listpaths\",\"question\",\"bt-extract-listpaths-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "digit tree; exact original example absent",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-training-fence\",\"question\",\"bt-training-fence-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "written example fence G C A B D",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    },
+    {
+      "key": "[\"binary-tree\",\"bt-bagrut-2019-range\",\"question\",\"bt-bagrut-2019-range-D1\"]",
+      "status": "CONSTRAINT_MATCH",
+      "detail": "complete explicit range example",
+      "originalSourceComparison": "NEEDS_REVIEW"
+    }
+  ]
+}
