@@ -60,6 +60,13 @@ function collect(doc=document,options={}){
     }
    }
    let semanticProvenance=null;
+   if(options.legacyQueue&&questionId&&svg?.matches('figure.dd-figure svg')){
+    const queue=root.EducationalLegacyQueue;
+    const kind=svg.closest('figure.dd-figure')?.dataset.diagramType;
+    semantic=queue?queue.extract(svg,kind):{status:'FAIL',model:null,errors:[{code:'LEGACY_QUEUE_EXTRACTOR_MISSING',detail:questionId}]};
+    if(semantic.status==='EXTRACTED')semanticProvenance='visible-queue-geometry-and-labels';
+   }
+
    if(treeSources&&questionId&&figure?.dataset.kind==='binary-tree'){
     const id=figure.dataset.diagramId,source=(treeSources[questionId]||[]).find(d=>d.id===id);
     if(!source||seenTrees.has(id)||source.placement!==placement||!svg||!extractor){semantic={status:'FAIL',model:null,errors:[{code:'LEGACY_TREE_SOURCE_MISMATCH',detail:id}]};}
