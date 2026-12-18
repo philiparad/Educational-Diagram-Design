@@ -27,12 +27,12 @@ const approved='https://philiparad.github.io/Educational-Diagram-Design/dist/v1.
     const root=document.documentElement;
     const svgs=[...document.querySelectorAll('edu-diagram')].map(e=>e.shadowRoot?.querySelector('svg')||e.querySelector('svg'));
     const texts=node=>Array.from(node.querySelectorAll('text'),t=>[t.textContent,+t.getAttribute('x')]);
-    const queue=new Map(texts(svgs[0])), array=new Map(Array.from(svgs[1].querySelectorAll('text')).filter(t=>Number(t.getAttribute('y'))===114).map(t=>[t.textContent,+t.getAttribute('x')]));
+    const queue=new Map(texts(svgs[0])), array=new Map(Array.from(svgs[1].querySelectorAll('text')).filter(t=>!t.hasAttribute('letter-spacing')).map(t=>[t.textContent,+t.getAttribute('x')]));
     return {dir:root.dir,scroll:root.scrollWidth,width:root.clientWidth,count:svgs.length,
      gallery:svgs.every(s=>s.getAttribute('data-edd-style')==='gallery'),
      labeled:svgs.every(s=>s.hasAttribute('aria-label')||s.hasAttribute('aria-labelledby')||s.querySelector('title')),
      queueOrder:[queue.get('4'),queue.get('8'),queue.get('2')],head:queue.get('Head'),tail:queue.get('Tail'),
-     arrayOrder:[array.get('7'),array.get('3'),array.get('9')]};
+     arrayOrder:['7','3','9','2'].map(value=>array.get(value))};
    });
    assert.equal(requests,1);
    assert.deepEqual(failures,[]);
@@ -42,6 +42,8 @@ const approved='https://philiparad.github.io/Educational-Diagram-Design/dist/v1.
    assert.ok(model.gallery&&model.labeled);
    assert.ok(model.head===model.queueOrder[0]&&model.tail===model.queueOrder[2]);
    assert.ok(model.queueOrder.every((v,i,a)=>i===0||v>a[i-1]));
+   assert.equal(model.arrayOrder.length,4);
+   assert.ok(model.arrayOrder.every(Number.isFinite));
    assert.ok(model.arrayOrder.every((v,i,a)=>i===0||v>a[i-1]));
    if (width===390) {
     await page.screenshot({path:path.join(out,'cs-starter-mobile.png'),fullPage:true});

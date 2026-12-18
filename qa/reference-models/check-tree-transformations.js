@@ -2,7 +2,7 @@
 const fs=require('node:fs');
 const {baseline,digest,compareModels}=require('../semantic-compare');
 const {treeModel}=require('./derive-tree-candidates');
-const SOURCE='667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b';
+const SOURCE='efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0';
 function readTree(m){
  if(m?.kind!=='binary-tree'||m.references?.root!=='root')throw Error('Invalid tree model');
  const nodes=new Map(m.nodes.map(n=>[n.id,n.value])),visited=new Set();

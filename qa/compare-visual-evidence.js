@@ -16,6 +16,13 @@ function readEvidence(dir,bank){
   if(e.markupSha256!==d.markupSha256)throw Error('Visual markup digest mismatch: '+e.identity);
   const item={...e};
   if(e.status==='CAPTURED'){
+   // Preserve compatibility with historical primary captures, but require a
+   // digest-bound actual representation whenever the primary is hidden.
+   if(d.hidden){
+    if(!d.alternate||e.representation!=='responsive-alternate'||typeof d.alternate.markup!=='string'||
+      hash(d.alternate.markup)!==d.alternate.markupSha256||e.alternateMarkupSha256!==d.alternate.markupSha256||
+      e.alternateSemanticStatus!==d.alternate.semanticStatus)throw Error('Unverified responsive capture: '+e.identity);
+   }else if(e.representation&&e.representation!=='primary')throw Error('Unexpected alternate capture: '+e.identity);
    const relative='screenshots/'+bank+'/'+hash(e.identity)+'.png';
    if(e.path!==relative)throw Error('Invalid screenshot path: '+e.identity);
    const file=fs.readFileSync(path.join(dir,relative));
@@ -54,7 +61,7 @@ function compareDirectories(a,b,diffDir){
   const x=readEvidence(a,bank),y=readEvidence(b,bank);
   for(const [identity,v] of x){
    const w=y.get(identity);
-   const status=!w?'MISSING':v.status!=='CAPTURED'||w.status!=='CAPTURED'?'INCOMPLETE_CAPTURE':v.sha256===w.sha256?'EXACT_PNG':v.pixelWidth===w.pixelWidth&&v.pixelHeight===w.pixelHeight&&v.pixelSha256===w.pixelSha256?'EXACT_PIXELS':'CHANGED_PIXELS';
+   const status=!w?'MISSING':v.status!=='CAPTURED'||w.status!=='CAPTURED'||(v.representation||'primary')!==(w.representation||'primary')||v.alternateMarkupSha256!==w.alternateMarkupSha256||v.alternateSemanticStatus!==w.alternateSemanticStatus?'INCOMPLETE_CAPTURE':v.sha256===w.sha256?'EXACT_PNG':v.pixelWidth===w.pixelWidth&&v.pixelHeight===w.pixelHeight&&v.pixelSha256===w.pixelSha256?'EXACT_PIXELS':'CHANGED_PIXELS';
    summary[status]++;
    const result={bank,identity,status,baseline:v,candidate:w??null,dimensionsChanged:w&&v.status==='CAPTURED'&&w.status==='CAPTURED'?(v.pixelWidth!==w.pixelWidth||v.pixelHeight!==w.pixelHeight):null};
    if(status==='CHANGED_PIXELS'){

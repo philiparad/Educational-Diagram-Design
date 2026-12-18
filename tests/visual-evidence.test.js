@@ -28,6 +28,13 @@ try{
  const e=report.visualEvidence[0],file=path.join(b,e.path);fs.appendFileSync(file,'tamper');assert.throws(()=>readEvidence(b,'complexity'),/digest mismatch/);
  fixture(b);report.visualEvidence.push(e);fs.writeFileSync(p,JSON.stringify(report));assert.throws(()=>readEvidence(b,'complexity'),/duplicate/);
  fixture(b);const bad=JSON.parse(fs.readFileSync(p));bad.visualEvidence[0].path='../outside.png';fs.writeFileSync(p,JSON.stringify(bad));assert.throws(()=>readEvidence(b,'complexity'),/Invalid screenshot path/);
+ fixture(b);let alt=JSON.parse(fs.readFileSync(p)),rec=alt.states[0].records[0],capture=alt.visualEvidence[0];
+ rec.hidden=true;rec.alternate={markup:'<table><tr><td>1</td></tr></table>',semanticStatus:'NEEDS_REVIEW'};
+ rec.alternate.markupSha256=hash(rec.alternate.markup);capture.representation='responsive-alternate';capture.alternateMarkupSha256=rec.alternate.markupSha256;capture.alternateSemanticStatus=rec.alternate.semanticStatus;
+ fs.writeFileSync(p,JSON.stringify(alt));assert.equal(readEvidence(b,'complexity').size,1);
+ assert.equal(compareDirectories(a,b).summary.INCOMPLETE_CAPTURE,1);
+ capture.alternateMarkupSha256='invalid';fs.writeFileSync(p,JSON.stringify(alt));assert.throws(()=>readEvidence(b,'complexity'),/Unverified responsive capture/);
  assert.equal(pixelDifference(png(),png()).changedPixels,0);
  console.log('Visual evidence regression passed');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+

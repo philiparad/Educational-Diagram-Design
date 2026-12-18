@@ -392,14 +392,16 @@ function legacyLinked(svg,expected){
   Object.assign(references,{a:'A',b:'B'});
  }else if(Array.isArray(expected.values)){
   const a=expected.values,n=a.length,rects=direct('rect'),labels=direct('text'),paths=direct('path'),dots=direct('circle');
-  if(svg.getAttribute('viewBox')!=='0 0 '+(104*n+104)+' 88'||rects.length!==n||labels.length!==n+2||paths.length!==2*n+1||dots.length!==n)fail('CHAIN_STRUCTURE','element count or bounds');
+  // Width is defined by source values (including Unicode code points), not by SVG claims.
+  const pad=Math.max(0,...a.map(v=>(Array.from(String(v)).length-4)*10)),step=104+pad;
+  if(svg.getAttribute('viewBox')!=='0 0 '+(step*n+104)+' 88'||rects.length!==n||labels.length!==n+2||paths.length!==2*n+1||dots.length!==n)fail('CHAIN_STRUCTURE','element count or bounds');
   if(!text(labels[0],'head',{x:12,y:16})||!attrs(paths[0],{d:'M30 20 V32 l-4 -5 m4 5 l4 -5'}))fail('CHAIN_HEAD','head label or arrow');
-  if(!text(labels[n+1],'null',{x:8+n*104,y:59}))fail('CHAIN_NULL','terminal label');
+  if(!text(labels[n+1],'null',{x:8+n*step,y:59}))fail('CHAIN_NULL','terminal label');
   if(svg.getAttribute('aria-label')!==a.join(' → ')+' → null')fail('CHAIN_DESCRIPTION','accessible sequence');
   for(let j=0;j<n;j++){
-   const x=8+j*104,id=String(j),value=a[j];
-   if(!attrs(rects[j],{x,y:35,width:74,height:40})||!text(labels[j+1],value,{x:x+25,y:59})||!attrs(dots[j],{cx:x+63,cy:55,r:2.5}))fail('CHAIN_NODE',id);
-   if(!attrs(paths[2*j+1],{d:'M'+(x+51)+' 35 V75'})||!attrs(paths[2*j+2],{d:'M'+(x+66)+' 55 H'+(x+102)+' l-6 -4 m6 4 l-6 4'}))fail('CHAIN_POINTER',id);
+   const x=8+j*step,id=String(j),value=a[j];
+   if(!attrs(rects[j],{x,y:35,width:74+pad,height:40})||!text(labels[j+1],value,{x:x+25+pad/2,y:59})||!attrs(dots[j],{cx:x+63+pad,cy:55,r:2.5}))fail('CHAIN_NODE',id);
+   if(!attrs(paths[2*j+1],{d:'M'+(x+51+pad)+' 35 V75'})||!attrs(paths[2*j+2],{d:'M'+(x+66+pad)+' 55 H'+(x+102+pad)+' l-6 -4 m6 4 l-6 4'}))fail('CHAIN_POINTER',id);
    nodes.push({id,value});ordered.push(id);if(j+1<n)edges.push({from:id,to:String(j+1),role:'next'});
   }
   references.head=n?'0':null;
