@@ -23,6 +23,8 @@ with sync_playwright() as pw:
             assert table.is_visible()
             fig.locator('.bt-mobile-tree button').click()
         if width==794:
+            page.evaluate("window.preparePrint('q')")
+            svg=page.locator('#printHost figure[data-diagram-id="bt-doc-cross-branch-D1"] svg')
             page.emulate_media(media='print')
             assert not table.is_visible()
         assert svg.is_visible()
