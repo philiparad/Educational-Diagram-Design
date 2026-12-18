@@ -6,6 +6,7 @@ import runpy
 import sys
 
 queue = runpy.run_path(str(Path(__file__).with_name('queue-preview.py')))
+focus = runpy.run_path(str(Path(__file__).parent / 'release' / 'focus.py'))
 banks = {
     'binaryTrees/Binary_Tree_Bank.html': 'efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0',
     'recursion/Recursion_Bank.html': '0c1b4a274bcfec7f64f50c875279a6c4de38591fef924b2354f3e154347dd3e8',
@@ -69,7 +70,9 @@ def build(site, output):
         text = raw.decode()
         is_queue = name.startswith('queue/')
         if is_queue:
-            text = queue['preview'](text)
+            text = focus['queue_cards'](queue['preview'](text))
+        elif name.startswith('binaryTrees/'):
+            text = focus['wrap_tree'](text)
         elif name.startswith('recursion/'):
             anchor = '  const at=call?text.indexOf(call):-1;'
             text = queue['replace'](text, anchor, matrix_caption + anchor, 1)

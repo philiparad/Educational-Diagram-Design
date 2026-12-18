@@ -15,7 +15,7 @@ def replace(text, old, new, count):
     return text.replace(old, new)
 
 
-def preview(source):
+def baseline(source):
     refs = json.loads((root / 'reference-models/queue-source-rows.json').read_text())
     if review['sha'](source) != refs['sourceSha256']:
         raise ValueError('Queue input revision changed')
@@ -33,6 +33,11 @@ def preview(source):
             raise ValueError('Queue label missing')
     figure = re.sub(r'>(q|temp)<', lambda m: '>temp<' if m[1] == 'q' else '>q<', figure)
     result = result[:start] + figure + result[end:]
+    return result
+
+def preview(source):
+    result = baseline(source)
+    refs = json.loads((root / 'reference-models/queue-source-rows.json').read_text())
     # Check all 88 diagrams again with unchanged FIFO values and new initial ownership.
     refs['sourceSha256'] = review['sha'](result)
     ref = next(r for r in refs['references'] if r['id'] == 'Q-0004')
