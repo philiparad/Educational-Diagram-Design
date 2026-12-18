@@ -1,0 +1,38 @@
+#include <cassert>
+#include <iostream>
+struct Node {
+    int value;
+    Node *left, *right;
+    bool HasLeft(){return left!=nullptr;}
+    bool HasRight(){return right!=nullptr;}
+    Node* GetLeft(){return left;}
+    Node* GetRight(){return right;}
+    int GetValue(){return value;}
+    void SetLeft(Node* n){left=n;}
+    void SetRight(Node* n){right=n;}
+    void SetValue(int v){value=v;}
+};
+static bool Match(Node*,int);
+static Node* ReplacePre(Node*,Node*,bool&);
+@CODE@
+int main(){
+    auto t=@AMIR@;
+    auto l=t->left, r=t->right, rl=r->left, rr=r->right;
+    Amir(t,@X@);
+    assert(t->value==5 && r->value==7 && t->left==l && t->right==r);
+    assert(r->left==rl && r->right==rr);
+    for(auto leaf : {l,rl,rr}) assert(!leaf->left && !leaf->right);
+    std::cout<<l->value<<" "<<rl->value<<" "<<rr->value<<"\n";
+    auto x=@FIRST@;
+    auto y=@SECOND@;
+    auto original=x->left->left;
+    assert(ReplaceFromParent(x,y) && x->right==y && x->left->left==original);
+    auto z=@FIRST@;
+    auto other=z->right;
+    assert(ReplaceFirstPre(z,y)==z && z->left->left==y && z->right==other);
+    assert(y->value==7 && y->left->value==4 && !y->right);
+    assert(ReplaceFirstPre(new Node{7,nullptr,nullptr},y)==y);
+    Node miss{8,nullptr,nullptr};
+    assert(ReplaceFirstPre(&miss,y)==&miss && ReplaceFirstPre(&miss,nullptr)==&miss);
+    assert(!ReplaceFirstPre(nullptr,y));
+}
