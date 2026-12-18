@@ -54,7 +54,7 @@ Verify the bundle using `node scripts/build-v2.js --check`. Generate a developme
 
 ### V2 readiness · December 18, 2026
 
-See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and outstanding external dependency checks. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter still loads V1.3.0. The [independent decision log](qa/release/independent/decision-log.csv) covers the development copies only. No production upgrade has been authorized.
+See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and the original dependency failures. The two dependency checks now pass in a private QA development branch. Hosted CI remains unverified. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter still loads V1.3.0. The [independent decision log](qa/release/independent/decision-log.csv) covers the development copies only. No production upgrade has been authorized.
 
 ### Historical V2 release verification
 
