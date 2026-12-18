@@ -37,6 +37,25 @@ body.print-solutions #Q-0095 pre.code-block code {
 """
 
 
+# Keep complete signed rows and coordinate runs in one bidi isolate.
+# The generic paragraph formatter starts at the first digit, losing the opener.
+matrix_caption = r"""
+  if(model.kind==='matrix'){
+    const group=/(?:\[-?\d+(?:,-?\d+)+\]|\(\d+,\d+\))(?:, (?:\[-?\d+(?:,-?\d+)+\]|\(\d+,\d+\)))*|\d+(?:,\d+)+(?:; \d+(?:,\d+)+)*/g;
+    let pos=0;
+    for(const match of text.matchAll(group)){
+      const run=document.createElement('bdi');
+      run.dir='ltr';
+      run.textContent=match[0];
+      desc.append(text.slice(pos,match.index),run);
+      pos=match.index+match[0].length;
+    }
+    desc.append(text.slice(pos));
+    return desc;
+  }
+"""
+
+
 def build(site, output):
     if output == site or site in output.parents:
         raise ValueError('Development output must be outside the website')
@@ -51,6 +70,9 @@ def build(site, output):
         is_queue = name.startswith('queue/')
         if is_queue:
             text = queue['preview'](text)
+        elif name.startswith('recursion/'):
+            anchor = '  const at=call?text.indexOf(call):-1;'
+            text = queue['replace'](text, anchor, matrix_caption + anchor, 1)
         style = '<style media="print">' + (solution if is_queue else citation) + '</style>'
         result = queue['replace'](text, '</head>', style + '</head>', 1).encode()
         (output / path).parent.mkdir(parents=True)

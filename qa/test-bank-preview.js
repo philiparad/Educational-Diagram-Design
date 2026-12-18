@@ -48,7 +48,24 @@ async function check(browser,bank,width,mode,record){
     await page.goto(pathToFileURL(file).href);
     await page.locator(bank.root+' '+bank.cardSelector).first().waitFor();
     await page.evaluate(async()=>{await window.MathJax?.startup?.promise;await document.fonts.ready;});
-    if (mode==='screen'){
+    if (mode==='matrices'){
+      const models=JSON.parse(await page.locator('#bankData').textContent()).diagram_design.questions;
+      const matrices=Object.entries(models).flatMap(([id,items])=>items.filter(m=>m.kind==='matrix').map(m=>[id,m]));
+      assert.equal(matrices.length,8);
+      for(const [id,model] of matrices){
+        await page.evaluate(id=>{location.hash=id;},id);
+        const figure=page.locator('#questionHost figure[data-diagram-id="'+model.id+'"]');
+        await figure.waitFor({state:'visible',timeout:5000});
+        const desc=figure.locator('.dd-desc:visible,.rec-mobile-description:visible');
+        assert.equal(await desc.textContent(),model.description);
+        const runs=await desc.locator('bdi[dir=ltr]').allTextContents();
+        for(const token of model.description.match(/\[[^\]]+\]|\([0-9]+,[0-9]+\)/g)||[])
+          assert(runs.some(run=>run.includes(token)),id+' split token '+token);
+        assert(await desc.evaluate(e=>e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().right<=innerWidth+1 && e.getBoundingClientRect().left>=-1));
+        await figure.screenshot({path:path.join(out,id+'-'+width+'.png')});
+      }
+      record.checked=matrices.length;
+    }else if (mode==='screen'){
       for(const id of ['Q-0002','Q-0004']){
         const figure=page.locator('#'+id+' figure');
         await figure.screenshot({path:path.join(out,id+'-'+width+'.png')});
@@ -80,7 +97,7 @@ async function check(browser,bank,width,mode,record){
   const browser=await chromium.launch();
   try{
     for(const bank of banks.filter(b=>['binary-tree','recursion','queue'].includes(b.name))){
-      const cases=bank.name==='queue'?[[1366,'screen'],[390,'screen'],[320,'screen'],[794,'questions'],[794,'solutions']]:[[794,'questions']];
+      const cases=bank.name==='queue'?[[1366,'screen'],[390,'screen'],[320,'screen'],[794,'questions'],[794,'solutions']]:bank.name==='recursion'?[[1366,'matrices'],[390,'matrices'],[320,'matrices'],[794,'questions']]:[[794,'questions']];
       for(const [width,mode] of cases){
         const record={bank:bank.name,width,mode};
         results.push(record);
