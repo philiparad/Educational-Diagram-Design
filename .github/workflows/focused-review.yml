@@ -1,0 +1,44 @@
+name: Focused closed card checks
+on:
+  push:
+    branches: [v2-visual-system]
+    paths: ['.github/workflows/focused-review.yml', 'qa/focus-run/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/Classes_and_Objects
+            computers/queue
+      - name: Load card IDs and browser
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17197509926/zip" > classes.zip
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0
+          .venv/bin/playwright install chromium
+          mkdir out
+      - name: Classes disclosures
+        run: .venv/bin/python qa/focus-run/closed_cards.py website-source/computers/Classes_and_Objects/Classes_And_Objects_Questions_Bank.html classes.zip out/closed.json
+      - name: Queue disclosures
+        if: always()
+        run: PYTHONPATH=qa/release .venv/bin/python qa/focus-run/queue_screen.py website-source/computers/queue/Queue_Questions_Bank.html out/queue.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: focused-screen-results
+          path: out/*.json
