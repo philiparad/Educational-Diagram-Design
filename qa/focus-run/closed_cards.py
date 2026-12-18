@@ -1,6 +1,7 @@
 """Read-only screen regression. No screenshots or changes to the site."""
 import hashlib, json, sys, zipfile
 from pathlib import Path
+import os, runpy
 from playwright.sync_api import sync_playwright
 
 source, archive, output = map(Path,sys.argv[1:])
@@ -11,6 +12,12 @@ assert digest(archive)=='72005b271f3f434112d6e048f48e8644eaa01e80e1b812d785b979b
 with zipfile.ZipFile(archive) as z:
     prior=json.loads(z.read('report.json'))
 assert digest(source)==prior['sourceSha256']
+preview=source
+if os.getenv('EDD_PREVIEW_ROOT'):
+    rel='Classes_and_Objects/Classes_And_Objects_Questions_Bank.html'
+    preview=Path(os.environ['EDD_PREVIEW_ROOT'])/'computers'/rel
+    build=runpy.run_path(str(Path(__file__).resolve().parents[1]/'build-bank-preview.py'))
+    assert preview.read_bytes()==build['render'](rel,source.read_bytes())
 rows=[]
 errors=[]
 with sync_playwright() as pw:
@@ -20,7 +27,7 @@ with sync_playwright() as pw:
         page=browser.new_page(viewport=dict(width=width,height=900))
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.route('https://**/*',lambda r:r.abort())
-        page.goto(source.resolve().as_uri(),wait_until='domcontentloaded')
+        page.goto(preview.resolve().as_uri(),wait_until='domcontentloaded')
         page.wait_for_selector('#host article[data-id]')
         ids=[r['id'] for r in profile['records']]
         assert len(set(ids))==len(ids)==314
@@ -46,7 +53,7 @@ with sync_playwright() as pw:
             rows.append(dict(id=ident,width=width,noFigure=not record['figures'],**state))
         page.close()
     browser.close()
-output.write_text(json.dumps(dict(source=digest(source),errors=errors,rows=rows,independentReview='BLOCKED'),indent=1))
+output.write_text(json.dumps(dict(source=digest(source),tested=digest(preview),errors=errors,rows=rows,independentReview='BLOCKED'),indent=1))
 bad=[r for r in rows if not (r['closed'] and r['opened'] and r['reclosed'])]
 print(len(rows),len(bad),bad[:3],errors[:3])
 assert len(rows)==942 and sum(r['noFigure'] for r in rows)==222 and not errors and not bad

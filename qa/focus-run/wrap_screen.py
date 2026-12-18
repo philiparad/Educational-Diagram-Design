@@ -1,11 +1,18 @@
 """Check the rendered corrected edges, mobile path table and print media."""
 import json,sys
 from pathlib import Path
+import os, runpy
 from playwright.sync_api import sync_playwright
 from focus import WRAP,wrap_tree
 source,out=map(Path,sys.argv[1:])
-preview=out.with_suffix('.html')
-preview.write_text(wrap_tree(source.read_text()))
+if os.getenv('EDD_PREVIEW_ROOT'):
+    rel='binaryTrees/Binary_Tree_Bank.html'
+    preview=Path(os.environ['EDD_PREVIEW_ROOT'])/'computers'/rel
+    build=runpy.run_path(str(Path(__file__).resolve().parents[1]/'build-bank-preview.py'))
+    assert preview.read_bytes()==build['render'](rel,source.read_bytes())
+else:
+    preview=out.with_suffix('.html')
+    preview.write_text(wrap_tree(source.read_text()))
 results=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch()

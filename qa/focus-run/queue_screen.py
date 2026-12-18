@@ -1,14 +1,21 @@
 """Focused visibility, interaction and print CSS tests on the development copy."""
 import json, runpy, sys
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 from focus import queue_cards
 
 source,output=map(Path,sys.argv[1:])
-baseline=runpy.run_path(str(Path(__file__).resolve().parents[1]/'queue-preview.py'))['baseline']
-html=queue_cards(baseline(source.read_text()))
-preview=output.with_suffix('.html')
-preview.write_text(html)
+if os.getenv('EDD_PREVIEW_ROOT'):
+    rel='queue/Queue_Questions_Bank.html'
+    preview=Path(os.environ['EDD_PREVIEW_ROOT'])/'computers'/rel
+    build=runpy.run_path(str(Path(__file__).resolve().parents[1]/'build-bank-preview.py'))
+    assert preview.read_bytes()==build['render'](rel,source.read_bytes())
+else:
+    baseline=runpy.run_path(str(Path(__file__).resolve().parents[1]/'queue-preview.py'))['baseline']
+    html=queue_cards(baseline(source.read_text()))
+    preview=output.with_suffix('.html')
+    preview.write_text(html)
 results=[]
 with sync_playwright() as pw:
     b=pw.chromium.launch()
