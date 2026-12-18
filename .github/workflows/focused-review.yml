@@ -8,7 +8,7 @@ permissions:
   actions: read
 jobs:
   screens:
-    if: "!contains(github.event.head_commit.message, '[two-trees]') && !contains(github.event.head_commit.message, '[review-delta]')"
+    if: "!contains(github.event.head_commit.message, '[two-trees]') && !contains(github.event.head_commit.message, '[review-delta]') && !contains(github.event.head_commit.message, '[recheck31]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -117,4 +117,36 @@ jobs:
         with:
           name: Three_updated_views
           path: delta/
+          if-no-files-found: error
+  recheck31:
+    if: contains(github.event.head_commit.message, '[recheck31]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/binaryTrees
+            computers/queue
+            computers/recursion
+            computers/Classes_and_Objects
+            icons
+      - run: |
+          npm install --ignore-scripts --no-save mathjax@3.2.2
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0 PyMuPDF==1.26.6
+          .venv/bin/playwright install chromium
+          .venv/bin/python qa/focus-run/recheck31.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Recheck31
+          path: recheck/
           if-no-files-found: error
