@@ -1,4 +1,4 @@
-# Educational Diagram Design Guidelines — V1.2
+# Educational Diagram Design Guidelines — V1.3.0 production and V2 development
 Current Gallery Style bundle: 1.3.0. Student publication still requires complete applicable release evidence.
 ## Technology selection
 Use EDD for static conceptual and data structure diagrams. Use JSXGraph for mathematical plots and interactive geometry; MathJax for mathematical notation. Mermaid remains appropriate for declarative automata and complex logical diagrams. Do not invent a diagram merely for decoration.
@@ -29,7 +29,7 @@ For new documents enrolled in Educational-HTML-QA, declare `<meta name="edu-diag
 
 ## V2 development profile — additive, not a production policy replacement
 
-V2.0.0-alpha.1 is a development candidate, not the approved student-facing distribution. Preserve existing approved version pins and all preceding requirements. Do not substitute a prerelease bundle automatically. For experimental documents copy the versioned browser bundle locally and use edu-visual with structured JSON attributes. Use the V2 Gallery and Visual Component Studio as development references. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation; static conceptual charts must retain verified data scales.
+V2.0.0-alpha.14 is the development candidate verified by scripts/build-v2.js. The approved CS starter uses V1.3.0. Preserve existing approved version pins and all preceding requirements. Do not substitute a prerelease bundle automatically. For experimental documents copy the versioned browser bundle locally and use edu-visual with structured JSON attributes. Use the V2 Gallery and Visual Component Studio as development references. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation; static conceptual charts must retain verified data scales.
 
 V2 extends the candidate library with sparse binary trees, multistage probability, queue/stack traces, recursion, finite automaton simulation without epsilon transitions or automatic trap states, UML inheritance, branching flowcharts and statistical charts. Supported limits are implementation-specific; do not assume arbitrary graph layout or unsupported relationships. Check actual visual output, especially dense diagrams. Use Hebrew RTL for surrounding text and LTR for code and math. Retain existing institutional icon, palette and A4 requirements. No runtime Node, React, server or API key is required.
 
