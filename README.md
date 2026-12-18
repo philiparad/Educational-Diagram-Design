@@ -1,9 +1,11 @@
-# Educational Diagram Design V1.3.0 — Gallery Style
+# Educational Diagram Design — V2 Gallery and stable V1.3.0
 
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
 ## Run
-Open `index.html` in a browser. Choose a type, edit the supplied example, and click Render. Export SVG, PNG, standalone HTML, or use browser Print / PDF. Hebrew label direction is optional. English and Hebrew interface modes are available.
+Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. It is a prerelease demo, not a new production dependency. Use the [V2 Studio](examples/visual-studio/) to try its editor.
+
+Open [V1.3.0 SVG Studio](studio-v1.3.0.html) for the stable offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. Existing production embeds stay pinned; moving the homepage does not migrate them.
 
 ## Templates
 Array, matrix, linked list, stack, queue, complete binary tree (level order, max 7 nodes), recursion call chain, finite automaton, single UML class, one-stage probability tree, Venn diagram, linear flowchart. Structured templates use JSON; examples are loaded automatically. Stack and queue input starts at top/head respectively. For automata combine parallel transition labels into one edge. Dense automata may require manual review.
@@ -35,7 +37,7 @@ For repeatable authoring, start with the matching gallery template, retain its g
 
 ## V2.0.0-alpha.14 — opt-in Gallery compatibility release
 
-The opt-in V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This is an opt-in prerelease, not a replacement for the V1.3.0 default. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
+The opt-in V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This prerelease is the website’s default gallery, but it is still opt-in as an embed and does not replace the stable V1.3.0 production pin. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>

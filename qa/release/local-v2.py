@@ -18,7 +18,7 @@ PINS = {
     'dist/v2.0.0-alpha.14/educational-diagrams.js': '6a1c584d07aac8a8f503a5bb99b6a235bced94bb9c314f796412f28687a9bb12',
 }
 # Serve only the public demo inputs. Never serve the checkout or evidence directory.
-PUBLIC = """qa/diagram-audit.js index.html examples/integration.html examples/gallery-style/index.html
+PUBLIC = """qa/diagram-audit.js index.html studio-v1.3.0.html examples/integration.html examples/gallery-style/index.html
 examples/gallery-style/gallery.js examples/v2-gallery/index.html examples/math-gallery/index.html
 examples/math-gallery/gallery.js examples/visual-studio/index.html examples/visual-studio/studio.js
 examples/visual-studio/templates.js src/gallery-assets.js src/diagrams.js src/integration.js

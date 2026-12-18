@@ -5,6 +5,12 @@ const fs = require('node:fs');
 const page=await browser.newPage({acceptDownloads:true,viewport:{width:1200,height:900}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:8765/');
+await page.waitForURL('**/examples/v2-gallery/index.html');
+await page.locator('edu-visual[data-ready="true"]').last().waitFor();
+assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),17);
+assert.equal(await page.locator('script[src*="v2.0.0-alpha.14"]').count(),1);
+await page.getByRole('link',{name:'סטודיו יציב V1.3.0'}).click();
+await page.waitForURL('**/studio-v1.3.0.html');
 await page.locator('#preview svg').waitFor();
 for(const type of await page.locator('#type option').evaluateAll(xs=>xs.map(x=>x.value))){
 await page.selectOption('#type',type);assert.equal(await page.locator('#preview svg').count(),1);
