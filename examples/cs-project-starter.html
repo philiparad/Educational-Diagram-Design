@@ -26,7 +26,7 @@ summary:focus-visible{outline:3px solid #244d87}
 @media print{
  body{font-size:12pt}header{background:white;color:#173b56;padding:0}
  main{padding:0}section{break-inside:avoid;margin:3mm 0;padding:3mm}
- edu-diagram{width:90mm}details{display:none!important}
+ edu-diagram{width:112mm}details{display:none!important}
 }
 </style>
 </head>
@@ -54,4 +54,17 @@ summary:focus-visible{outline:3px solid #244d87}
 </main>
 <!-- Keep the approved V1.3.0 pin. For offline use copy that exact bundle locally.
 See ../docs/Educational_Diagram_Design_Guidelines.md for unsupported models and review requirements. -->
+<script>
+// This is specific to the two short V1.3.0 examples. Recheck geometry for other data.
+document.addEventListener('edu-diagram-ready', event => {
+  const host = event.target;
+  if (!host.matches('edu-diagram[type="queue"][data="4,8,2"], edu-diagram[type="array"][data="7,3,9,2"]')) return;
+  for (const label of host.shadowRoot.querySelectorAll('svg text')) {
+    const index = label.hasAttribute('letter-spacing');
+    const end = ['Head', 'Tail'].includes(label.textContent);
+    label.setAttribute('font-size', end ? '40' : index ? '46' : '50');
+    label.setAttribute('y', end ? '195' : index ? '55' : '125');
+  }
+});
+</script>
 </body></html>
