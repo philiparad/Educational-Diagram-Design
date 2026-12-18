@@ -16,7 +16,7 @@ def once(s,a,b):
 def queue(s):
     pos=s.index('id="Q-0034" tabindex')
     end=s.index('</article>',pos)
-    return s[:pos]+once(s[pos:end],'<code>x</code></bdi>=4.', '<code>x = 4</code></bdi>.')+s[end:]
+    return s[:pos]+once(s[pos:end],'<code>x</code></bdi>=4.', '<code style="display:inline-block;white-space:nowrap!important">x = 4</code></bdi>.')+s[end:]
 
 def recursion(s):
     target=[r['diagram'] for r in records if r['bank']=='recursion']
@@ -70,12 +70,12 @@ def trees(s):
 const relationTables=TABLES;
 function appendTreeRelations(fig,svg,rows){
   fig.classList.add('tree-relations');
-  const help='בטבלה כל אות מזהה צומת. מקף מסמן שאין בן בצד זה.';
+  const help='בטבלה כל אות מזהה צומת. העמודות שמאל וימין מציינות את הבנים. מקף מסמן שאין בן בצד זה.';
   svg.setAttribute('aria-label','עץ בינארי. טבלת הקשרים זמינה אחרי התרשים.');
   svg.querySelector('desc')?.remove();
   const details=E('details'), summary=E('summary','טבלת קשרים בין הצמתים');
   const table=E('table'), head=E('thead'), tr=E('tr'), body=E('tbody');
-  for(const title of ['צומת','ערך','בן שמאלי','בן ימני']){
+  for(const title of ['צומת','ערך','שמאל','ימין']){
     const h=E('th',title); h.scope='col'; tr.append(h);
   }
   head.append(tr);
@@ -118,8 +118,8 @@ function appendTreeRelations(fig,svg,rows){
 .tree-relations summary{cursor:pointer;color:#164675;font-weight:bold}
 .tree-relations table{width:100%;max-width:440px;margin:auto;border-collapse:collapse;table-layout:fixed}
 .tree-relations caption{padding:8px 0}
-.tree-relations th,.tree-relations td{border:1px solid #97afc9;text-align:center;padding:5px 2px;font-size:15px}
-.tree-relations th{background:#e0eeff}
+.tree-relations th,.tree-relations td{border:1px solid #97afc9;text-align:center;padding:4px 1px!important;font-size:15px;word-break:normal!important;overflow-wrap:normal!important}
+.tree-relations th{background:#e0eeff;white-space:nowrap!important;font-size:14px!important}
 @media screen and (max-width:600px){
   .tree-relations svg{display:block!important;width:100%!important;height:auto!important;max-height:none!important}
   .order-debug pre.code-block,.order-debug pre.code-block code{font-size:14px!important;white-space:pre-wrap;word-break:normal!important;overflow-wrap:normal!important;line-height:1.5}
@@ -128,6 +128,8 @@ function appendTreeRelations(fig,svg,rows){
 }
 @media print{
   .tree-relations details{display:none!important}
+  #printHost article.printQuestion:has(figure[data-diagram-id="bt-doc-cross-branch-D1"]) li{line-height:1.18!important;margin-block:0!important}
+  #printHost figure[data-diagram-id="bt-doc-cross-branch-D1"] svg{max-width:395px!important}
   #printHost article.printQuestion:first-of-type:has(figure[data-diagram-id="bt-doc-cross-branch-D1"]){break-inside:auto}
   #printHost article.printQuestion:has(figure[data-diagram-id="bt-doc-cross-branch-D1"]) .bank-prompt-group{break-inside:avoid-page}
 }
