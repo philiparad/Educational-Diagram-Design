@@ -1,6 +1,7 @@
 'use strict';
 window.addEventListener('DOMContentLoaded',()=>{
  const $=id=>document.getElementById(id),templates=window.EducationalStudioTemplates;
+ const loader='<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js"></script>';
  const allowed=new Set(['mode','target','order','active-id','operations','word','solution-visibility']);
  let chosen=templates[0],current=null,valid=false;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -15,12 +16,12 @@ window.addEventListener('DOMContentLoaded',()=>{
    const node=document.createElement('edu-visual');for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
    $('preview').replaceChildren(node);
    if(node.getAttribute('data-ready')!=='true')throw Error(node.shadowRoot.querySelector('[role=alert]')?.textContent||'Rendering failed');
-   current=node;$('embed').value='<edu-visual '+Object.entries(attrs).map(([k,v])=>k+'="'+esc(v)+'"').join(' ')+'></edu-visual>';
+   current=node;$('embed').value=loader+'\n<edu-visual '+Object.entries(attrs).map(([k,v])=>k+'="'+esc(v)+'"').join(' ')+'></edu-visual>';
    enable(true);status(he?'התרשים הוצג בהצלחה':'Rendered successfully');
   }catch(e){enable(false);$('embed').value='';status(e.message,true);}
  }
  let he=false;
- const translations={heading:'סטודיו לתרשימים לימודיים',subtitle:'גרסת פיתוח V2 · סגנון הגלריה',math:'גלריה מתמטית',templates:'תבניות',search:'חיפוש רכיב',preview:'תצוגה מקדימה',copy:'העתקת קוד הטמעה',fullscreen:'מסך מלא',exit:'יציאה ממסך מלא',compare:'השוואה למקור',original:'תבנית מקורית',properties:'מאפיינים',title:'כותרת',language:'שפת התרשים',fields:'עריכת נתונים חזותית',advanced:'עריכת JSON מתקדמת',data:'נתוני רכיב (JSON)',extra:'מאפייני אינטראקציה (JSON)',render:'הצגה',reset:'איפוס תבנית',embed:'קוד הטמעה',print:'הדפסה / PDF',projects:'פרויקטים שמורים',projectName:'שם הפרויקט',saveProject:'שמירה',savedProjects:'פרויקטים שמורים',loadProject:'פתיחה',deleteProject:'מחיקה',exportProject:'ייצוא פרויקט',importProject:'ייבוא פרויקט',a4:'תצוגת A4',closeA4:'סגירת תצוגה'};
+ const translations={heading:'סטודיו לתרשימים לימודיים',subtitle:'גרסת פיתוח V2 · סגנון הגלריה',math:'גלריה מתמטית',templates:'תבניות',search:'חיפוש רכיב',preview:'תצוגה מקדימה',copy:'העתקת קוד הטמעה',fullscreen:'מסך מלא',exit:'יציאה ממסך מלא',compare:'השוואה למקור',original:'תבנית מקורית',properties:'מאפיינים',title:'כותרת',language:'שפת התרשים',fields:'עריכת נתונים חזותית',advanced:'עריכת JSON מתקדמת',data:'נתוני רכיב (JSON)',extra:'מאפייני אינטראקציה (JSON)',render:'הצגה',reset:'איפוס תבנית',embed:'קוד הטמעה',embedHelp:'ההעתקה כוללת את קובץ V2 בגרסה קבועה. השתמשו בתגית טעינה אחת בעמוד. לעבודה ללא חיבור, שמרו את אותו קובץ מקומית ועדכנו את הנתיב.',print:'הדפסה / PDF',projects:'פרויקטים שמורים',projectName:'שם הפרויקט',saveProject:'שמירה',savedProjects:'פרויקטים שמורים',loadProject:'פתיחה',deleteProject:'מחיקה',exportProject:'ייצוא פרויקט',importProject:'ייבוא פרויקט',a4:'תצוגת A4',closeA4:'סגירת תצוגה'};
  const english=new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.textContent]));
  function localize(){document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';for(const [e,t] of english)e.textContent=he?translations[e.dataset.i18n]:t;$('ui-language').textContent=he?'English':'עברית';$('search').placeholder=he?'חיפוש תבניות':'Search templates';buildFields();}
  function buildFields(){

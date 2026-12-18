@@ -3,7 +3,7 @@
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
 ## Run
-Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. It is a prerelease demo, not a new production dependency. Use the [V2 Studio](examples/visual-studio/) to try its editor.
+Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease; existing documents and V1.3.0 URLs are unchanged.
 
 Open [V1.3.0 SVG Studio](studio-v1.3.0.html) for the stable offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. Existing production embeds stay pinned; moving the homepage does not migrate them.
 
@@ -35,9 +35,9 @@ For repeatable authoring, start with the matching gallery template, retain its g
 **Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
 
 
-## V2.0.0-alpha.14 — opt-in Gallery compatibility release
+## V2.0.0-alpha.14 — default for new projects
 
-The opt-in V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This prerelease is the website’s default gallery, but it is still opt-in as an embed and does not replace the stable V1.3.0 production pin. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
+The pinned V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This prerelease is the default for new authoring and supports both the native V2 and compatible legacy components. It does not change existing embeds. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>
@@ -56,7 +56,7 @@ Verify the bundle using `node scripts/build-v2.js --check`. Generate a developme
 
 ### V2 readiness · December 18, 2026
 
-See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and the original dependency failures. The dependency fixes are merged in Educational-HTML-QA after targeted local tests. Hosted CI was not used for that merge. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter still loads V1.3.0. The [independent decision log](https://github.com/philiparad/Educational-Diagram-Design/blob/ef4d270cb3986da32c44eb0b9859df077b1ecbcb/qa/release/independent/decision-log.csv) covers the development copies only. No production upgrade has been authorized.
+See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and the original dependency failures. The dependency fixes are merged in Educational-HTML-QA after targeted local tests. Hosted CI was not used for that merge. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter loads V2 in compatibility mode; the [V1.3.0 starter](examples/cs-project-starter-v1.3.0.html) is still available. The [independent decision log](https://github.com/philiparad/Educational-Diagram-Design/blob/ef4d270cb3986da32c44eb0b9859df077b1ecbcb/qa/release/independent/decision-log.csv) covers the development copies only. The default change for new projects is not a stable V2 release or a migration of existing banks.
 
 ### Historical V2 release verification
 

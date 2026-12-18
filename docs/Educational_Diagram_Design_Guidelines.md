@@ -1,18 +1,18 @@
-# Educational Diagram Design Guidelines — V1.3.0 production and V2 development
-Current Gallery Style bundle: 1.3.0. Student publication still requires complete applicable release evidence.
+# Educational Diagram Design Guidelines — V2 for new authoring, V1.3.0 compatibility
+Default for new projects: V2.0.0-alpha.14. Existing deployments retain their approved pins. Student publication still requires complete applicable release evidence.
 ## Technology selection
 Use EDD for static conceptual and data structure diagrams. Use JSXGraph for mathematical plots and interactive geometry; MathJax for mathematical notation. Mermaid remains appropriate for declarative automata and complex logical diagrams. Do not invent a diagram merely for decoration.
 ## Required integration
-Use the immutable-by-policy distribution path `dist/v1.3.0/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
+For new projects use the immutable-by-policy distribution path `dist/v2.0.0-alpha.14/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
 ```html
-<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v1.3.0/educational-diagrams.js"></script>
+<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js"></script>
 <edu-diagram type="array" data="4,8,2,9" title="מערך חד־ממדי" rtl></edu-diagram>
 ```
 Use JSON in single-quoted attributes for structured diagrams, escaping apostrophes and HTML special characters. Use setAttribute for dynamic input; never interpolate untrusted HTML. Keep source data and diagram output together.
 ## Visual rules
 For the diagram artwork only, use the Gallery Style: dotted paper, Geist/Geist Mono, dark ink, thin outlines, and coral focus. The surrounding document retains its approved palette. Do not recolor or replace interactive plots at the expense of readable or correct data. Use the institutional icon policy. Hebrew labels RTL, code/indices/math LTR. Keep logical traversal order independent of document direction. Default screen mode scrolls internally at readable scale; fit="contain" is allowed only after checking label size. A4 print fits within the page, and every printed page must be inspected; split crowded diagrams.
 Use the optional `controls` attribute for keyboard-operable fit, readable and zoom buttons. Do not mistake fit-to-width for readable text. In static worksheets omit controls and use readable split diagrams. `mount()` creates a responsive scrolling viewport by default; `raw:true` is reserved for callers that implement equivalent sizing and print QA.
-## Template limits
+## Legacy component template limits
 12 types; binary tree is complete level-order max 7; probability is one-stage; flowchart linear; UML single class; automata 2–5 states, no epsilon transitions, combine parallel edges. Do not use these templates for unsupported semantics. Verify all labels, values, links, directions, probabilities, states, and relationships against the question. Do not infer correctness from a successful render.
 ## QA release contract
 For each document check version path or local bundle, successful initialization, unique identifiers in each SVG scope, no error elements, no page overflow, readable labels, correct RTL and LTR, accessible name, print and export fidelity, and semantic agreement with source. Browser regression is necessary but does not replace visual/semantic review. Block student publication when any required gate fails or evidence is missing.
@@ -27,24 +27,23 @@ All new EDD SVG output from the 1.3.0 bundle declares `data-edd-style="gallery"`
 For new documents enrolled in Educational-HTML-QA, declare `<meta name="edu-diagram-policy" content="v2">` to require the Gallery Style runtime. Inline Gallery Style exports are recognized as static SVGs, but authors must still check the visual result and semantics. Document any compatible exception without treating it as a Gallery Style conversion.
 
 
-## V2 development profile — additive, not a production policy replacement
+## V2 authoring profile
 
-V2.0.0-alpha.14 is the development candidate verified by scripts/build-v2.js. The approved CS starter uses V1.3.0. Preserve existing approved version pins and all preceding requirements. Do not substitute a prerelease bundle automatically. For experimental documents copy the versioned browser bundle locally and use edu-visual with structured JSON attributes. Use the V2 Gallery and Visual Component Studio as development references. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation; static conceptual charts must retain verified data scales.
+Use the V2 Studio and V2 Gallery for new projects. Pin V2.0.0-alpha.14. Use native `edu-visual` for interactive V2 diagrams or compatible `edu-diagram` for legacy types such as matrix and Venn. Copy Embed includes the pinned loader; use one loader per page. Preserve existing approved pins. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation.
 
 V2 extends the candidate library with sparse binary trees, multistage probability, queue/stack traces, recursion, finite automaton simulation without epsilon transitions or automatic trap states, UML inheritance, branching flowcharts and statistical charts. Supported limits are implementation-specific; do not assume arbitrary graph layout or unsupported relationships. Check actual visual output, especially dense diagrams. Use Hebrew RTL for surrounding text and LTR for code and math. Retain existing institutional icon, palette and A4 requirements. No runtime Node, React, server or API key is required.
 
 For migration, inventory every original diagram and its source data, identify supported equivalents, verify semantic equality, preserve question identifiers and answers, and generate desktop/mobile/A4 and export evidence. Never replace an unverified diagram merely to satisfy styling. Keep the original version until release approval. The V2 host audit returns technical findings and manual review requirements; technical PASS does not imply semantic or publication approval.
 
-Keep external authoring guidelines synchronized through narrow, reviewed policy updates. That synchronization does not change the approved production bundle or constitute permission to migrate published documents.
+Keep external authoring guidelines synchronized through narrow, reviewed policy updates. That synchronization does not constitute permission to migrate published documents.
 
-## Default for new computer science projects — production pin
+## Default for new computer science projects
 
-Educational Diagram Design is the default library for new CS diagrams and conceptual charts whenever its approved component supports the required semantics. Pin `dist/v1.3.0/educational-diagrams.js` until explicit V2 release approval. Do not use an unversioned URL or a prerelease bundle in student-facing material. Where V1.3.0 cannot express the required data or relationships, retain a separately verified alternative (including the approved Gallery-style static chart editor); document the reason instead of simplifying the educational content. JSXGraph remains the standard for interactive mathematical graphs and geometry, and MathJax for notation. A default library choice does not waive source comparison, accessibility, Hebrew RTL/code LTR, mobile, A4, export or independent visual checks. See `examples/cs-project-starter.html` for the pinned starter. The shared CS content QA and question-bank creation guidelines carry the same V1.3.0 pin. See the release report for the synchronized versions and verification evidence.
-
+Use the [V2 CS Starter](../examples/cs-project-starter.html). The [V1.3.0 Starter](../examples/cs-project-starter-v1.3.0.html) remains available for maintenance. Do not use an unversioned URL or treat this prerelease default as blanket authorization to publish student material. If the needed semantics are unsupported, choose a separately verified alternative.
 
 ## CS authoring and regression checklist · 2026-12-18
 
-Use the [CS starter](../examples/cs-project-starter.html) with the approved V1.3.0 bundle. Preview corrections are applied only to pinned development copies. Never change a distribution in place.
+Use the [CS starter](../examples/cs-project-starter.html) with the pinned V2 bundle for new documents. Preview corrections are applied only to pinned development copies. Never change a distribution in place.
 
 1. **Record the input first.** Keep a written model independent of the drawing. For tracing, specify all initial values, links, left/right positions and arguments. Output alone cannot establish a missing tree. For an authorized adaptation label the prompt ״דוגמה מעובדת״ and retain `NOT_ESTABLISHED` for source equivalence. Preserve every subquestion and the supplied code. Run the original language and compare its result and the diagram separately against the written input.
 2. **Accept valid alternatives.** For construction questions check constraints separately from the worked example. For the 2025 one-left-edge exercise require eight nodes, at most four levels and at most one left edge per root path. Accept RRL in place of RL if all constraints hold. Reject LL. Only the example must match the written solution.

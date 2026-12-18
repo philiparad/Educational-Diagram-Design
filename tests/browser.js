@@ -238,6 +238,21 @@ await page.setViewportSize({width:1280,height:900});
 await page.goto('http://127.0.0.1:8765/examples/visual-studio/');
 await page.locator('#preview edu-visual[data-ready="true"]').waitFor();
 assert.equal(await page.locator('#templates button').count(),16);
+
+const embed=await page.locator('#embed').inputValue();
+const pinned='https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js';
+assert.ok(embed.startsWith('<script defer src="'+pinned+'"></script>\n<edu-visual '));
+const host=await browser.newPage({viewport:{width:390,height:900}});
+try {
+ await host.route(pinned,r=>r.fulfill({path:'dist/v2.0.0-alpha.14/educational-diagrams.js',contentType:'text/javascript'}));
+ await host.setContent('<!doctype html><html lang="he" dir="rtl"><meta name="viewport" content="width=device-width">'+embed);
+ await host.locator('edu-visual[data-ready="true"]').waitFor();
+ const before=await host.locator('edu-visual svg').evaluate(e=>e.outerHTML);
+ await host.getByRole('button',{name:/הבא|next/i}).click();
+ assert.notEqual(await host.locator('edu-visual svg').evaluate(e=>e.outerHTML),before);
+ assert.ok(await host.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+}finally{await host.close();}
+
 for(const type of ['linked-graph','multi-queue','trace-table']){
  await page.fill('#search',type);
  await page.locator('#templates button').click();

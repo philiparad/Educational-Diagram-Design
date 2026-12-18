@@ -4,8 +4,8 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require('playwright');
 const out=path.join(__dirname,'..','evidence');
-const bundle=path.join(__dirname,'..','dist','v1.3.0','educational-diagrams.js');
-const approved='https://philiparad.github.io/Educational-Diagram-Design/dist/v1.3.0/educational-diagrams.js';
+const bundle=path.join(__dirname,'..','dist','v2.0.0-alpha.14','educational-diagrams.js');
+const approved='https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js';
 (async()=>{
  const browser=await chromium.launch();
  try {
@@ -51,6 +51,6 @@ const approved='https://philiparad.github.io/Educational-Diagram-Design/dist/v1.
    }
    await page.close();
   }
-  console.log('Approved V1.3.0 starter: browser, RTL, FIFO direction, accessibility labels and 4 widths pass');
+  console.log('V2 starter: browser, RTL, FIFO direction, accessibility labels and 4 widths pass');
  } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});
