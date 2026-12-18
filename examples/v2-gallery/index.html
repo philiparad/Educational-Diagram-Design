@@ -1,8 +1,16 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V2 Gallery — experimental</title>
-<style>body{margin:0;background:#fff;color:#2d3142;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #4f5d75;margin-bottom:24px}section{margin:24px 0;border:1px solid #d1d5db;border-radius:8px;padding:16px;break-inside:avoid}h1{font-size:26px}h2{font-size:19px}edu-visual{display:block}@page{size:A4;margin:15mm}@media print{main{padding:0}section{border:0;break-inside:avoid;page-break-inside:avoid;margin:0 0 6mm;padding:0}h2{break-after:avoid;margin:0 0 3mm}edu-visual{break-inside:avoid}}</style>
+<style>body{margin:0;background:#fff;color:#2d3142;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #4f5d75;margin-bottom:24px}section{margin:24px 0;border:1px solid #d1d5db;border-radius:8px;padding:16px;break-inside:avoid}h1{font-size:26px}h2{font-size:19px}edu-visual{display:block}@page{size:A4;margin:15mm}@media print{main{padding:0}section{border:0;break-inside:avoid;page-break-inside:avoid;margin:0 0 6mm;padding:0}h2{break-after:avoid;margin:0 0 3mm}edu-visual{break-inside:avoid}}
+/* Omit the complete interactive example even during upgrade or after reveal. */
+@media print{section.screen-solution{display:none!important}}
+@media screen and (max-width:600px){
+ main{padding:10px}section{padding:8px;margin:14px 0}
+ h1{font-size:22px}h2{margin:.4em 0}
+}
+@media print{.screen-help{display:none}}
+</style>
 <script defer src="../../dist/v2.0.0-alpha.14/educational-diagrams.js"></script></head>
-<body><main><header><h1>Educational Visual System V2 — Gallery</h1><p>גרסת פיתוח — דוגמאות אינטראקטיביות</p></header>
+<body><main><header><h1 dir="ltr">Educational Visual System V2 — Gallery</h1><p>גרסת פיתוח — דוגמאות אינטראקטיביות</p><p class="screen-help">במסך צר לחצו על ״גודל קריא״ כדי להגדיל את התרשים. אפשר לגלול בתוכו לצדדים וללחוץ שוב כדי לראות את כולו.</p></header>
 <section><h2>חיפוש במערך</h2><edu-visual type="array" data="[17,8,23,4,12]" mode="search" target="23" lang="he" title="חיפוש לינארי"></edu-visual></section>
 <section><h2>סריקת עץ בינארי</h2><edu-visual type="binary-tree" data='{"value":8,"left":{"value":4,"right":{"value":6}},"right":{"value":12,"left":{"value":10}}}' mode="traversal" order="inorder" lang="he" title="סריקה בסדר תוכי"></edu-visual></section>
 <section><h2>עץ הסתברות</h2><edu-visual type="probability-tree" data='{"label":"Start","children":[{"label":"A","p":0.6,"children":[{"label":"B","p":0.7},{"label":"C","p":0.3}]},{"label":"D","p":0.4}]}' lang="he" title="הסתברות מותנית"></edu-visual></section>
@@ -19,5 +27,31 @@
 <section><h2>שני תורים</h2><edu-visual type="multi-queue" lang="he" title="שני תורים" data='{"queues":[{"name":"q","values":[2,4,6]},{"name":"temp","values":[]}]}'></edu-visual></section>
 <section><h2>טבלת מעקב לתלמיד</h2><edu-visual type="trace-table" lang="he" title="טבלת מעקב לתלמיד" data='{"columns":["Operation","Queue state","Return"],"rows":[["Head()",null,null],["Remove()",null,null],["Insert(6)",null,null],["Head()",null,null]]}'></edu-visual></section>
 <section><h2>עץ קריאות רקורסיביות</h2><edu-visual type="recursion-tree" lang="he" title="עץ קריאות רקורסיביות" data='{"call":"Fib(3)","result":2,"children":[{"call":"Fib(2)","result":1,"children":[{"call":"Fib(1)","result":1},{"call":"Fib(0)","result":0}]},{"call":"Fib(1)","result":1}]}'></edu-visual></section>
-<section><h2>בדיקת פתרון</h2><edu-visual id="solution-example" type="queue" lang="he" title="פתרון התרגיל" solution-visibility="reveal" mode="operations" operations='[{"op":"Insert","value":"SOLUTION_TOKEN_739"}]' data='[8,2,6]'></edu-visual></section>
-</main></body></html>
+<section class="screen-solution"><h2>בדיקת פתרון</h2><edu-visual id="solution-example" type="queue" lang="he" title="פתרון התרגיל" solution-visibility="reveal" mode="operations" operations='[{"op":"Insert","value":"SOLUTION_TOKEN_739"}]' data='[8,2,6]'></edu-visual></section>
+</main>
+<script>
+// Keep the adjustments local to these examples. The distribution stays pinned.
+document.addEventListener('DOMContentLoaded', () => {
+  for (const example of document.querySelectorAll('edu-visual')) {
+    const shadow = example.shadowRoot;
+    if (!shadow) continue;
+    // Fractions such as 1 / 12 and call arguments read left to right.
+    shadow.querySelector('output').dir = 'ltr';
+    if (example.getAttribute('type') !== 'automata') continue;
+    const viewport = shadow.querySelector('.viewport');
+    // The q0 and q1 vertical rails run through the default loop labels.
+    // Move the actual SVG labels so all exports include the same correction.
+    function spaceLoops() {
+      for (const group of viewport.querySelectorAll('g[data-transition-from]')) {
+        const from = group.getAttribute('data-transition-from');
+        if (from !== group.getAttribute('data-transition-to')) continue;
+        const label = group.querySelector('[data-transition-label]');
+        if (label) label.setAttribute('x', from === 'q0' ? '112' : '376');
+      }
+    }
+    spaceLoops();
+    new MutationObserver(spaceLoops).observe(viewport, {childList:true});
+  }
+});
+</script>
+</body></html>

@@ -31,6 +31,11 @@ on:
         description: Pinned companion website commit SHA
         required: true
         default: a42fb61278ba9e28aaeec891465dca7837f40405
+      review_development_sources:
+        description: Also verify the separately pinned development website and Classes migration
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -144,4 +149,186 @@ jobs:
         with:
           name: bank-inventory-evidence
           path: evidence/bank-inventory/
+          if-no-files-found: error
+  development-inventory:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.review_development_sources }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0 mathjax@3.2.2
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p evidence/bank-inventory
+      - name: Source migration mutation fixtures
+        run: python3 tests/source-migration.test.py
+      - name: Inventory fixture regression
+        run: |
+          set -o pipefail
+          node tests/bank-inventory.test.js | tee evidence/bank-inventory/fixture.log
+      - name: Semantic certification fixtures
+        run: node tests/bank-certification.test.js
+      - name: Binary tree source reference fixtures
+        run: node tests/tree-reference-candidates.test.js
+      - name: Authored tree reference fixtures
+        run: node tests/authored-tree-references.test.js
+      - name: Tree transformation fixtures
+        run: node tests/tree-transformations.test.js
+      - name: Visual evidence regression
+        run: node tests/visual-evidence.test.js
+      - name: Install PDF raster utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: A4 raster diagnostics regression
+        run: node tests/print-evidence.test.js
+      - name: Checkout public website source
+        uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/complexity
+            computers/recursion
+            computers/queue
+            computers/LinkedList
+            computers/binaryTrees
+            computers/Classes_and_Objects
+            assets/diagram-gallery
+            icons
+      - name: Checkout original independent-reference source
+        uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6
+          path: website-reference-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/complexity
+            computers/LinkedList
+            computers/binaryTrees
+      - name: Record source revision
+        run: git -C website-source rev-parse HEAD > evidence/bank-inventory/website-commit.txt
+      - name: Verify exact tree source transition
+        run: node qa/reference-models/verify-tree-source-revision.js website-reference-source/computers/binaryTrees/Binary_Tree_Bank.html website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/tree-source-revision.json
+      - name: Compare written tree constraints against current source
+        run: python3 qa/reference-models/check-tree-source-constraints.py website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/tree-source-constraints.json
+      - name: Checkout pre-Gallery Classes and Objects source
+        uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 54ca1b6fa15d3387fc522d6e2f7604e4ab4b9897
+          path: classes-before
+          persist-credentials: false
+          sparse-checkout: computers/Classes_and_Objects
+      - name: Queue and Classes source regression
+        run: python3 qa/review-source-migration.py classes-before/computers/Classes_and_Objects/Classes_And_Objects_Questions_Bank.html website-source evidence/bank-inventory/source-migration.json
+      - name: Run all five bank inventories
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+        run: node qa/run-bank-inventory.js website-source evidence/bank-inventory
+      - name: Checkout exact historical reference manifest
+        uses: actions/checkout@v4
+        with:
+          ref: 94bbb087224f7c6f1348591b00a03f37fdedc80f
+          path: development-reference-manifest
+          persist-credentials: false
+          sparse-checkout: qa/reference-models
+      - name: Rebind only unchanged independent reference models
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/summary.json') != '' }}
+        run: node qa/reference-models/rebind-unchanged-bank-references.js website-reference-source website-source evidence/bank-inventory development-reference-manifest/qa/reference-models/banks.json evidence/bank-inventory
+      - name: Generate per-diagram semantic certification report
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/rebound-references.json') != '' }}
+        run: node qa/certify-bank-semantics.js evidence/bank-inventory evidence/bank-inventory/rebound-references.json evidence/bank-inventory/certification.json
+      - name: Compare original question tree states
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/binary-tree.json') != '' }}
+        run: node qa/reference-models/derive-tree-candidates.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-reference-candidates.json
+      - name: Compare authored question and solution trees
+        if: success() || failure()
+        run: node qa/reference-models/compare-authored-trees.js website-source/computers/binaryTrees/Binary_Tree_Bank.html evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-authored-comparison.json
+      - name: Validate question-to-solution tree transformations
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/binary-tree.json') != '' }}
+        run: node qa/reference-models/check-tree-transformations.js evidence/bank-inventory/binary-tree.json evidence/bank-inventory/tree-transformations.json
+      - name: Validate inventory baseline integrity
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/summary.json') != '' }}
+        run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/semantic-baseline.json
+      - name: Verify captured visual baseline integrity
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/summary.json') != '' }}
+        run: node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory evidence/bank-inventory/visual-baseline.json
+      - name: Capture independent desktop repeatability baseline
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/summary.json') != '' }}
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+        run: |
+          mkdir -p evidence/bank-inventory/repeat
+          git -C website-source rev-parse HEAD > evidence/bank-inventory/repeat/website-commit.txt
+          cmp evidence/bank-inventory/website-commit.txt evidence/bank-inventory/repeat/website-commit.txt
+          node qa/run-bank-inventory.js website-source evidence/bank-inventory/repeat
+      - name: Compare independent desktop inventories
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/repeat/summary.json') != '' }}
+        run: node qa/compare-bank-inventories.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-semantic.json
+      - name: Compare independently captured desktop pixels
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/repeat/summary.json') != '' }}
+        run: |
+          test -f evidence/bank-inventory/repeat/summary.json
+          node qa/compare-visual-evidence.js evidence/bank-inventory evidence/bank-inventory/repeat evidence/bank-inventory/repeat-visual.json evidence/bank-inventory/repeat-diffs
+      - name: Capture mobile diagram evidence
+        if: success() || failure()
+        env:
+          EDD_CAPTURE_VISUAL: '1'
+          EDD_VIEWPORT: mobile
+        run: |
+          test -f evidence/bank-inventory/summary.json
+          mkdir -p evidence/bank-inventory/mobile
+          git -C website-source rev-parse HEAD > evidence/bank-inventory/mobile/website-commit.txt
+          node qa/run-bank-inventory.js website-source evidence/bank-inventory/mobile
+      - name: Verify captured mobile visual integrity
+        if: ${{ !cancelled() && hashFiles('evidence/bank-inventory/mobile/summary.json') != '' }}
+        run: node qa/compare-visual-evidence.js evidence/bank-inventory/mobile evidence/bank-inventory/mobile evidence/bank-inventory/mobile/visual-baseline.json
+      - name: Capture native A4 print evidence
+        if: success() || failure()
+        run: |
+          test -f evidence/bank-inventory/website-commit.txt
+          node qa/run-print-evidence.js website-source evidence/bank-inventory/print
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: development-bank-inventory-evidence
+          path: evidence/bank-inventory/
+          if-no-files-found: error
+  classes-migration-browser:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.review_development_sources }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/Classes_and_Objects
+            assets/diagram-gallery
+            icons
+      - name: Classes and Objects mobile, desktop and native A4 evidence
+        run: node qa/run-classes-migration-evidence.js website-source evidence/classes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: classes-migration-evidence
+          path: evidence/classes/
           if-no-files-found: error

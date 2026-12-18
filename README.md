@@ -35,7 +35,7 @@ For repeatable authoring, start with the matching gallery template, retain its g
 
 ## V2.0.0-alpha.14 — opt-in Gallery compatibility release
 
-The reviewed V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This is an opt-in prerelease, not a replacement for the V1.3.0 default. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
+The opt-in V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This is an opt-in prerelease, not a replacement for the V1.3.0 default. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>
@@ -52,7 +52,11 @@ The bundle retains the legacy API and adds EducationalVisualFoundation, Educatio
 
 Verify the bundle using `node scripts/build-v2.js --check`. Generate a development copy with `node scripts/build-v2.js`; preserve approved distribution versions and publish later source changes under a new version. Existing production documents must retain their pinned versions until migration QA and release approval are complete.
 
-### V2 release verification
+### V2 readiness · December 18, 2026
+
+See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and the original dependency failures. The dependency fixes are merged in Educational-HTML-QA after targeted local tests. Hosted CI was not used for that merge. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter still loads V1.3.0. The [independent decision log](https://github.com/philiparad/Educational-Diagram-Design/blob/ef4d270cb3986da32c44eb0b9859df077b1ecbcb/qa/release/independent/decision-log.csv) covers the development copies only. No production upgrade has been authorized.
+
+### Historical V2 release verification
 
 The [Question Bank Inventory workflow](.github/workflows/bank-inventory.yml) captures independent desktop runs, mobile evidence at 390px, and native A4 question/solution PDFs. Run 47899100416 captured all 499 diagrams on desktop and mobile; independent desktop comparison found 496 exact PNGs and three changed recursion diagrams. It also captured 1,409 print pages across ten modes, with no near-blank or edge-ink warnings. The A4 size predicate has since been corrected for Chromium point rounding. Screenshot stabilization and the corrected print check require a fresh successful CI run. Recent workflow startup failures have no job logs and are not evidence of passing tests. Automated capture is not independent visual or educational approval. Keep production pins unchanged until all release gates pass.
 

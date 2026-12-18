@@ -28,5 +28,13 @@ assert.throws(()=>sourceIds(rec,'<script id="bankData">{"questions":[{"id":"r1"}
  assert.equal(closed.ignored.filter(r=>r.reason==='decorative').length,1);
  await page.locator('details').evaluate(e=>e.open=true);
  assert.equal((await cx()).records[0].hidden,false);
+ // A responsive alternative must be visibly associated with its hidden SVG.
+ await page.setContent('<article data-id="responsive"><figure class="dd-figure"><svg data-edd-style="gallery" style="display:none"></svg><div class="qmr">visible queue</div></figure></article>');
+ await page.addScriptTag({path:path.resolve(__dirname,'../qa/bank-inventory.js')});
+ const mobile=()=>page.evaluate(()=>EducationalDiagramInventory.collect(document,{cardSelector:'article[data-id]',captureMarkers:true}));
+ let m=await mobile();assert.equal(m.records.length,1);assert.equal(m.records[0].hidden,true);assert.equal(m.records[0].alternate.kind,'qmr');assert.equal(m.records[0].alternate.semanticStatus,'NEEDS_REVIEW');
+ assert.equal(await page.locator('[data-inventory-capture$="-alternate"]').count(),1);
+ await page.locator('.qmr').evaluate(e=>{e.style.display='none';e.removeAttribute('data-inventory-capture');});
+ assert.equal((await mobile()).records[0].alternate,null);
  console.log('Bank inventory fixture passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

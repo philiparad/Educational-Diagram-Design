@@ -4,13 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="edu-diagram-policy" content="v2">
 <title>תרשימים במדעי המחשב</title>
 <script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v1.3.0/educational-diagrams.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font:18px/1.6 Arial,sans-serif;color:#173b56;background:white}header{background:#244d87;color:white;padding:1rem}main{max-width:960px;margin:auto;padding:1rem}section{border:2px solid #b8cddd;border-radius:8px;padding:1rem;margin:1rem 0}code,pre{direction:ltr;unicode-bidi:isolate}edu-diagram{display:block;max-width:100%}@page{size:A4;margin:15mm}@media print{section{break-inside:avoid}main{padding:0}}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.55 Arial,sans-serif;color:#173b56;background:white}
+header{background:#244d87;color:white;padding:1rem}
+h1,h2,p{margin:.35em 0}h1{font-size:1.55em}h2{font-size:1.22em}
+main{max-width:780px;margin:auto;padding:0 1rem}
+section{border:2px solid #b8cddd;border-radius:12px;padding:1rem;margin:1rem 0;min-width:0}
+code,bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font:bold 1.05em monospace}
+.trace{white-space:normal}.trace span{white-space:nowrap}
+edu-diagram{display:block;max-width:100%;width:420px;margin:auto}
+.ask{background:#fff0e6;padding:.55rem;border-radius:6px}
+details{background:#eef6ff;margin-top:.5rem;padding:.45rem .75rem}
+summary{cursor:pointer;color:#164675;font-weight:bold}
+summary:focus-visible{outline:3px solid #244d87}
+@media(max-width:480px){main{padding:0 .45rem}section{padding:.55rem}}
+@page{size:A4;margin:15mm}
+@media print{
+ body{font-size:12pt}header{background:white;color:#173b56;padding:0}
+ main{padding:0}section{break-inside:avoid;margin:3mm 0;padding:3mm}
+ edu-diagram{width:112mm}details{display:none!important}
+}
 </style>
 </head>
-<body><header><h1>תרשימים במדעי המחשב</h1></header>
-<main><section><h2>תור</h2><p>ראש התור משמאל.</p><edu-diagram type="queue" data="4,8,2" title="תור" rtl></edu-diagram></section><section><h2>מערך</h2><edu-diagram type="array" data="7,3,9,2" title="מערך" rtl></edu-diagram></section></main>
-<!-- V1.3.0 approved pin. For offline use copy this exact bundle locally. Do not upgrade until approval. For unsupported diagrams/charts use a verified alternative with documented rationale. Verify source data, mobile and A4 before publishing. -->
+<body>
+<header><h1>תרשימים במדעי המחשב</h1></header>
+<main>
+<section>
+  <h2>תור · מי יוצא ראשון?</h2>
+  <p>ראש התור משמאל. סדר הערכים מהראש לסוף הוא <bdi dir="ltr">4, 8, 2</bdi>.</p>
+  <edu-diagram fit="contain" type="queue" data="4,8,2" title="התור ההתחלתי" rtl></edu-diagram>
+  <p class="ask">נתון <code dir="ltr">x = 4</code>. מוציאים איבר אחד ומכניסים את <code dir="ltr">x</code> לסוף התור. מה סדר הערכים כעת?</p>
+  <details><summary>רמז</summary><p>עקבו תחילה אחר האיברים שנותרו בתור אחרי ההוצאה.</p></details>
+  <details><summary>בדיקת פתרון</summary><p>מוציאים את <bdi dir="ltr">4</bdi> מהראש. אחרי ההכנסה מתקבל <bdi dir="ltr">8, 2, 4</bdi>.</p></details>
+</section>
+<section>
+  <h2>מערך · מעקב רקורסיבי</h2>
+  <p>ערכי המערך לפי סדר האינדקסים הם <bdi dir="ltr">7, 3, 9, 2</bdi>.</p>
+  <edu-diagram fit="contain" type="array" data="7,3,9,2" title="מערך הקלט" rtl></edu-diagram>
+  <p>הפעולה <code dir="ltr">Sum(i, s)</code> מחזירה את <code dir="ltr">s</code> כאשר <code dir="ltr">i == 4</code>. אחרת היא מחזירה את תוצאת הקריאה <code dir="ltr">Sum(i + 1, s + a[i])</code>.</p>
+  <p class="ask">רשמו את זוגות הפרמטרים החל מהקריאה <code dir="ltr">Sum(0, 0)</code>. מה יוחזר?</p>
+  <details><summary>בדיקת פתרון</summary><p>זוגות הפרמטרים לפי סדר הקריאות הם
+    <bdi dir="ltr" class="trace"><span>(0, 0)</span>, <span>(1, 7)</span>, <span>(2, 10)</span>, <span>(3, 19)</span>, <span>(4, 21)</span></bdi>.
+    הערך המוחזר הוא <bdi dir="ltr">21</bdi>.</p></details>
+</section>
+</main>
+<!-- Keep the approved V1.3.0 pin. For offline use copy that exact bundle locally.
+See ../docs/Educational_Diagram_Design_Guidelines.md for unsupported models and review requirements. -->
+<script>
+// This is specific to the two short V1.3.0 examples. Recheck geometry for other data.
+document.addEventListener('edu-diagram-ready', event => {
+  const host = event.target;
+  if (!host.matches('edu-diagram[type="queue"][data="4,8,2"], edu-diagram[type="array"][data="7,3,9,2"]')) return;
+  for (const label of host.shadowRoot.querySelectorAll('svg text')) {
+    const index = label.hasAttribute('letter-spacing');
+    const end = ['Head', 'Tail'].includes(label.textContent);
+    label.setAttribute('font-size', end ? '40' : index ? '46' : '50');
+    label.setAttribute('y', end ? '195' : index ? '55' : '125');
+  }
+});
+</script>
 </body></html>

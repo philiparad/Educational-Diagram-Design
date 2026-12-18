@@ -3,7 +3,7 @@
 // Never read diagram_design, SVG, or extracted semantic values to generate the expected tree.
 const fs=require('node:fs');
 const {digest,baseline,compareModels}=require('../semantic-compare');
-const SOURCE='667df545da91fe63dc7e9a7471cd58ba8953356bbe8b0edc3a24a72c24f7944b';
+const SOURCE='efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0';
 function treeModel(initial){
  const nodes=[],edges=[],ordered=[];
  function walk(t,id,parent,side){
@@ -35,9 +35,9 @@ function derive(html,report){
   }
   const model=treeModel(q.initial_state);
   const comparison=d.semanticStatus==='EXTRACTED'?compareModels(model,d.semanticModel):{status:'UNAVAILABLE'};
-  records.push({key,sourceSha256:SOURCE,markupSha256:d.markupSha256,model,provenance:'Original question initial_state; pinned website revision c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6. Not derived from SVG or diagram_design.',comparison,educationalStatus:'NEEDS_REVIEW'});
+  records.push({key,sourceSha256:SOURCE,markupSha256:d.markupSha256,model,provenance:'Original question initial_state; pinned website revision 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5 (question data unchanged from c1c1ae4ba0dda60b4e96168fc53e4d8e85a1ebf6). Not derived from SVG or diagram_design.',comparison,educationalStatus:'NEEDS_REVIEW'});
  }
  return {schemaVersion:1,scope:'Source question initial-state consistency only',releaseStatus:'BLOCKED',summary:{candidates:records.length,matches:records.filter(r=>r.comparison.status==='MODEL_MATCH').length,excluded:excluded.length},records,excluded};
 }
 module.exports={treeModel,derive};
-if(require.main===module){const [html,inventory,out]=process.argv.slice(2);if(!html||!inventory||!out)throw Error('Specify source HTML, inventory JSON and output JSON');const result=derive(fs.readFileSync(html,'utf8'),JSON.parse(fs.readFileSync(inventory,'utf8')));fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n');console.log(result.summary);if(result.summary.candidates!==59||result.summary.excluded!==47||result.summary.matches!==result.summary.candidates)process.exitCode=1;}
+if(require.main===module){const [html,inventory,out]=process.argv.slice(2);if(!html||!inventory||!out)throw Error('Specify source HTML, inventory JSON and output JSON');const result=derive(fs.readFileSync(html,'utf8'),JSON.parse(fs.readFileSync(inventory,'utf8')));fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n');console.log(result.summary);if(result.summary.candidates!==59||result.summary.excluded!==55||result.summary.matches!==result.summary.candidates)process.exitCode=1;}

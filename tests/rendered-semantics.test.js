@@ -212,6 +212,14 @@ const {compareModels}=require('../qa/semantic-compare.js');
   await mountLegacy(legacyMarkup);await page.locator(selector).evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
   assert.ok((await extractLegacy({values:['4','7']})).errors.some(e=>e.code===code));
  }
+ // Long labels use the source-dependent padded layout, never a relaxed
+ // geometry rule. Both content and edges must match exact expanded geometry.
+ const wide='<figure class="ll-visual"><svg data-edd-style="gallery" viewBox="0 0 352 88" aria-label="Zurich → Rome → null"><text x="12" y="16">head</text><path d="M30 20 V32 l-4 -5 m4 5 l4 -5"/><rect x="8" y="35" width="94" height="40"/><path d="M79 35 V75"/><text x="43" y="59">Zurich</text><circle cx="91" cy="55" r="2.5"/><path d="M94 55 H130 l-6 -4 m6 4 l-6 4"/><rect x="132" y="35" width="94" height="40"/><path d="M203 35 V75"/><text x="167" y="59">Rome</text><circle cx="215" cy="55" r="2.5"/><path d="M218 55 H254 l-6 -4 m6 4 l-6 4"/><text x="256" y="59">null</text></svg></figure>';
+ await mountLegacy(wide);assert.equal((await extractLegacy({values:['Zurich','Rome']})).status,'EXTRACTED');
+ for(const [selector,attr,value,code] of [['rect[x="8"]','width','74','CHAIN_NODE'],['path[d^="M94"]','d','M94 55 H120','CHAIN_POINTER'],['text[x="43"]','textContent','Paris','CHAIN_NODE']]){
+  await mountLegacy(wide);await page.locator(selector).evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
+  const bad=await extractLegacy({values:['Zurich','Rome']});assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code));
+ }
  await mountLegacy(sharedMarkup);legacy=await extractLegacy({shared:true});
  assert.equal(legacy.status,'EXTRACTED',JSON.stringify(legacy.errors));
  assert.equal(compareModels({schema:1,kind:'linked-graph',nodes:['A','B','C'].map(id=>({id,value:id,label:'illustrative identity'})),edges:[{from:'A',to:'C',role:'next'},{from:'B',to:'C',role:'next'}],references:{a:'A',b:'B'}},legacy.model).status,'MODEL_MATCH');
