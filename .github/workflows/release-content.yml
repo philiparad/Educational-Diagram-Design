@@ -38,3 +38,35 @@ jobs:
             output/*.json
             output/*.png
           if-no-files-found: error
+  classes-cards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/Classes_and_Objects
+            assets/diagram-gallery
+            icons
+      - name: Load previous Classes coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17197509926/zip" > classes.zip
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0
+          .venv/bin/playwright install --with-deps chromium
+          .venv/bin/python qa/release/cards.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: missing-classes-cards
+          path: cards/
+          if-no-files-found: error
