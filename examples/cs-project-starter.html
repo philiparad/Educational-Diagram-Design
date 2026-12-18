@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="edu-diagram-policy" content="v2">
 <title>תרשימים במדעי המחשב</title>
 <script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v1.3.0/educational-diagrams.js"></script>
 <style>
@@ -35,7 +36,7 @@ summary:focus-visible{outline:3px solid #244d87}
 <section>
   <h2>תור · מי יוצא ראשון?</h2>
   <p>ראש התור משמאל. סדר הערכים מהראש לסוף הוא <bdi dir="ltr">4, 8, 2</bdi>.</p>
-  <edu-diagram type="queue" data="4,8,2" title="התור ההתחלתי" rtl></edu-diagram>
+  <edu-diagram fit="contain" type="queue" data="4,8,2" title="התור ההתחלתי" rtl></edu-diagram>
   <p class="ask">נתון <code dir="ltr">x = 4</code>. מוציאים איבר אחד ומכניסים את <code dir="ltr">x</code> לסוף התור. מה סדר הערכים כעת?</p>
   <details><summary>רמז</summary><p>עקבו תחילה אחר האיברים שנותרו בתור אחרי ההוצאה.</p></details>
   <details><summary>בדיקת פתרון</summary><p>מוציאים את <bdi dir="ltr">4</bdi> מהראש. אחרי ההכנסה מתקבל <bdi dir="ltr">8, 2, 4</bdi>.</p></details>
@@ -43,7 +44,7 @@ summary:focus-visible{outline:3px solid #244d87}
 <section>
   <h2>מערך · מעקב רקורסיבי</h2>
   <p>ערכי המערך לפי סדר האינדקסים הם <bdi dir="ltr">7, 3, 9, 2</bdi>.</p>
-  <edu-diagram type="array" data="7,3,9,2" title="מערך הקלט" rtl></edu-diagram>
+  <edu-diagram fit="contain" type="array" data="7,3,9,2" title="מערך הקלט" rtl></edu-diagram>
   <p>הפעולה <code dir="ltr">Sum(i, s)</code> מחזירה את <code dir="ltr">s</code> כאשר <code dir="ltr">i == 4</code>. אחרת היא מחזירה את תוצאת הקריאה <code dir="ltr">Sum(i + 1, s + a[i])</code>.</p>
   <p class="ask">רשמו את זוגות הפרמטרים החל מהקריאה <code dir="ltr">Sum(0, 0)</code>. מה יוחזר?</p>
   <details><summary>בדיקת פתרון</summary><p>זוגות הפרמטרים לפי סדר הקריאות הם

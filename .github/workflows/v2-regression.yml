@@ -119,6 +119,19 @@ jobs:
           fetch 17222384364 recheck deb4eb18b65b93cc87c967b84db237b12c99482d86bb21b73bdeb8e3b5b0fe2c
           unzip -q recheck.zip -d recheck
           python3 qa/release/repairs/verify.py website-source/computers recheck
+          fetch 17211040314 cards 3da600c11a00d43597af198dcea93777d8b97f467556f82fae7f796baf04354b
+          unzip -q cards.zip -d cards
+          python3 - <<'PYCODE'
+          import hashlib,json,pathlib
+          cards=json.load(open('cards/cards.json'))
+          assert cards['site']=='1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5'
+          assert not cards['errors'] and len(cards['rows'])==222
+          sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          assert sha(pathlib.Path('website-source/computers/Classes_and_Objects/Classes_And_Objects_Questions_Bank.html'))==cards['source']
+          assert len({r['file'] for r in cards['rows']})==222
+          assert all(sha(pathlib.Path('cards')/r['file'])==r['sha256'] for r in cards['rows'])
+          print('222 existing card captures verified')
+          PYCODE
           fetch 17210567545 prior 0c76a4241810c5cad7f032e97c6ddc71fd7c2f3dea3a1714fc2722b0a3fe733d
           unzip -q prior.zip cases.json -d prior
           fetch 17200147213 inventory e9b7e3237a888596d27173b6107d4d2940065a7abd7604d775d669c0fb5a4776
@@ -130,11 +143,15 @@ jobs:
           node qa/compare-bank-inventories.js inventory inventory/repeat evidence/repeat.json
           node qa/compare-visual-evidence.js inventory inventory/repeat evidence/pixels.json
           node qa/compare-visual-evidence.js inventory/mobile inventory/mobile evidence/mobile.json
+      - name: Build four isolated previews
+        if: success() || failure()
+        run: python3 qa/build-bank-preview.py website-source bank-preview
       - name: Closed Classes cards and Queue state transitions
         if: success() || failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          export EDD_PREVIEW_ROOT=bank-preview
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17197509926/zip" > classes.zip
           .venv/bin/python qa/focus-run/closed_cards.py website-source/computers/Classes_and_Objects/Classes_And_Objects_Questions_Bank.html classes.zip evidence/closed.json
           PYTHONPATH=qa/release .venv/bin/python qa/focus-run/queue_screen.py website-source/computers/queue/Queue_Questions_Bank.html evidence/queue.json
@@ -142,10 +159,11 @@ jobs:
       - name: Full development previews and native A4
         if: success() || failure()
         run: |
-          python3 qa/build-bank-preview.py website-source bank-preview
           node qa/test-bank-preview.js bank-preview evidence/preview
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: regression-v2
-          path: evidence/
+          path: |
+            evidence/
+            !evidence/*.html

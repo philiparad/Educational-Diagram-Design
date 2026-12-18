@@ -20,6 +20,9 @@ with sync_playwright() as pw:
         for i,values in enumerate([[4,8,2],[7,3,9,2]]):
             d=p.locator('edu-diagram').nth(i)
             assert d.get_attribute('data')==','.join(map(str,values))
+            assert d.get_attribute('data-ready')=='true'
+            assert d.locator('.viewport').evaluate('v=>v.scrollWidth<=v.clientWidth+1')
+            assert d.locator('svg').get_attribute('data-edd-style')=='gallery'
             labels=d.locator('svg text').all_text_contents()
             assert all(str(v) in labels for v in values) and (i or 'Head' in labels)
         assert p.locator('details[open],details p:visible').count()==0
