@@ -1,5 +1,7 @@
 # Additional evidence for the pinned bank inventory
 
+For the 13 scoped tree decisions, updated development cards and remaining review requirements see [FOCUS.md](FOCUS.md). The commands below reproduce historical data only.
+
 Run from the repository root with the immutable archive from run 50230793209 and the unmodified website checkout at 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5.
 
 ```sh
