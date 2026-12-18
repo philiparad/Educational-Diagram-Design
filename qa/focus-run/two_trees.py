@@ -9,6 +9,7 @@ ids=['bt-bagrut-2013-amir','bt-shoham-order-debug']
 bank=json.loads(re.search(r'<script[^>]*id="bankData"[^>]*>(.*?)</script>',src.read_text(),re.S)[1])
 items={q['id']:q for q in bank['questions'] if q['id'] in ids}
 checks=[]
+pages={}
 errors=[]
 def verify(card,q):
     text=card.locator(".bank-prompt-group p,.bank-prompt-group li").all_text_contents()
@@ -60,13 +61,18 @@ with sync_playwright() as pw:
                         for sheet in doc:
                             assert abs(sheet.rect.width-595)<3 and abs(sheet.rect.height-842)<3 and sheet.get_text().strip()
                         print(k,mode,'A4 pages',len(doc),flush=True)
+                        if mode=='q':
+                            assert k in doc[0].get_text(), 'Title-only first page'
+                            diagram,=[sheet.number+1 for sheet in doc if len(sheet.get_drawings())>0 and
+                                      any(t.strip() in ('העץ הראשון','העץ הנתון') for t in sheet.get_text().splitlines())]
+                            pages[k]=(len(doc),diagram)
             page.close()
     browser.close()
 assert not errors and len(checks)==6
 with (out/'decision-log.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.writer(f)
     writer.writerow('id question_from question_to solution diagram_in diagram_page desktop_1366 mobile_390 A4 reviewer date notes'.split())
-    for k in ids:writer.writerow([k+'-D1','','','','question','']+['']*6)
+    for k in ids:writer.writerow([k+'-D1',1,pages[k][0],1,'question',pages[k][1]]+['']*6)
 links=[]
 for k in ids:
     files=sorted(out.glob(k+'-*'))
