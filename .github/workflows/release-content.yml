@@ -27,6 +27,18 @@ jobs:
           .venv/bin/pip install PyMuPDF==1.26.6 playwright==1.51.0
           .venv/bin/python qa/release/check.py inventory.zip output
           .venv/bin/python qa/release/test_binding.py inventory.zip
+      - uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: computers/queue
+      - name: Compare outstanding models and exercise corrupted SVG fixtures
+        run: |
+          python3 qa/release/supplement.py inventory.zip output website-source/computers/queue/Queue_Questions_Bank.html
+          python3 qa/release/test_extract.py inventory.zip
+          node qa/release/compare.js output
       - run: |
           .venv/bin/playwright install --with-deps chromium
           .venv/bin/python qa/release/browser.py output
@@ -45,6 +57,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/checkout@v4
         with:
           repository: philiparad/philiparad.github.io
@@ -55,11 +68,33 @@ jobs:
             computers/Classes_and_Objects
             assets/diagram-gallery
             icons
+      - name: Reuse matching full-card evidence if available
+        id: prior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet a8134ee6b01ba9dec120f72c0568cff7696cf875 HEAD -- qa/release/cards.py qa/release/check.py &&
+             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17211040314/zip" > prior.zip &&
+             echo "3da600c11a00d43597af198dcea93777d8b97f467556f82fae7f796baf04354b  prior.zip" | sha256sum -c -; then
+            unzip -q prior.zip -d cards
+            python3 - <<'PYCODE'
+          import json, hashlib, pathlib
+          rows=json.load(open("cards/cards.json"))
+          assert rows["site"]=="1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5"
+          assert not rows["errors"] and len(rows["rows"])==222
+          assert hashlib.sha256(pathlib.Path("website-source/computers/Classes_and_Objects/Classes_And_Objects_Questions_Bank.html").read_bytes()).hexdigest()==rows["source"]
+          for r in rows["rows"]:
+              assert hashlib.sha256((pathlib.Path("cards")/r["file"]).read_bytes()).hexdigest()==r["sha256"]
+          PYCODE
+            echo "reused=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Load previous Classes coverage
+        if: steps.prior.outputs.reused != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17197509926/zip" > classes.zip
-      - run: |
+      - if: steps.prior.outputs.reused != 'true'
+        run: |
           python3 -m venv .venv
           .venv/bin/pip install playwright==1.51.0
           .venv/bin/playwright install --with-deps chromium
