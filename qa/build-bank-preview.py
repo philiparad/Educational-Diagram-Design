@@ -1,0 +1,63 @@
+"""Stage the three affected banks in a fresh directory, never inside the site."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+import sys
+
+queue = runpy.run_path(str(Path(__file__).with_name('queue-preview.py')))
+banks = {
+    'binaryTrees/Binary_Tree_Bank.html': 'efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0',
+    'recursion/Recursion_Bank.html': '0c1b4a274bcfec7f64f50c875279a6c4de38591fef924b2354f3e154347dd3e8',
+    'queue/Queue_Questions_Bank.html': 'ef0a946fec5ac5aa311b2771d78cdb8a0ed6a619ab8034369cdb944b6c950fae',
+}
+
+# Keep the preceding task (including the last list item) with the citation.
+citation = """
+#printHost .printQuestion > p.small:last-child {
+    break-before: avoid-page;
+    break-inside: avoid-page;
+}
+#printHost .printQuestion > :has(+ p.small:last-child) {
+    break-after: avoid-page;
+    widows: 3;
+}
+#printHost .printQuestion > :has(+ p.small:last-child) > :last-child {
+    break-after: avoid-page;
+    break-inside: avoid-page;
+}
+"""
+# Keep complete branches with the closing braces of Main without truncating code.
+solution = """
+body.print-solutions #Q-0095 pre.code-block,
+body.print-solutions #Q-0095 pre.code-block code {
+    widows: 10;
+    orphans: 5;
+}
+"""
+
+
+def build(site, output):
+    if output == site or site in output.parents:
+        raise ValueError('Development output must be outside the website')
+    output.mkdir(parents=True, exist_ok=False)
+    hashes = {}
+    for name, pin in banks.items():
+        path = Path('computers') / name
+        raw = (site / path).read_bytes()
+        if sha256(raw).hexdigest() != pin:
+            raise ValueError('Unexpected source ' + name)
+        text = raw.decode()
+        is_queue = name.startswith('queue/')
+        if is_queue:
+            text = queue['preview'](text)
+        style = '<style media="print">' + (solution if is_queue else citation) + '</style>'
+        result = queue['replace'](text, '</head>', style + '</head>', 1).encode()
+        (output / path).parent.mkdir(parents=True)
+        (output / path).write_bytes(result)
+        hashes[name] = dict(input=pin, preview=sha256(result).hexdigest())
+    (output / 'manifest.json').write_text(json.dumps(hashes, indent=2))
+
+
+if __name__ == '__main__':
+    build(*[Path(x).resolve() for x in sys.argv[1:]])

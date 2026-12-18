@@ -3,6 +3,9 @@ on:
   push:
     branches: [v2-visual-system]
     paths:
+      - 'qa/build-bank-preview.py'
+      - 'qa/queue-preview.py'
+      - 'qa/test-bank-preview.js'
       - 'qa/bank-inventory.js'
       - 'qa/certify-bank-semantics.js'
       - 'tests/bank-certification.test.js'
@@ -165,6 +168,11 @@ jobs:
         run: |
           test -f evidence/bank-inventory/website-commit.txt
           node qa/run-print-evidence.js website-source evidence/bank-inventory/print
+      - name: Check isolated Queue and A4 development previews
+        if: success() || failure()
+        run: |
+          python3 qa/build-bank-preview.py website-source bank-preview
+          node qa/test-bank-preview.js bank-preview evidence/bank-inventory/preview
       - uses: actions/upload-artifact@v4
         if: always()
         with:
