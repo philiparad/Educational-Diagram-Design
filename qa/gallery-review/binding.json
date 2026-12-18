@@ -1,0 +1,16 @@
+{
+  "base": "b826407bede42f02f7fb11882c7753f847d344ea",
+  "external": "b12172be4a6a0e808782b5979a1df341bee6fd99",
+  "dependencyArchive": "5a0e8f0d016af1e4aaf32bc5a0d39cb367ad616ae279d43b99541155ddb21bc8",
+  "evidence": "77576a0aff0f81795dae4d012c78ff0ca1f861017bff2d9546929d3481f54d42",
+  "changes": {
+    "examples/v2-gallery/index.html": {
+      "before": "b94b97e5319e33163ddfbbb2b77bdde16601ee438b888c773038908bfff011a7",
+      "after": "721c10ed47bbed39099a7f9c28940b26a1550494d72eab2e95c301f2b103b76f"
+    },
+    ".github/workflows/release-content.yml": {
+      "before": "db2c4e4d6e626518eccba2ee01805a22a586e78c1e0666973668201a1eb55eda",
+      "after": "aba730fcf400daaad499dc8b54aae2729769374735e1e27ff92012f046e7f1da"
+    }
+  }
+}

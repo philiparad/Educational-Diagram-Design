@@ -17,12 +17,13 @@ jobs:
           fetch-depth: 0
       - name: Reject changes outside the evidence checker since the captured revision
         run: |
-          git diff --exit-code --stat 8ca967bd8a981865a4252527310d19a92f4389a6 HEAD -- . ':(exclude)qa/release/**' ':(exclude).github/workflows/release-content.yml' ':(exclude).github/workflows/focused-review.yml' ':(exclude)qa/focus-run/**' ':(exclude)qa/queue-preview.py' ':(exclude)qa/build-bank-preview.py' ':(exclude)README.md' ':(exclude)docs/Educational_Diagram_Design_Guidelines.md' ':(exclude)docs/design-guidelines.md' ':(exclude)docs/qa-integration.md' ':(exclude).github/workflows/v2-regression.yml' ':(exclude)tests/cs-starter.py' ':(exclude)examples/cs-project-starter.html'
+          git diff --exit-code --stat 8ca967bd8a981865a4252527310d19a92f4389a6 HEAD -- . ':(exclude)qa/release/**' ':(exclude).github/workflows/release-content.yml' ':(exclude).github/workflows/focused-review.yml' ':(exclude)qa/focus-run/**' ':(exclude)qa/queue-preview.py' ':(exclude)qa/build-bank-preview.py' ':(exclude)README.md' ':(exclude)docs/Educational_Diagram_Design_Guidelines.md' ':(exclude)docs/design-guidelines.md' ':(exclude)docs/qa-integration.md' ':(exclude).github/workflows/v2-regression.yml' ':(exclude)tests/cs-starter.py' ':(exclude)examples/cs-project-starter.html' ':(exclude)qa/gallery-review/**' ':(exclude)examples/v2-gallery/index.html'
           # Keep both preview builders and the standalone CS example pinned. Docs and tests are outside the bank evidence scope.
           sha256sum -c - <<'PINS'
           2c21d91a111cb9c9cdc1ff238d24efd9fcc9d91d4600008cc8497f84a21f6c3f  qa/queue-preview.py
           ff1b593920e34abd2924c6c93fa2aa3a09e76a518b5b5c47d8ba7635d3505318  qa/build-bank-preview.py
           7a979c69cdd7749b097a0ef4eabbaddd402f710ccbda8004c66527e37df46cb1  examples/cs-project-starter.html
+          721c10ed47bbed39099a7f9c28940b26a1550494d72eab2e95c301f2b103b76f  examples/v2-gallery/index.html
           PINS
       - name: Reuse immutable inventory
         env:

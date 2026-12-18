@@ -22,7 +22,19 @@ def verify(archive, browser):
         assert coverage['verified']==coverage['supported']==16 and pages['pageCount']==12
         assert sha256(z.read('v2-gallery-a4.pdf')).hexdigest()==pages['pdfSha256']
     assert digest(archive)==manifest['sha256']
+    # Keep both old archives immutable. Check the separately reviewed gallery
+    # delta against its own evidence, without crediting it to the old PDF.
+    delta=here.parent/'gallery-review'
+    later=json.loads((delta/'binding.json').read_text())
+    assert set(later['changes'])=={'examples/v2-gallery/index.html','.github/workflows/release-content.yml'}
+    assert digest(delta/'evidence.json')==later['evidence']
+    proof=json.loads((delta/'evidence.json').read_text())
+    assert proof['gallerySHA256']==later['changes']['examples/v2-gallery/index.html']['after']
+    assert len(proof['exports'])==26 and len(proof['printPixelHashes'])==proof['pages']==12
     for rel,want in manifest['inputs'].items():
+        if rel in later['changes']:
+            assert later['changes'][rel]['before']==want
+            want=later['changes'][rel]['after']
         assert digest(here.parents[1]/rel)==want,rel
     decisions=here/'independent/decision-log.csv'
     review=runpy.run_path(str(decisions.with_name('verify.py')))['check'](decisions)
