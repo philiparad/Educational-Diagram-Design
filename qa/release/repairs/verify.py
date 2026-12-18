@@ -32,6 +32,7 @@ def verify(site,out):
     for bank,name in names.items():
         raw=(site/name).read_bytes()
         preview=builder['render'](name,raw,focused=True)
+        assert preview==builder['render'](name,raw)
         assert hashlib.sha256(preview).hexdigest()==report['previews'][bank]
         if bank=='binary-tree':
             bt=data(preview.decode())
@@ -58,7 +59,11 @@ def verify(site,out):
                 assert reconstruct(t['rows'])==bt['diagram_design']['questions'][k][0]['model']
                 answer=next(q['expected'] for q in bt['questions'] if q['id']==k)
                 assert ' '.join(row[1] for row in t['rows'])!=answer
-        assert list(folder.glob(k+'-*.pdf'))
+        modes={'s','b'} if r['bank']=='classes-objects' else {'q','s'} if k=='bt-shoham-order-debug' else {'s'} if r['bank']=='recursion' else {'q'}
+        assert set(folder.glob(k+'-*.pdf'))=={folder/f'{k}-{mode}.pdf' for mode in modes}
+        assert all(tests[k,1366][mode]>0 for mode in modes)
+        if k=='bt-doc-cross-branch':
+            assert tests[k,1366]['q']==1, 'Wrap must include sources on the same page'
     print('31 records, 93 screens, 30 adjacency tables. PASS')
 if __name__=='__main__':
     verify(Path(sys.argv[1]),Path(sys.argv[2]))
