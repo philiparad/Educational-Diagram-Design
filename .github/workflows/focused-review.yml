@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: |
             computers/Classes_and_Objects
             computers/queue
+            computers/binaryTrees
       - name: Load card IDs and browser
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,6 +38,9 @@ jobs:
       - name: Queue disclosures
         if: always()
         run: PYTHONPATH=qa/release .venv/bin/python qa/focus-run/queue_screen.py website-source/computers/queue/Queue_Questions_Bank.html out/queue.json
+      - name: Wrap edges and mobile table
+        if: always()
+        run: PYTHONPATH=qa/release .venv/bin/python qa/focus-run/wrap_screen.py website-source/computers/binaryTrees/Binary_Tree_Bank.html out/wrap.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
