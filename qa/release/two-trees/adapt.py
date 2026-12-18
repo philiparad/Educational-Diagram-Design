@@ -51,4 +51,14 @@ def apply(html):
         assert ' '.join([setup,*tasks])==statement
         html=replace(html,'"statement": '+encode(items[k]['statement']),'"statement": '+encode(statement))
         html=replace(html,encode(k)+':'+encode(before),encode(k)+':'+encode(after))
-    return html
+    # On a sheet headed by the bank title Chromium otherwise moves the
+    # whole oversized first card to a new page and leaves the title alone.
+    style = """<style media="print">
+#printHost article.printQuestion:first-of-type:has(figure[data-diagram-id="bt-shoham-order-debug-D1"]) {
+    break-inside: auto;
+}
+#printHost article.printQuestion:has(figure[data-diagram-id="bt-shoham-order-debug-D1"]) .bank-prompt-group {
+    break-inside: avoid-page;
+}
+</style>"""
+    return replace(html,'</head>',style+'</head>')
