@@ -70,7 +70,7 @@ def build(site, output):
         text = raw.decode()
         is_queue = name.startswith('queue/')
         if is_queue:
-            text = focus['queue_cards'](queue['preview'](text))
+            text = queue['preview'](text)
         elif name.startswith('binaryTrees/'):
             text = focus['wrap_tree'](text)
         elif name.startswith('recursion/'):

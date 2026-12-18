@@ -35,7 +35,7 @@ def baseline(source):
     result = result[:start] + figure + result[end:]
     return result
 
-def preview(source):
+def historical_preview(source):
     result = baseline(source)
     refs = json.loads((root / 'reference-models/queue-source-rows.json').read_text())
     # Check all 88 diagrams again with unchanged FIFO values and new initial ownership.
@@ -46,6 +46,11 @@ def preview(source):
     if any(r['status'] not in ('ROW_MATCH', 'LINK_MATCH') for r in report['records']):
         raise ValueError(report['counts'])
     return result
+
+
+def preview(source):
+    focus = runpy.run_path(str(root / 'release' / 'focus.py'))
+    return focus['queue_cards'](historical_preview(source))
 
 
 if __name__ == '__main__':

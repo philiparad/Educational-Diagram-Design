@@ -1,0 +1,83 @@
+{
+  "records": [
+    {
+      "id": "bt-bagrut-2025-leftk-D1",
+      "kind": "construction",
+      "status": "PASS_CONSTRAINTS_AND_EXAMPLE",
+      "scope": "Eight nodes, at most four levels and one left edge per path"
+    },
+    {
+      "id": "bt-bagrut-2013-amir-D1",
+      "kind": "trace",
+      "status": "SOURCE_REQUIRED",
+      "scope": "Leaf outputs for x=10 from worked trace"
+    },
+    {
+      "id": "bt-updateleaveswithparentvalue-D1",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Two original leaves, both parents have value 10"
+    },
+    {
+      "id": "bt-addleftchildtoleaves-D1",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Both leaves receive a new left child of value 10"
+    },
+    {
+      "id": "bt-addleftchildtoleaves-D2",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Both leaves receive a new left child of value 10"
+    },
+    {
+      "id": "bt-addsiblingtosinglechild-D1",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Example adds left 4 next to right 5"
+    },
+    {
+      "id": "bt-addsiblingtosinglechild-D2",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Example adds left 4 next to right 5"
+    },
+    {
+      "id": "bt-mirrorinplace-D1",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Pairwise mirror relation checked separately, no unique input in question"
+    },
+    {
+      "id": "bt-mirrorinplace-D2",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Pairwise mirror relation checked separately, no unique input in question"
+    },
+    {
+      "id": "bt-shoham-order-debug-D1",
+      "kind": "trace",
+      "status": "SOURCE_REQUIRED",
+      "scope": "Right leaf 7 is checked before leftmost 7 under 1"
+    },
+    {
+      "id": "bt-deletesinglechildnodes-D1",
+      "kind": "implementation",
+      "status": "PASS_OPERATION",
+      "scope": "Repeated single-child deletion leaves only 3"
+    },
+    {
+      "id": "bt-extract-expr-legal-D1",
+      "kind": "implementation",
+      "status": "PASS_COUNTEREXAMPLE",
+      "scope": "Counterexample with legal operands but division by zero"
+    },
+    {
+      "id": "bt-doc-cross-branch-D1",
+      "kind": "trace",
+      "status": "PASS_CORRECTED_PREVIEW",
+      "scope": "Only the two exterior paths tested by Wrap"
+    }
+  ],
+  "independentReview": "BLOCKED"
+}

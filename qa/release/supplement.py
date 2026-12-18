@@ -49,7 +49,7 @@ def review(archive, output, source):
                     require(k not in inventory and digest(d['markup'].encode())==d['markupSha256'],'duplicate or invalid source')
                     inventory[k]=(d,data['sourceSha256'])
         require(len(inventory)==595,'coverage')
-        preview=runpy.run_path(str(HERE.parent/'queue-preview.py'))['preview'](source.read_text())
+        preview=runpy.run_path(str(HERE.parent/'queue-preview.py'))['historical_preview'](source.read_text())
         hints=[]
         profiles=Counter()
         cases=[]

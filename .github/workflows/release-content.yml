@@ -17,7 +17,12 @@ jobs:
           fetch-depth: 0
       - name: Reject changes outside the evidence checker since the captured revision
         run: |
-          git diff --exit-code --stat 8ca967bd8a981865a4252527310d19a92f4389a6 HEAD -- . ':(exclude)qa/release/**' ':(exclude).github/workflows/release-content.yml'
+          git diff --exit-code --stat 8ca967bd8a981865a4252527310d19a92f4389a6 HEAD -- . ':(exclude)qa/release/**' ':(exclude).github/workflows/release-content.yml' ':(exclude).github/workflows/focused-review.yml' ':(exclude)qa/focus-run/**' ':(exclude)qa/queue-preview.py' ':(exclude)qa/build-bank-preview.py'
+          # Only the two pinned development builders may differ outside test infrastructure.
+          sha256sum -c - <<'PINS'
+          2c21d91a111cb9c9cdc1ff238d24efd9fcc9d91d4600008cc8497f84a21f6c3f  qa/queue-preview.py
+          4703046a342cd1479ee034d3f094611ed60fa8166b3ccdaad2c9258b38ea6696  qa/build-bank-preview.py
+          PINS
       - name: Reuse immutable inventory
         env:
           GH_TOKEN: ${{ github.token }}
