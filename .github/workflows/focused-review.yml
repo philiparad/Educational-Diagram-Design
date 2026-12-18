@@ -8,6 +8,7 @@ permissions:
   actions: read
 jobs:
   screens:
+    if: "!contains(github.event.head_commit.message, '[two-trees]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -46,3 +47,45 @@ jobs:
         with:
           name: focused-screen-results
           path: out/*.json
+  two-trees:
+    if: contains(github.event.head_commit.message, '[two-trees]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: philiparad/philiparad.github.io
+          ref: 1650d854a1ce1d8a3b7dbe42cf2ef8fb618361f5
+          path: website-source
+          persist-credentials: false
+          sparse-checkout: |
+            computers/binaryTrees
+            icons
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check two diagrams and execute original C# bodies
+        run: |
+          set -eo pipefail
+          mkdir review
+          dir=qa/release/two-trees
+          python3 "$dir/check.py" website-source/computers/binaryTrees/Binary_Tree_Bank.html preview.html native | tee review/checks.txt
+          dotnet build native/Trace.csproj -c Release
+          dotnet native/bin/Release/net8.0/Trace.dll | tee review/trace.json
+          python3 "$dir/answers.py" preview.html review/trace.json | tee -a review/checks.txt
+          cp native/Program.cs native/Trace.csproj "$dir/inputs.json" review/
+      - name: Capture two cards and their A4 sheets
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0 PyMuPDF==1.26.6
+          .venv/bin/playwright install chromium
+          .venv/bin/python qa/focus-run/two_trees.py preview.html review
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: Two_Trees_Review
+          path: review/
+          if-no-files-found: error
