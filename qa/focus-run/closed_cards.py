@@ -31,14 +31,17 @@ with sync_playwright() as pw:
             state=card.evaluate("""a=>{
                 const sol=a.querySelector('details.solution');
                 const body=sol.querySelector(':scope > :not(summary)');
-                const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility==='visible';
-                const hidden=()=>[body,...body.querySelectorAll('*')].every(e=>!visible(e));
+                const visible=e=>e.checkVisibility({visibilityProperty:true,opacityProperty:true});
+                // Chromium retains layout boxes under content-visibility:hidden.
+                const hidden=()=>!visible(body) &&
+                    getComputedStyle(sol,'::details-content').contentVisibility==='hidden';
+                const height=sol.offsetHeight;
                 const closed=visible(a)&&visible(sol.querySelector('summary'))&&!sol.open&&hidden()
                     && !a.querySelector('details[open]');
                 sol.querySelector('summary').click();
-                const opened=sol.open&&visible(body)&&body.textContent.trim().length>0;
+                const opened=sol.open&&visible(body)&&sol.offsetHeight>height&&body.textContent.trim().length>0;
                 sol.querySelector('summary').click();
-                return {closed,opened,reclosed:!sol.open&&hidden()};
+                return {closed,opened,reclosed:!sol.open&&hidden()&&sol.offsetHeight===height};
             }""")
             rows.append(dict(id=ident,width=width,noFigure=not record['figures'],**state))
         page.close()
