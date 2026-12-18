@@ -22,7 +22,7 @@ jobs:
           sha256sum -c - <<'PINS'
           2c21d91a111cb9c9cdc1ff238d24efd9fcc9d91d4600008cc8497f84a21f6c3f  qa/queue-preview.py
           ff1b593920e34abd2924c6c93fa2aa3a09e76a518b5b5c47d8ba7635d3505318  qa/build-bank-preview.py
-          10950e38c7a89bc4b062b90cac47b66c7577ad02eb6bcd1c20aeb072f4e8e9eb  examples/cs-project-starter.html
+          7a979c69cdd7749b097a0ef4eabbaddd402f710ccbda8004c66527e37df46cb1  examples/cs-project-starter.html
           PINS
       - name: Reuse immutable inventory
         env:
