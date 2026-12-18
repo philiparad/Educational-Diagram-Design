@@ -1,0 +1,44 @@
+using System;
+using System.Text.Json;
+class BinNode<T> {
+    T value;
+    BinNode<T> left, right;
+    public BinNode(T v, BinNode<T> l=null, BinNode<T> r=null) {value=v;left=l;right=r;}
+    public T GetValue()=>value;
+    public void SetValue(T v)=>value=v;
+    public bool HasLeft()=>left!=null;
+    public bool HasRight()=>right!=null;
+    public BinNode<T> GetLeft()=>left;
+    public BinNode<T> GetRight()=>right;
+    public void SetLeft(BinNode<T> n)=>left=n;
+    public void SetRight(BinNode<T> n)=>right=n;
+}
+class Program {
+@CODE@
+    static void Check(bool ok) {if (!ok) throw new Exception("Unexpected trace");}
+    static void Main() {
+        var t=@AMIR@;
+        var l=t.GetLeft();
+        var r=t.GetRight();
+        var rl=r.GetLeft();
+        var rr=r.GetRight();
+        Amir(t,@X@);
+        Check(t.GetValue()==5 && r.GetValue()==7 && t.GetLeft()==l && t.GetRight()==r);
+        Check(r.GetLeft()==rl && r.GetRight()==rr);
+        foreach(var leaf in new[]{l,rl,rr}) Check(!leaf.HasLeft() && !leaf.HasRight());
+        var leaves=new[]{l.GetValue(),rl.GetValue(),rr.GetValue()};
+        var x=@FIRST@;
+        var y=@SECOND@;
+        var original=x.GetLeft().GetLeft();
+        Check(ReplaceFromParent(x,y) && x.GetRight()==y && x.GetLeft().GetLeft()==original);
+        var z=@FIRST@;
+        var other=z.GetRight();
+        Check(ReplaceFirstPre(z,y)==z && z.GetLeft().GetLeft()==y && z.GetRight()==other);
+        Check(y.GetValue()==7 && y.GetLeft().GetValue()==4 && !y.HasRight());
+        Check(ReplaceFirstPre(new BinNode<int>(7),y)==y);
+        var miss=new BinNode<int>(8);
+        Check(ReplaceFirstPre(miss,y)==miss && ReplaceFirstPre(miss,null)==miss);
+        Check(ReplaceFirstPre(null,y)==null);
+        Console.WriteLine(JsonSerializer.Serialize(new {leaves, given=x.GetRight()==y?"R":"?", corrected=z.GetLeft().GetLeft()==y?"LL":"?",singleRoot=true,unchangedLinks=true}));
+    }
+}

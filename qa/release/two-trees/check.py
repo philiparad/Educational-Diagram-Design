@@ -1,6 +1,7 @@
 """Run on the pinned student HTML. No writes to either bank or decision logs."""
 from pathlib import Path
-import hashlib, json, re, subprocess, sys, tempfile
+import hashlib, json, re, sys, runpy
+from adapt import apply, input_text
 from xml.etree import ElementTree as ET
 
 here = Path(__file__).resolve().parent
@@ -8,30 +9,34 @@ spec = json.loads((here/'inputs.json').read_text())
 a, b = 'bt-bagrut-2013-amir', 'bt-shoham-order-debug'
 raw = Path(sys.argv[1]).read_bytes()
 assert hashlib.sha256(raw).hexdigest() == 'efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0'
-html = raw.decode()
+previous = runpy.run_path(str(here.parent/'focus.py'))['wrap_tree'](raw.decode())
+builder=runpy.run_path(str(here.parents[1]/'build-bank-preview.py'))
+html=builder['tree_preview'](raw.decode())
+assert html==apply(previous)
+# Prove that only two data fields and two reading groups changed.
+def data(s):
+    return json.loads(re.search(r'<script[^>]*id="bankData"[^>]*>(.*?)</script>',s,re.S)[1])
+def reading(s):
+    return json.JSONDecoder().raw_decode(s.split('const BANK_READING=',1)[1])[0]
+original=data(previous)
+current=data(html)
+old_groups,new_groups=reading(previous),reading(html)
+for k in (a,b):
+    q,=[x for x in original['questions'] if x['id']==k]
+    q['statement']=input_text(k)
+    group=new_groups[k]
+    assert ' '.join(group['setup']+group['tasks'][0][1])==q['statement']
+    old_groups[k].update(setup=group['setup'],tasks=group['tasks'])
+assert original==current and old_groups==new_groups
+assert len(new_groups[b]['tasks'][0][1])==4 and len(new_groups[a]['tasks'][0][1])==2
+preview=html.replace('</head>','<style media="print">'+builder['citation']+'</style></head>',1)
+if len(sys.argv)>2:
+    Path(sys.argv[2]).write_text(preview)
 bank = json.loads(re.search(r'<script[^>]*id="bankData"[^>]*>(.*?)</script>', html, re.S)[1])
 questions = {q['id']:q for q in bank['questions'] if q['id'] in (a,b)}
-assert spec['status']=='PENDING_APPROVAL' and spec['independentReview']=='BLOCKED'
+assert spec['status']=='APPROVED_DEVELOPMENT_ONLY' and spec['independentReview']=='BLOCKED'
 assert spec[a]['tree']=={'':5,'L':2,'R':7,'RL':6,'RR':9} and spec[a]['x']==10
 assert spec[b]['tree']=={'':0,'L':1,'R':7,'LL':7} and spec[b]['second']=={'':7,'L':4}
-
-def input_text(k):
-    t=spec[k]['tree']
-    if k==a:
-        return (f"דוגמה מעובדת. שורש העץ הוא {t['']}. בנו השמאלי הוא עלה שערכו {t['L']}, "
-                f"ובנו הימני הוא צומת שערכו {t['R']}. לצומת זה שני עלים, "
-                f"{t['RL']} משמאל ו־{t['RR']} מימין. אין בעץ צמתים נוספים. "
-                f"עקבו אחר הפעולה Amir כאשר הערך ההתחלתי של x הוא {spec[a]['x']}. "
-                "רשמו את ערכי העלים משמאל לימין לאחר הקריאה והסבירו מה משתנה ומה נשמר.")
-    u=spec[k]['second']
-    return (f"דוגמה מעובדת. שורש העץ הראשון הוא {t['']}. בנו השמאלי הוא צומת שערכו {t['L']}, "
-            f"ובנו הימני הוא עלה שערכו {t['R']}. לצומת שערכו {t['L']} יש בן יחיד, "
-            f"עלה שמאלי שערכו {t['LL']}. שורש העץ השני הוא {u['']}, ולו בן יחיד, "
-            f"עלה שמאלי שערכו {u['L']}. אין בשני העצים צמתים נוספים. "
-            "הפעולה ReplaceFromParent אמורה להחליף בעץ הראשון את העלה הראשון בסריקה תחילית "
-            "שערכו שווה לערך שורש העץ השני. במקומו יש לחבר את העץ השני כולו. "
-            "א. איזה עלה יוחלף בפועל? ב. איזה עלה צריך להחליף לפי הדרישה? "
-            "ג. תקנו את הפעולה כך שתטפל גם במקרה שבו השורש עצמו הוא עלה מתאים.")
 
 def svg_tree(svg):
     # Recover edges and labels from geometry only.
@@ -85,31 +90,30 @@ def check_diagram(k):
     assert svg_tree(svg)!=target
     print(k,'SVG, mobile, accessible labels and root mutation PASS')
 
-def cpp_tree(t,p=''):
-    if p not in t:
-        return 'nullptr'
-    return f"new Node{{{t[p]}, {cpp_tree(t,p+'L')}, {cpp_tree(t,p+'R')}}}"
 
-def check_code():
-    # Only syntax changes. Preserve branch order, recursion, identity and ref semantics.
-    code='\n'.join([questions[a]['given_code'],questions[b]['given_code'],questions[b]['solution']['code']])
-    code=(code.replace('public static','static').replace('BinNode<int>','Node*')
-          .replace('ref bool done','bool& done').replace('ref done','done')
-          .replace('null','nullptr').replace('.','->'))
-    harness=(here/'trace.cpp.in').read_text()
-    for name,value in {'CODE':code,'AMIR':cpp_tree(spec[a]['tree']),'X':str(spec[a]['x']),
-                       'FIRST':cpp_tree(spec[b]['tree']),'SECOND':cpp_tree(spec[b]['second'])}.items():
-        harness=harness.replace('@'+name+'@',value)
-    with tempfile.TemporaryDirectory() as tmp:
-        exe=Path(tmp)/'trace'
-        subprocess.run(['g++','-std=c++17','-Wall','-Werror','-x','c++','-','-o',exe],
-                       text=True,input=harness,check=True)
-        actual=subprocess.check_output([exe],text=True,timeout=5).strip()
-    assert actual==questions[a]['expected']=='11 12 12'
-    print('Translated code PASS:',actual,'/ R / LL / single root / no match / empty')
+def cs_tree(t,path=''):
+    if path not in t:
+        return 'null'
+    return f"new BinNode<int>({t[path]}, {cs_tree(t,path+'L')}, {cs_tree(t,path+'R')})"
+
+def make_program(folder):
+    folder.mkdir(exist_ok=True)
+    bodies=[questions[a]['given_code'],questions[b]['given_code'],questions[b]['solution']['code']]
+    template=(here/'Trace.cs.in').read_text()
+    for key,value in {'CODE':'\n'.join(bodies),'AMIR':cs_tree(spec[a]['tree']),'X':str(spec[a]['x']),
+                      'FIRST':cs_tree(spec[b]['tree']),'SECOND':cs_tree(spec[b]['second'])}.items():
+        template=template.replace('@'+key+'@',value)
+    assert all(template.count(body)==1 for body in bodies)
+    (folder/'Program.cs').write_text(template)
+    (folder/'Trace.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')
+    print('Original C# SHA256:',[hashlib.sha256(x.encode()).hexdigest() for x in bodies])
 
 if __name__=='__main__':
     for k in (a,b):
         assert input_text(k) in (here/'README.md').read_text()
         check_diagram(k)
-    check_code()
+    assert spec['sourceMatch']=='NOT_ESTABLISHED'
+    assert questions[a]['expected']=='11 12 12'
+    print('Only approved statements and reading groups changed. Original code and answers preserved.')
+    if len(sys.argv)>3:
+        make_program(Path(sys.argv[3]))

@@ -57,6 +57,11 @@ matrix_caption = r"""
 """
 
 
+def tree_preview(text):
+    adapted = runpy.run_path(str(Path(__file__).parent / 'release' / 'two-trees' / 'adapt.py'))
+    return adapted['apply'](focus['wrap_tree'](text))
+
+
 def build(site, output):
     if output == site or site in output.parents:
         raise ValueError('Development output must be outside the website')
@@ -72,7 +77,7 @@ def build(site, output):
         if is_queue:
             text = queue['preview'](text)
         elif name.startswith('binaryTrees/'):
-            text = focus['wrap_tree'](text)
+            text = tree_preview(text)
         elif name.startswith('recursion/'):
             anchor = '  const at=call?text.indexOf(call):-1;'
             text = queue['replace'](text, anchor, matrix_caption + anchor, 1)
