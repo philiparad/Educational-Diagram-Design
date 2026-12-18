@@ -1,4 +1,4 @@
-"""Stage the three affected banks in a fresh directory, never inside the site."""
+"""Stage development banks in a fresh directory, never inside the site."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,6 +7,8 @@ import sys
 
 queue = runpy.run_path(str(Path(__file__).with_name('queue-preview.py')))
 focus = runpy.run_path(str(Path(__file__).parent / 'release' / 'focus.py'))
+repairs = runpy.run_path(str(Path(__file__).parent/'release'/'repairs'/'overlay.py'))
+classes_path='Classes_and_Objects/Classes_And_Objects_Questions_Bank.html'
 banks = {
     'binaryTrees/Binary_Tree_Bank.html': 'efb78a630740e0a357af98e2ff2793469daffbae478baa4bb8222575ffa526f0',
     'recursion/Recursion_Bank.html': '0c1b4a274bcfec7f64f50c875279a6c4de38591fef924b2354f3e154347dd3e8',
@@ -62,27 +64,38 @@ def tree_preview(text):
     return adapted['apply'](focus['wrap_tree'](text))
 
 
+def render(name,raw,focused=False):
+    pin=(banks.get(name) if name!=classes_path else '9bcd918ff5207206b6c455c42dff27a4d6589cd1b7ca95e5aeab3f5bb1988bac')
+    if sha256(raw).hexdigest()!=pin:
+        raise ValueError('Unexpected source '+name)
+    text=raw.decode()
+    if name==classes_path:
+        return repairs['classes'](text).encode()
+    is_queue=name.startswith('queue/')
+    if is_queue:
+        text=repairs['queue'](focus['queue_cards'](queue['baseline'](text)) if focused else queue['preview'](text))
+    elif name.startswith('binaryTrees/'):
+        text=repairs['trees'](tree_preview(text))
+    elif name.startswith('recursion/'):
+        anchor = '  const at=call?text.indexOf(call):-1;'
+        text = repairs['recursion'](queue['replace'](text,anchor,matrix_caption+anchor,1))
+    style='<style media="print">'+(solution if is_queue else citation)+'</style>'
+    return queue['replace'](text,'</head>',style+'</head>',1).encode()
+
+
 def build(site, output):
     if output == site or site in output.parents:
         raise ValueError('Development output must be outside the website')
     output.mkdir(parents=True, exist_ok=False)
     hashes = {}
-    for name, pin in banks.items():
-        path = Path('computers') / name
-        raw = (site / path).read_bytes()
-        if sha256(raw).hexdigest() != pin:
-            raise ValueError('Unexpected source ' + name)
-        text = raw.decode()
-        is_queue = name.startswith('queue/')
-        if is_queue:
-            text = queue['preview'](text)
-        elif name.startswith('binaryTrees/'):
-            text = tree_preview(text)
-        elif name.startswith('recursion/'):
-            anchor = '  const at=call?text.indexOf(call):-1;'
-            text = queue['replace'](text, anchor, matrix_caption + anchor, 1)
-        style = '<style media="print">' + (solution if is_queue else citation) + '</style>'
-        result = queue['replace'](text, '</head>', style + '</head>', 1).encode()
+    names=list(banks)
+    if (site/'computers'/classes_path).is_file():
+        names.append(classes_path)
+    for name in names:
+        path=Path('computers')/name
+        raw=(site/path).read_bytes()
+        pin=sha256(raw).hexdigest()
+        result=render(name,raw)
         (output / path).parent.mkdir(parents=True)
         (output / path).write_bytes(result)
         hashes[name] = dict(input=pin, preview=sha256(result).hexdigest())

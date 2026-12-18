@@ -21,7 +21,7 @@ jobs:
           # Only the two pinned development builders may differ outside test infrastructure.
           sha256sum -c - <<'PINS'
           2c21d91a111cb9c9cdc1ff238d24efd9fcc9d91d4600008cc8497f84a21f6c3f  qa/queue-preview.py
-          4124d08f5d801e0842fb1088d80bb8b68f951f478550550177fde3b45b919cfc  qa/build-bank-preview.py
+          ff1b593920e34abd2924c6c93fa2aa3a09e76a518b5b5c47d8ba7635d3505318  qa/build-bank-preview.py
           PINS
       - name: Reuse immutable inventory
         env:
