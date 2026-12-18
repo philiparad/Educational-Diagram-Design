@@ -1,0 +1,1414 @@
+{
+ "rows": [
+  {
+   "index": 0,
+   "id": "bt-root-D1",
+   "key": "[\"binary-tree\",\"bt-root\",\"question\",\"bt-root-D1\"]",
+   "markup": "0829a1a59763522782d696142827217e600383aa3a7a07172c3353ce6d6d89d2",
+   "q": [
+    1,
+    1
+   ],
+   "s": 1,
+   "page": 1,
+   "box": [
+    125.03258514404297,
+    273.0,
+    470.0220947265625,
+    427.3828125
+   ],
+   "kind": "מקורי",
+   "title": "זיהוי השורש"
+  },
+  {
+   "index": 1,
+   "id": "bt-leaf-values-D1",
+   "key": "[\"binary-tree\",\"bt-leaf-values\",\"question\",\"bt-leaf-values-D1\"]",
+   "markup": "50fdd4c2793de2ad7d66b0652f7b2c68d9a9c0cc69335ab035b72a3c3ca24e42",
+   "q": [
+    2,
+    2
+   ],
+   "s": 2,
+   "page": 2,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "זיהוי עלים"
+  },
+  {
+   "index": 2,
+   "id": "bt-left-child-D1",
+   "key": "[\"binary-tree\",\"bt-left-child\",\"question\",\"bt-left-child-D1\"]",
+   "markup": "1d3a9d97219fc77c052bb479d76476501cd3c904b64b3bdf29d81a6f68260919",
+   "q": [
+    3,
+    3
+   ],
+   "s": 3,
+   "page": 3,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "בן שמאלי"
+  },
+  {
+   "index": 3,
+   "id": "bt-right-grandchild-D1",
+   "key": "[\"binary-tree\",\"bt-right-grandchild\",\"question\",\"bt-right-grandchild-D1\"]",
+   "markup": "73a5c32463275a00151084eccc1d84803cf64c8e69249f97b5b7a991949634f4",
+   "q": [
+    4,
+    4
+   ],
+   "s": 4,
+   "page": 4,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "נכד ימני"
+  },
+  {
+   "index": 4,
+   "id": "bt-depth-D1",
+   "key": "[\"binary-tree\",\"bt-depth\",\"question\",\"bt-depth-D1\"]",
+   "markup": "21d21d110e294fb569c56cbe5220bf099548dce164f6e0e1c57fda83a1e7894f",
+   "q": [
+    5,
+    5
+   ],
+   "s": 5,
+   "page": 5,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "עומק צומת"
+  },
+  {
+   "index": 5,
+   "id": "bt-height-D1",
+   "key": "[\"binary-tree\",\"bt-height\",\"question\",\"bt-height-D1\"]",
+   "markup": "2c4906e9f782c94bc9f414a9d6dc191bcde52830d68457bfd4cdcfbc9d0bca9b",
+   "q": [
+    6,
+    6
+   ],
+   "s": 6,
+   "page": 6,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "גובה עץ"
+  },
+  {
+   "index": 6,
+   "id": "bt-internal-D1",
+   "key": "[\"binary-tree\",\"bt-internal\",\"question\",\"bt-internal-D1\"]",
+   "markup": "e065123d820735857bdc65b0d2ce50fdbd2da460f5a5a652051997e742bc34ad",
+   "q": [
+    7,
+    7
+   ],
+   "s": 7,
+   "page": 7,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "צמתים פנימיים"
+  },
+  {
+   "index": 7,
+   "id": "bt-edges-D1",
+   "key": "[\"binary-tree\",\"bt-edges\",\"question\",\"bt-edges-D1\"]",
+   "markup": "f7cab538f1b4835f2ac3f2a239cd8807fdcf8b91813c89b06db53de9b34d36a4",
+   "q": [
+    8,
+    8
+   ],
+   "s": 8,
+   "page": 8,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מספר קשתות"
+  },
+  {
+   "index": 8,
+   "id": "bt-parent-D1",
+   "key": "[\"binary-tree\",\"bt-parent\",\"question\",\"bt-parent-D1\"]",
+   "markup": "e4a6167ad022e8156134d205bef06620d8fc5b0d95a7c6da20fb78d96acff3e1",
+   "q": [
+    9,
+    9
+   ],
+   "s": 9,
+   "page": 9,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "אב של צומת"
+  },
+  {
+   "index": 14,
+   "id": "bt-pre-D1",
+   "key": "[\"binary-tree\",\"bt-pre\",\"question\",\"bt-pre-D1\"]",
+   "markup": "14683fb47bc3b8272cf4f942237ac5e426a8f0908c0f4202b793ddaa3dd86031",
+   "q": [
+    16,
+    16
+   ],
+   "s": 16,
+   "page": 16,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מעקב תחילי"
+  },
+  {
+   "index": 15,
+   "id": "bt-in-D1",
+   "key": "[\"binary-tree\",\"bt-in\",\"question\",\"bt-in-D1\"]",
+   "markup": "cdfb40737e5d5a0f5912332da982cc9a15f2bf451eafd001c22a713773496eb5",
+   "q": [
+    17,
+    17
+   ],
+   "s": 17,
+   "page": 17,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מעקב תוכי"
+  },
+  {
+   "index": 16,
+   "id": "bt-post-D1",
+   "key": "[\"binary-tree\",\"bt-post\",\"question\",\"bt-post-D1\"]",
+   "markup": "1b01449815a0734bce3bcb088382f7d207d155e9ad9f73eba4720a34d05b16d6",
+   "q": [
+    18,
+    18
+   ],
+   "s": 18,
+   "page": 18,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מעקב סופי"
+  },
+  {
+   "index": 17,
+   "id": "bt-bfs-D1",
+   "key": "[\"binary-tree\",\"bt-bfs\",\"question\",\"bt-bfs-D1\"]",
+   "markup": "ea0de3189b35716159ce03ff06c9c96401b94146a430b6478779f162259c0122",
+   "q": [
+    19,
+    19
+   ],
+   "s": 19,
+   "page": 19,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "סריקה לפי רמות"
+  },
+  {
+   "index": 18,
+   "id": "bt-trace-right-D1",
+   "key": "[\"binary-tree\",\"bt-trace-right\",\"question\",\"bt-trace-right-D1\"]",
+   "markup": "eeea6597ea2fbd4a656501d9a75baebb6d2aa2b069ab8803bc2ea439d1f9107d",
+   "q": [
+    20,
+    20
+   ],
+   "s": 20,
+   "page": 20,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מעקב אחרי בנים ימניים"
+  },
+  {
+   "index": 36,
+   "id": "bt-trace-even-D1",
+   "key": "[\"binary-tree\",\"bt-trace-even\",\"question\",\"bt-trace-even-D1\"]",
+   "markup": "37b089c27cd92afd9e6b5cbe2ea28705e2a75c37a92cd9ceac14d1ba8ee6f3b6",
+   "q": [
+    43,
+    43
+   ],
+   "s": 43,
+   "page": 43,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "ספירת זוגיים"
+  },
+  {
+   "index": 37,
+   "id": "bt-trace-count-D1",
+   "key": "[\"binary-tree\",\"bt-trace-count\",\"question\",\"bt-trace-count-D1\"]",
+   "markup": "deb39aa66ff0e4878356231e24fd3f4405fb5be16239c0d5c8afd94c41c478bd",
+   "q": [
+    44,
+    44
+   ],
+   "s": 44,
+   "page": 44,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "ספירת מופעים חוזרים"
+  },
+  {
+   "index": 38,
+   "id": "bt-trace-max-D1",
+   "key": "[\"binary-tree\",\"bt-trace-max\",\"question\",\"bt-trace-max-D1\"]",
+   "markup": "758947d2234c6a203372872e68c5f277a0e02b750580095f20a8d7bb6642c329",
+   "q": [
+    45,
+    45
+   ],
+   "s": 45,
+   "page": 45,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מקסימום שלילי"
+  },
+  {
+   "index": 39,
+   "id": "bt-trace-level-D1",
+   "key": "[\"binary-tree\",\"bt-trace-level\",\"question\",\"bt-trace-level-D1\"]",
+   "markup": "a4e62f7efc5baddf5a984822937ae82ae35d98bb7345cb8a55db0b349b2a6460",
+   "q": [
+    46,
+    46
+   ],
+   "s": 46,
+   "page": 46,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "צמתים ברמה 2"
+  },
+  {
+   "index": 40,
+   "id": "bt-acc-object-trace-D1",
+   "key": "[\"binary-tree\",\"bt-acc-object-trace\",\"question\",\"bt-acc-object-trace-D1\"]",
+   "markup": "1b8136ce3b1ae51967d44ed65a2ff7cffd0d419df64693c50155c200318a3da2",
+   "q": [
+    47,
+    47
+   ],
+   "s": 47,
+   "page": 47,
+   "box": [
+    125.03327178955078,
+    375.0,
+    470.0213928222656,
+    569.671875
+   ],
+   "kind": "מקורי",
+   "title": "מעקב אחר שדה משותף"
+  },
+  {
+   "index": 41,
+   "id": "bt-trace-sum-D1",
+   "key": "[\"binary-tree\",\"bt-trace-sum\",\"question\",\"bt-trace-sum-D1\"]",
+   "markup": "ed80e13450c52cac8be2e8451e99a76d4d8bd2fcc92ce53fc7ef47da495c2027",
+   "q": [
+    58,
+    58
+   ],
+   "s": 58,
+   "page": 58,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "סכום עם שליליים"
+  },
+  {
+   "index": 42,
+   "id": "bt-extract-squares-D1",
+   "key": "[\"binary-tree\",\"bt-extract-squares\",\"question\",\"bt-extract-squares-D1\"]",
+   "markup": "313ba3179e6113fbbb88c7f9d6760cc587d3e701bd9846899cf87e0ced588e13",
+   "q": [
+    59,
+    59
+   ],
+   "s": 59,
+   "page": 59,
+   "box": [
+    125.03781127929688,
+    316.5,
+    470.0168762207031,
+    445.1484375
+   ],
+   "kind": "עיבוד",
+   "title": "סכום ריבועים מושלמים בעץ"
+  },
+  {
+   "index": 43,
+   "id": "bt-acc-object-sum-VQR1",
+   "key": "[\"binary-tree\",\"bt-acc-object-sum\",\"question\",\"bt-acc-object-sum-VQR1\"]",
+   "markup": "65f029b57ef57e281585fe9c8948b72652e74111eba6d52e0c8c6024d03da2e6",
+   "q": [
+    66,
+    66
+   ],
+   "s": 66,
+   "page": 66,
+   "box": [
+    125.9931869506836,
+    317.4582824707031,
+    469.06146240234375,
+    434.36981201171875
+   ],
+   "kind": "עיבוד",
+   "title": "סכום עץ באמצעות אובייקט צובר"
+  },
+  {
+   "index": 44,
+   "id": "bt-acc-object-max-VQR1",
+   "key": "[\"binary-tree\",\"bt-acc-object-max\",\"question\",\"bt-acc-object-max-VQR1\"]",
+   "markup": "6f0fabc6ef18c40f9a13bd97418bf9834421e12697c4d05645800069246f474a",
+   "q": [
+    67,
+    67
+   ],
+   "s": 67,
+   "page": 67,
+   "box": [
+    125.9931869506836,
+    318.2082824707031,
+    469.06146240234375,
+    435.11981201171875
+   ],
+   "kind": "עיבוד",
+   "title": "מקסימום באמצעות אובייקט צובר"
+  },
+  {
+   "index": 46,
+   "id": "bt-ready-levelmax-D1",
+   "key": "[\"binary-tree\",\"bt-ready-levelmax\",\"question\",\"bt-ready-levelmax-D1\"]",
+   "markup": "01f655c525e5c137de3ece14eb61c586dc8969768dc5fe9e7ddb72c9e4329c01",
+   "q": [
+    72,
+    72
+   ],
+   "s": 72,
+   "page": 72,
+   "box": [
+    125.03306579589844,
+    264.0,
+    470.0216064453125,
+    348.8671875
+   ],
+   "kind": "עיבוד",
+   "title": "מקסימום בכל רמה"
+  },
+  {
+   "index": 50,
+   "id": "bt-acc-object-debug-VQR1",
+   "key": "[\"binary-tree\",\"bt-acc-object-debug\",\"question\",\"bt-acc-object-debug-VQR1\"]",
+   "markup": "0f030df9e6b17a2615b7c9f33bbfc281975910b6e92c8a9b19a6ce4a39cf6985",
+   "q": [
+    78,
+    78
+   ],
+   "s": 78,
+   "page": 78,
+   "box": [
+    125.9931869506836,
+    390.9582824707031,
+    469.06146240234375,
+    507.86981201171875
+   ],
+   "kind": "מקורי",
+   "title": "איתור שגיאה: יצירת צובר בכל קריאה"
+  },
+  {
+   "index": 51,
+   "id": "bt-acc-object-stats-VQR1",
+   "key": "[\"binary-tree\",\"bt-acc-object-stats\",\"question\",\"bt-acc-object-stats-VQR1\"]",
+   "markup": "dd43a1b9582ae8cca58d04ebba62b3c68fb09268d1b13f1e6022cec7b73042e9",
+   "q": [
+    79,
+    79
+   ],
+   "s": 79,
+   "page": 79,
+   "box": [
+    125.9931869506836,
+    318.2082824707031,
+    469.06146240234375,
+    435.11981201171875
+   ],
+   "kind": "מקורי",
+   "title": "ארבעה נתונים במעבר אחד"
+  },
+  {
+   "index": 52,
+   "id": "bt-template-counter-return-VQR1",
+   "key": "[\"binary-tree\",\"bt-template-counter-return\",\"question\",\"bt-template-counter-return-VQR1\"]",
+   "markup": "fee6c787694bc78a59dc0c6cc5a7a1d9ac35346cb27dff792d304cd264d3e287",
+   "q": [
+    80,
+    81
+   ],
+   "s": 80,
+   "page": 80,
+   "box": [
+    125.9931869506836,
+    638.4583129882812,
+    469.06146240234375,
+    755.3698120117188
+   ],
+   "kind": "עיבוד",
+   "title": "עץ שאריות שוויוני - החזרת אובייקט מונים"
+  },
+  {
+   "index": 53,
+   "id": "bt-trace-single-D1",
+   "key": "[\"binary-tree\",\"bt-trace-single\",\"question\",\"bt-trace-single-D1\"]",
+   "markup": "9c2c6fcaf8eb0aa1dec476c6294e28bf5bd8939e03eb33862051c14e370774b4",
+   "q": [
+    82,
+    82
+   ],
+   "s": 81,
+   "page": 82,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "אב לבן יחיד"
+  },
+  {
+   "index": 54,
+   "id": "bt-trace-parent-D1",
+   "key": "[\"binary-tree\",\"bt-trace-parent\",\"question\",\"bt-trace-parent-D1\"]",
+   "markup": "a7461a1b4547e5c029d3a56f77177747938ea9b4ff9aedb46fcd24121f21f17b",
+   "q": [
+    85,
+    85
+   ],
+   "s": 84,
+   "page": 85,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "גדולים מהאב"
+  },
+  {
+   "index": 55,
+   "id": "bt-trace-grand-D1",
+   "key": "[\"binary-tree\",\"bt-trace-grand\",\"question\",\"bt-trace-grand-D1\"]",
+   "markup": "ee0adbdb0babfb1b1fd98ca6a1e4e484b8aeab158e9295895ccd0d7a5a3e1711",
+   "q": [
+    86,
+    86
+   ],
+   "s": 85,
+   "page": 86,
+   "box": [
+    125.03317260742188,
+    204.0,
+    470.021484375,
+    411.85546875
+   ],
+   "kind": "מקורי",
+   "title": "סבים בעץ"
+  },
+  {
+   "index": 56,
+   "id": "bt-trace-rightsum-D1",
+   "key": "[\"binary-tree\",\"bt-trace-rightsum\",\"question\",\"bt-trace-rightsum-D1\"]",
+   "markup": "8e48afdba6937063cdf83d0b2bf22641eb0fbf2fa4aa7c67d60b80cdc2f048cf",
+   "q": [
+    87,
+    87
+   ],
+   "s": 86,
+   "page": 87,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "סכום בנים ימניים"
+  },
+  {
+   "index": 57,
+   "id": "bt-trace-special-D1",
+   "key": "[\"binary-tree\",\"bt-trace-special\",\"question\",\"bt-trace-special-D1\"]",
+   "markup": "069cb86bb07456f6822d6a2a8edb95a90fe56417f660515993a0277f2b860eda",
+   "q": [
+    107,
+    107
+   ],
+   "s": 106,
+   "page": 107,
+   "box": [
+    125.03258514404297,
+    205.5,
+    470.0220947265625,
+    359.8828125
+   ],
+   "kind": "מקורי",
+   "title": "בדיקת עץ מיוחד"
+  },
+  {
+   "index": 58,
+   "id": "bt-trace-ariel-D1",
+   "key": "[\"binary-tree\",\"bt-trace-ariel\",\"question\",\"bt-trace-ariel-D1\"]",
+   "markup": "5fb042e65d1c7cbaa1a049df7f6d037a2505b26c1e7fe547ef26efe151872b3d",
+   "q": [
+    108,
+    108
+   ],
+   "s": 107,
+   "page": 108,
+   "box": [
+    125.03258514404297,
+    205.5,
+    470.0220947265625,
+    359.8828125
+   ],
+   "kind": "מקורי",
+   "title": "האם זה עץ אריאל?"
+  },
+  {
+   "index": 59,
+   "id": "bt-trace-maayan-D1",
+   "key": "[\"binary-tree\",\"bt-trace-maayan\",\"question\",\"bt-trace-maayan-D1\"]",
+   "markup": "3392a77c78cfb5467f8c4d670eb53cb07ca5fe22f3d02b8d45091f8b3811902c",
+   "q": [
+    109,
+    109
+   ],
+   "s": 108,
+   "page": 109,
+   "box": [
+    125.03258514404297,
+    205.5,
+    470.0220947265625,
+    359.8828125
+   ],
+   "kind": "מקורי",
+   "title": "האם זה עץ מעיין?"
+  },
+  {
+   "index": 60,
+   "id": "bt-trace-yechiel-D1",
+   "key": "[\"binary-tree\",\"bt-trace-yechiel\",\"question\",\"bt-trace-yechiel-D1\"]",
+   "markup": "27231388258588b62447b0170f5969765ec05643e25a0ef85128fd55ecfb6b69",
+   "q": [
+    110,
+    110
+   ],
+   "s": 109,
+   "page": 110,
+   "box": [
+    125.03258514404297,
+    205.5,
+    470.0220947265625,
+    359.8828125
+   ],
+   "kind": "מקורי",
+   "title": "האם זה עץ יחיאל?"
+  },
+  {
+   "index": 61,
+   "id": "bt-ready-evenlevels-D1",
+   "key": "[\"binary-tree\",\"bt-ready-evenlevels\",\"question\",\"bt-ready-evenlevels-D1\"]",
+   "markup": "2b71c71dfec36fccb695516074758c0825ba0eeedc36ae117521f3f010f67121",
+   "q": [
+    122,
+    122
+   ],
+   "s": 121,
+   "page": 122,
+   "box": [
+    125.03306579589844,
+    264.0,
+    470.0216064453125,
+    348.8671875
+   ],
+   "kind": "עיבוד",
+   "title": "סכום זוגי בכל רמה"
+  },
+  {
+   "index": 63,
+   "id": "bt-ready-slope-D1",
+   "key": "[\"binary-tree\",\"bt-ready-slope\",\"solution\",\"bt-ready-slope-D1\"]",
+   "markup": "51614929f81684ebba051d00c773e8ed6c521d662dae86eed5dac4e67311d289",
+   "q": [
+    131,
+    131
+   ],
+   "s": 130,
+   "page": 130,
+   "box": [
+    125.03419494628906,
+    318.0,
+    470.0205078125,
+    447.71484375
+   ],
+   "kind": "עיבוד",
+   "title": "עץ בינארי משופע לעומת עץ חיפוש"
+  },
+  {
+   "index": 64,
+   "id": "bt-ready-slope-D2",
+   "key": "[\"binary-tree\",\"bt-ready-slope\",\"solution\",\"bt-ready-slope-D2\"]",
+   "markup": "746fb81b27301079279c648d3867d26b97ba4f8a5041582b1aaaf41936751c9c",
+   "q": [
+    131,
+    131
+   ],
+   "s": 130,
+   "page": 130,
+   "box": [
+    125.03419494628906,
+    501.75,
+    470.0205078125,
+    631.46484375
+   ],
+   "kind": "עיבוד",
+   "title": "עץ בינארי משופע לעומת עץ חיפוש"
+  },
+  {
+   "index": 67,
+   "id": "bt-trace-path-D1",
+   "key": "[\"binary-tree\",\"bt-trace-path\",\"question\",\"bt-trace-path-D1\"]",
+   "markup": "eb3cd5b9e77af0171879db678dc37be72eb28ee40fc749c3ea65dc5eeb6a6c2e",
+   "q": [
+    134,
+    134
+   ],
+   "s": 133,
+   "page": 134,
+   "box": [
+    125.03258514404297,
+    205.5,
+    470.0220947265625,
+    359.8828125
+   ],
+   "kind": "מקורי",
+   "title": "מסלול לא יורד"
+  },
+  {
+   "index": 68,
+   "id": "bt-trace-pathmax-D1",
+   "key": "[\"binary-tree\",\"bt-trace-pathmax\",\"question\",\"bt-trace-pathmax-D1\"]",
+   "markup": "20f4c36fc1f5ca872a1465bc7c94a4bfa11669934d4c1668632a395cef13feb3",
+   "q": [
+    135,
+    135
+   ],
+   "s": 134,
+   "page": 135,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "מסלול מיטבי שלילי"
+  },
+  {
+   "index": 69,
+   "id": "bt-trace-pathcount-D1",
+   "key": "[\"binary-tree\",\"bt-trace-pathcount\",\"question\",\"bt-trace-pathcount-D1\"]",
+   "markup": "d7fa15e69190abdffc218cf5f9d94b4a34afbbd90e3faaa77dc655d50069dfc2",
+   "q": [
+    136,
+    136
+   ],
+   "s": 135,
+   "page": 136,
+   "box": [
+    125.03258514404297,
+    204.0,
+    470.0220947265625,
+    358.3828125
+   ],
+   "kind": "מקורי",
+   "title": "כמות מסלולים מלאים"
+  },
+  {
+   "index": 70,
+   "id": "bt-trace-tzachi-D1",
+   "key": "[\"binary-tree\",\"bt-trace-tzachi\",\"question\",\"bt-trace-tzachi-D1\"]",
+   "markup": "cad97c44d2d111269ea65f0f2d110edfab28b9edfff665bb08e3d4965a5d40d9",
+   "q": [
+    137,
+    137
+   ],
+   "s": 136,
+   "page": 137,
+   "box": [
+    125.03258514404297,
+    205.5,
+    470.0220947265625,
+    359.8828125
+   ],
+   "kind": "מקורי",
+   "title": "מסלול קבוע בעץ צחי"
+  },
+  {
+   "index": 71,
+   "id": "bt-path-increasing-counterexample-D1",
+   "key": "[\"binary-tree\",\"bt-path-increasing-counterexample\",\"question\",\"bt-path-increasing-counterexample-D1\"]",
+   "markup": "fc99f89b919fc5223e4584a6eec948ef1e2539d029e8aafcad0437f87b3dbbba",
+   "q": [
+    142,
+    142
+   ],
+   "s": 141,
+   "page": 142,
+   "box": [
+    125.0317611694336,
+    207.0,
+    470.02288818359375,
+    388.76953125
+   ],
+   "kind": "עיבוד",
+   "title": "מסלול עולה ממש - בדיקת דוגמה שגויה"
+  },
+  {
+   "index": 73,
+   "id": "bt-bagrut-2020-print-paths-D1",
+   "key": "[\"binary-tree\",\"bt-bagrut-2020-print-paths\",\"question\",\"bt-bagrut-2020-print-paths-D1\"]",
+   "markup": "7c53c28f80cc1dd79a6084d850d1c0ba8834fad8a34a46c65cdff3ffa5b59d31",
+   "q": [
+    151,
+    151
+   ],
+   "s": 150,
+   "page": 151,
+   "box": [
+    125.02734375,
+    330.75,
+    470.0273132324219,
+    414.84375
+   ],
+   "kind": "עיבוד",
+   "title": "הדפסת מספרים ממסלולים (2020, שאלה 6)"
+  },
+  {
+   "index": 76,
+   "id": "bt-bagrut-2025-leftk-D1",
+   "key": "[\"binary-tree\",\"bt-bagrut-2025-leftk\",\"solution\",\"bt-bagrut-2025-leftk-D1\"]",
+   "markup": "6c737d96dbdec3722411d683160e35b2de5fe1ebc394708a4b0eeb4633a0f2f9",
+   "q": [
+    157,
+    157
+   ],
+   "s": 156,
+   "page": 156,
+   "box": [
+    125.03123474121094,
+    382.5,
+    470.0234375,
+    555.71484375
+   ],
+   "kind": "עיבוד",
+   "title": "עץ K-שמאלי (2025, שאלה 3)"
+  },
+  {
+   "index": 77,
+   "id": "bt-bagrut-2013-amir-D1",
+   "key": "[\"binary-tree\",\"bt-bagrut-2013-amir\",\"question\",\"bt-bagrut-2013-amir-D1\"]",
+   "markup": "64b549701213ddb431a28df64e6e5f07e084d974facc0735b9c053c2fdcc9f00",
+   "q": [
+    159,
+    159
+   ],
+   "s": 158,
+   "page": 159,
+   "box": [
+    125.03781127929688,
+    399.0,
+    470.0168762207031,
+    527.6484375
+   ],
+   "kind": "עיבוד",
+   "title": "עדכון עלים לפי רמה — Amir (2013, שאלה 11)"
+  },
+  {
+   "index": 78,
+   "id": "bt-updateleaveswithparentvalue-D1",
+   "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"question\",\"bt-updateleaveswithparentvalue-D1\"]",
+   "markup": "b4beb2b84821060ce615c51baeecd64991e100c38ba620bd5242bfebcd2d0a00",
+   "q": [
+    160,
+    160
+   ],
+   "s": 159,
+   "page": 160,
+   "box": [
+    125.03134155273438,
+    248.25,
+    470.0233154296875,
+    349.16015625
+   ],
+   "kind": "עיבוד",
+   "title": "עדכון עלים לערך האב בעץ בינארי"
+  },
+  {
+   "index": 79,
+   "id": "bt-updateleaveswithparentvalue-D2",
+   "key": "[\"binary-tree\",\"bt-updateleaveswithparentvalue\",\"solution\",\"bt-updateleaveswithparentvalue-D2\"]",
+   "markup": "e5dd968fb7c11d882b4bb1db3d3ea1b7eb3d15a1cfef84bc03203aaa7da0597a",
+   "q": [
+    160,
+    160
+   ],
+   "s": 159,
+   "page": 159,
+   "box": [
+    125.03134155273438,
+    435.75,
+    470.0233154296875,
+    536.66015625
+   ],
+   "kind": "עיבוד",
+   "title": "עדכון עלים לערך האב בעץ בינארי"
+  },
+  {
+   "index": 80,
+   "id": "bt-addleftchildtoleaves-D1",
+   "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"question\",\"bt-addleftchildtoleaves-D1\"]",
+   "markup": "0c64d1096f34ef5fbd27aa01a81da01c1fbf89846c949bc6dfc960909ed09cb5",
+   "q": [
+    161,
+    161
+   ],
+   "s": 160,
+   "page": 161,
+   "box": [
+    125.03134155273438,
+    248.25,
+    470.0233154296875,
+    349.16015625
+   ],
+   "kind": "עיבוד",
+   "title": "הוספת בן שמאלי לעלי עץ בינארי"
+  },
+  {
+   "index": 81,
+   "id": "bt-addleftchildtoleaves-D2",
+   "key": "[\"binary-tree\",\"bt-addleftchildtoleaves\",\"solution\",\"bt-addleftchildtoleaves-D2\"]",
+   "markup": "099655416944b1f7d446ae37d92b93d8672799d9eecc2d8c37fbeebedb1a8531",
+   "q": [
+    161,
+    161
+   ],
+   "s": 160,
+   "page": 160,
+   "box": [
+    125.03258514404297,
+    451.5,
+    470.0220947265625,
+    605.8828125
+   ],
+   "kind": "עיבוד",
+   "title": "הוספת בן שמאלי לעלי עץ בינארי"
+  },
+  {
+   "index": 82,
+   "id": "bt-addsiblingtosinglechild-D1",
+   "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"question\",\"bt-addsiblingtosinglechild-D1\"]",
+   "markup": "9f10d18baf3aad7e19c250dfd99f5831926f92546bf79ba1b25866be1af37e56",
+   "q": [
+    162,
+    162
+   ],
+   "s": 161,
+   "page": 162,
+   "box": [
+    125.03134155273438,
+    264.0,
+    470.0233154296875,
+    364.91015625
+   ],
+   "kind": "עיבוד",
+   "title": "הוספת אח לבן יחיד בעץ בינארי"
+  },
+  {
+   "index": 83,
+   "id": "bt-addsiblingtosinglechild-D2",
+   "key": "[\"binary-tree\",\"bt-addsiblingtosinglechild\",\"solution\",\"bt-addsiblingtosinglechild-D2\"]",
+   "markup": "6d51cb5bdd25ad02035114920a2d5e207173faffb5a3b7a622e0333357f03553",
+   "q": [
+    162,
+    162
+   ],
+   "s": 161,
+   "page": 161,
+   "box": [
+    125.03134155273438,
+    354.0,
+    470.0233154296875,
+    454.91015625
+   ],
+   "kind": "עיבוד",
+   "title": "הוספת אח לבן יחיד בעץ בינארי"
+  },
+  {
+   "index": 84,
+   "id": "bt-mirrorinplace-D1",
+   "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"question\",\"bt-mirrorinplace-D1\"]",
+   "markup": "76c5fa7ff5136ac62e95050a2eef36fa30490e64ca35a9cf12d8bf8a51fc06f3",
+   "q": [
+    164,
+    164
+   ],
+   "s": 163,
+   "page": 164,
+   "box": [
+    125.03258514404297,
+    248.25,
+    470.0220947265625,
+    402.6328125
+   ],
+   "kind": "מקורי",
+   "title": "שיקוף העץ במקום"
+  },
+  {
+   "index": 85,
+   "id": "bt-mirrorinplace-D2",
+   "key": "[\"binary-tree\",\"bt-mirrorinplace\",\"solution\",\"bt-mirrorinplace-D2\"]",
+   "markup": "1cf108c0590497ec775827d735090704ad2a426141fa0d7d30893b98370e9f20",
+   "q": [
+    164,
+    164
+   ],
+   "s": 163,
+   "page": 163,
+   "box": [
+    125.03258514404297,
+    338.25,
+    470.0220947265625,
+    492.6328125
+   ],
+   "kind": "מקורי",
+   "title": "שיקוף העץ במקום"
+  },
+  {
+   "index": 86,
+   "id": "bt-shoham-order-debug-D1",
+   "key": "[\"binary-tree\",\"bt-shoham-order-debug\",\"question\",\"bt-shoham-order-debug-D1\"]",
+   "markup": "bcf506a708bdfe5ecf3564971479c7b71abc7f6a41c49a5fd67f8c7e7e2dbac6",
+   "q": [
+    168,
+    169
+   ],
+   "s": 167,
+   "page": 169,
+   "box": [
+    125.0361328125,
+    68.25,
+    470.0185546875,
+    265.3828125
+   ],
+   "kind": "עיבוד",
+   "title": "איתור שגיאה בסדר החלפת עלה"
+  },
+  {
+   "index": 87,
+   "id": "bt-deletesinglechildnodes-D1",
+   "key": "[\"binary-tree\",\"bt-deletesinglechildnodes\",\"question\",\"bt-deletesinglechildnodes-D1\"]",
+   "markup": "3c1ab8cd087a00649c6b5d528d9c61087ef8fcf6d71f7066d3a61dc08a28505a",
+   "q": [
+    170,
+    170
+   ],
+   "s": 168,
+   "page": 170,
+   "box": [
+    125.03258514404297,
+    264.0,
+    470.0220947265625,
+    418.3828125
+   ],
+   "kind": "עיבוד",
+   "title": "מחיקת צמתי בן יחיד מעץ בינארי"
+  },
+  {
+   "index": 104,
+   "id": "bt-extract-expr-legal-D1",
+   "key": "[\"binary-tree\",\"bt-extract-expr-legal\",\"solution\",\"bt-extract-expr-legal-D1\"]",
+   "markup": "698ec9987362368976039752b86f85151fa00abff0e52e6c060d0dca34557618",
+   "q": [
+    195,
+    195
+   ],
+   "s": 192,
+   "page": 192,
+   "box": [
+    125.03781127929688,
+    525.0,
+    470.0168762207031,
+    653.6484375
+   ],
+   "kind": "עיבוד",
+   "title": "בדיקת חוקיות עץ ביטוי חשבוני"
+  },
+  {
+   "index": 106,
+   "id": "bt-doc-cross-branch-D1",
+   "key": "[\"binary-tree\",\"bt-doc-cross-branch\",\"question\",\"bt-doc-cross-branch-D1\"]",
+   "markup": "868205003f55d423c85aaa5291d5c9a3bc49470b67e8df6bd02b29cdc8282444",
+   "q": [
+    197,
+    197
+   ],
+   "s": 194,
+   "page": 197,
+   "box": [
+    125.03123474121094,
+    398.25,
+    470.0234375,
+    571.46484375
+   ],
+   "kind": "עיבוד",
+   "title": "השוואת שני ענפים נגדיים"
+  },
+  {
+   "index": 107,
+   "id": "bt-bagrut-2015-bool-expr-D1",
+   "key": "[\"binary-tree\",\"bt-bagrut-2015-bool-expr\",\"question\",\"bt-bagrut-2015-bool-expr-D1\"]",
+   "markup": "57069d71d900652f54c8f3b5beba637eb664a7dec75e653c3af545f17f54f435",
+   "q": [
+    198,
+    198
+   ],
+   "s": 195,
+   "page": 198,
+   "box": [
+    125.03781127929688,
+    385.5,
+    470.0168762207031,
+    514.1484375
+   ],
+   "kind": "עיבוד",
+   "title": "חישוב עץ ביטוי בוליאני (2015, שאלה 1)"
+  },
+  {
+   "index": 109,
+   "id": "bt-expression-D1",
+   "key": "[\"binary-tree\",\"bt-expression\",\"question\",\"bt-expression-D1\"]",
+   "markup": "c5e5a167bced9247bc8ccbf6285d7e3cacea51e954938eac24028b8703270a59",
+   "q": [
+    206,
+    206
+   ],
+   "s": 203,
+   "page": 206,
+   "box": [
+    125.03258514404297,
+    219.0,
+    470.0220947265625,
+    373.3828125
+   ],
+   "kind": "מקורי",
+   "title": "עץ ביטוי חשבוני"
+  },
+  {
+   "index": 113,
+   "id": "bt-bagrut-2019-range-D1",
+   "key": "[\"binary-tree\",\"bt-bagrut-2019-range\",\"question\",\"bt-bagrut-2019-range-D1\"]",
+   "markup": "7903c87b153924393f282578e1c55e6ab013492105d9ba383e4bb0ad96beb422",
+   "q": [
+    216,
+    216
+   ],
+   "s": 213,
+   "page": 216,
+   "box": [
+    125.02734375,
+    402.0,
+    470.0273132324219,
+    486.09375
+   ],
+   "kind": "עיבוד",
+   "title": "עץ טווחים מסודר (2019, שאלה 6)"
+  }
+ ],
+ "files": {
+  "content.csv": "7d0bc01970df4ad0be697dfacfe9b52908adc70a7d3bd6b2eb06d9eb97f3ca50",
+  "decision-log.csv": "17748d7c1b9dc6d6db36688fd7f1d53d19409267ab038342208b44107fcc1711",
+  "index.html": "1045725451e4691ce018eb2056dfc36e683b69c5b2362f7c8b5e240051ebafc8",
+  "question.pdf": "144d04036fc8d073e451f6101717f2a10da9919b86472594f1b97230080067c0",
+  "solution.pdf": "8363afa8733b657f1a0a6cd4d359d6c4f21d1ebd30474e16eac10a34839f9688",
+  "views/0-a4.png": "1b4934e87a8302214b8cd06b9d8b5fcbfd2715e49655e74d3d4c9acc85f7eabb",
+  "views/0-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/0-mobile.png": "9ca286f95dda0aa537c9146786c5aa6e32aecad67447af9012f11b528553ca85",
+  "views/1-a4.png": "6931d8214599752d2df450427f08562f9ac6ee5086a363af54dd4bffd9a2eee7",
+  "views/1-desktop.png": "6a043cd595505e4aa2885eef4307b6d7b6d806ca84d16f7a4a69e02bf4e7a3be",
+  "views/1-mobile.png": "f87de2cb1b45bc7bc9a0bff72031c7632f6c52dcc3bc376bdb1c9cca180e6919",
+  "views/104-a4.png": "2d7626da448f9e84a45103c972a0bef6dcf0b8f61a00596a7e452dec11060e1d",
+  "views/104-desktop.png": "06c04905f44369a7b527e129da956f96da37dc72d91fcf8eb2883a005ddd30bb",
+  "views/104-mobile.png": "ca8f74aa172735ce6374f62f34b49b4905ce39f3e055d0b3a18de9f5543556fa",
+  "views/106-a4.png": "0faf073b47ccad8d187feb7dca0235b13a01205994b3258b011c7a01b99c1e9a",
+  "views/106-desktop.png": "39622ed7eaa6dd060427145691403840de6f2317b1a8c7bf8628af5b19f064ac",
+  "views/106-mobile.png": "fa32a7e21f40b813c9cbc04fba9cb00e9a837a3c673bc1e2a4f17a6106be7459",
+  "views/107-a4.png": "d45347c753ee9629e5c35b07652848024a91fab5b5f8b770800713acd1422710",
+  "views/107-desktop.png": "0880d23a60e5fc4450365333e46fb76c4ef7498125c119b0f95f192b027f7c18",
+  "views/107-mobile.png": "46e6523d76e099989f85a3b0235df311687f7c4e9d583c67baea3facd1ff34d9",
+  "views/109-a4.png": "aaf08ac811b30b0797d369eea6f7ca387537847dcd21ab1e0e5c8ab2184d078f",
+  "views/109-desktop.png": "c93ec5d73e43ee6bedc8008557a3bfe9b2fd588130885c5a52584725eb37da3f",
+  "views/109-mobile.png": "cf686adfc275720275c0b130836d9078ee357503a3619ecc826f748d85f3d062",
+  "views/113-a4.png": "ebf3db16c15666e30de27644140dffefbfca1bc5e57fe3edd2ff24f187603eb6",
+  "views/113-desktop.png": "2c3730e59ba7b7a3bbddfe092c56a5999113e24e9acdc7185f659f437f3cff46",
+  "views/113-mobile.png": "8a35d1e73752a7edca0a5bfa71d3c7c52209fda794140c88a16499595263af16",
+  "views/14-a4.png": "876fb7a45faedfd8daec6ecbb81b48e3935a5d8e5f255561d4c05f3a0d619e82",
+  "views/14-desktop.png": "6a043cd595505e4aa2885eef4307b6d7b6d806ca84d16f7a4a69e02bf4e7a3be",
+  "views/14-mobile.png": "f87de2cb1b45bc7bc9a0bff72031c7632f6c52dcc3bc376bdb1c9cca180e6919",
+  "views/15-a4.png": "aae00eb4bdc78c3acd6786ccbf99afb3bbdaf328709cfa793c35c55a6f9febb5",
+  "views/15-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/15-mobile.png": "9ca286f95dda0aa537c9146786c5aa6e32aecad67447af9012f11b528553ca85",
+  "views/16-a4.png": "360191dc922c6797ae834615508d66c90721064d0e7fa241304cf44ca7eae50b",
+  "views/16-desktop.png": "ef2fda29abccd81bf001db4a57d44ab9de1d545aacae30d98fa6f1b15d2d5e73",
+  "views/16-mobile.png": "1f9ee6b34ba2c1ca6aafd953ea836728908f10ff35bb9758bb4450b7b00c60f5",
+  "views/17-a4.png": "4271dd817994ee34ac299ff506b8341c8bbf3cd9cbaec5a0c5a78b225ffc8ab3",
+  "views/17-desktop.png": "9921377d0c5f0f2a138e1916d0ba62ad482f80572586ffccc9ba8bd196892910",
+  "views/17-mobile.png": "e41e0a708f665b17439f014a5ffce6cfd05286e7ed67cd00c6fcec6edcdd0c00",
+  "views/18-a4.png": "2322b9b6f0c1d3c45f39ee5eca1b1531360d05d72e7f8b90f9d3f332a056929a",
+  "views/18-desktop.png": "6a043cd595505e4aa2885eef4307b6d7b6d806ca84d16f7a4a69e02bf4e7a3be",
+  "views/18-mobile.png": "ef64659f962b7279e757733e94dc4e89946e3704fc849446483c47f60f36e3bd",
+  "views/2-a4.png": "6931d8214599752d2df450427f08562f9ac6ee5086a363af54dd4bffd9a2eee7",
+  "views/2-desktop.png": "6a043cd595505e4aa2885eef4307b6d7b6d806ca84d16f7a4a69e02bf4e7a3be",
+  "views/2-mobile.png": "f87de2cb1b45bc7bc9a0bff72031c7632f6c52dcc3bc376bdb1c9cca180e6919",
+  "views/3-a4.png": "1618318fdb68b95d18e4a827bbb2250aa5ac1e609e7902b684c74f44b3821729",
+  "views/3-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/3-mobile.png": "d51d42868b74fea8d8335bdac332d91640b1b5ee09c65c069310a96ccc225168",
+  "views/36-a4.png": "9036553e8548a512fedf3b4863dea101b6d516352ccc7bfbe6091969d9a8c6ac",
+  "views/36-desktop.png": "1eb6ba2357fa10f870cd10f7e1da60ff80fad28b5af11f61caa9fdd1dd712c38",
+  "views/36-mobile.png": "0dd87005ad2597769873a9a23836c2ff41bf03ca8a703b1d44ca96ff658a0166",
+  "views/37-a4.png": "7c23f9e286cc4ed46ccf65810e76526743826e7757eae7749c13a7d1a381490f",
+  "views/37-desktop.png": "645d2e05547ac18cf956c03b66c7c025a3e74a6de7645ac06600cdc471a8e933",
+  "views/37-mobile.png": "39ea10e6f1024b1eb872eb0713d4967fb33e371de7c3a442062dc0f68a598434",
+  "views/38-a4.png": "bf0ab10cc8177787d2fc7a43b464f745d2f46af7a4f6f70be5cb7210ecbdedfe",
+  "views/38-desktop.png": "ef2fda29abccd81bf001db4a57d44ab9de1d545aacae30d98fa6f1b15d2d5e73",
+  "views/38-mobile.png": "c774327081ddc48f567494a6e52f3e926ada26c7fca6214e69991eeeb4764b5a",
+  "views/39-a4.png": "4090c63db576d2b9884515cf92cd2a9d297ab587e884d85ff83c9532d2bb5717",
+  "views/39-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/39-mobile.png": "9671b6a91da452931a05e80cdd1c25113877a985481c1d1cc4ef9d51c230ad95",
+  "views/4-a4.png": "1618318fdb68b95d18e4a827bbb2250aa5ac1e609e7902b684c74f44b3821729",
+  "views/4-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/4-mobile.png": "9ca286f95dda0aa537c9146786c5aa6e32aecad67447af9012f11b528553ca85",
+  "views/40-a4.png": "b666080933662a4103e52d1f0f83fb38d6b1514db5076ace0f6513243a7fa1d1",
+  "views/40-desktop.png": "19bfbec6e3a8ae8298d0014a6618deb14ef652eb58f0b51018a25fb82e2b42ae",
+  "views/40-mobile.png": "cee2c047e1c5cd2e6addcf9c3a9a4b3237a27c7866d7eb11d160113f4d0a8204",
+  "views/41-a4.png": "0c9a648a26425ecd514f2b65eda7f93aed4459144f10f8d855534199f653bdf5",
+  "views/41-desktop.png": "ef2fda29abccd81bf001db4a57d44ab9de1d545aacae30d98fa6f1b15d2d5e73",
+  "views/41-mobile.png": "c774327081ddc48f567494a6e52f3e926ada26c7fca6214e69991eeeb4764b5a",
+  "views/42-a4.png": "dff1638f3fedd230cef6043cb62eeb82493c84233b2eb1e996c09df79443da96",
+  "views/42-desktop.png": "3d6f806086912e730fdcd177f7a9592900229e1c0e209e4ac6b25491db7e9c4b",
+  "views/42-mobile.png": "15bb74053a2fa74bcfae3d3f3fed935f7f406731757289de73273113c1364214",
+  "views/43-a4.png": "9dc09b3579045646ec5b361b0425cc1c871324a43055b83c1825e3370d3d25fa",
+  "views/43-desktop.png": "ce26b875109a3ab1dfb9baf7efeb7eb95df6764a70e82e1e658f88d55ff30050",
+  "views/43-mobile.png": "9bb5fc89b7b1567ef157def51250958e89ce1b8b40e2227bbbc996e603f34236",
+  "views/44-a4.png": "09dcaf006459318e42e97eb00ed15f8bf18454dbda877a6d7b93f6c668963ea7",
+  "views/44-desktop.png": "733a5d4d20fd0192770b13bbabf296057a29533368b605248832923b4306198d",
+  "views/44-mobile.png": "3fa30a8d5d89463baa54be193ae33d93faa24e874e6963fd00225c4f2538958b",
+  "views/46-a4.png": "f2ae048d1928f344ec3b8df8d85edba314426a795768cc68573392ae5100ecd8",
+  "views/46-desktop.png": "ff8c250cf352ca198dcdc448ab836c91019a6c46c9b31faf3cfa2ac4dda69456",
+  "views/46-mobile.png": "c755413d85b243b4d82a6b86b8cda07e72113e0b8f0ec557f366a3f85dad410f",
+  "views/5-a4.png": "ee27febad21b96296133370ef4e4acb93616d3625904f2f3a80e5d8c00105fba",
+  "views/5-desktop.png": "96ab377c1539fa725e9d6d64eef935cdb465e1e5eb38ee393c2d9c6cfa51830f",
+  "views/5-mobile.png": "ca2cca91c20f5af4096954434edfb97000ed703ed8cbe6ebee3528f4dc4a9753",
+  "views/50-a4.png": "c41fad681dd56a1240b15a12f09358fa84e3b535bd772d642d7d7a883bf82862",
+  "views/50-desktop.png": "f81751ae0051afc946be941a34b04f9c9ac1088fbea1e6400de6fbd4bde37ae6",
+  "views/50-mobile.png": "39a3cefd08427d253e73e7079176eee5ad9060f2b5efe10acfa43e833ae4bfd6",
+  "views/51-a4.png": "bb4e630fe20f87497566b11ca6cad21c04bb13429c45dc062259eb3eca2e14b7",
+  "views/51-desktop.png": "cdf22ee7dd10341d9fa61830801c09d02bb590291378a86081e8f7995055c287",
+  "views/51-mobile.png": "3b751a59ff49328eabb320a96f322312ec5933622dd4e4e0177499983463b7ca",
+  "views/52-a4.png": "43fd5aa2e23612fcf3cf45e2b7e5e832de4e84995cb18a79038f9092d4ee2ef6",
+  "views/52-desktop.png": "88c98caa0be6fcafb2804518cceb6d9db708526ab8f3f7292894d0dab4cd2978",
+  "views/52-mobile.png": "ab86122ccf73e57412e6a9f53cf22e491f95ac78fc2e1ce5a54b665c4c46da20",
+  "views/53-a4.png": "7e7e95cb9f3a0192fa14da346095d7397af5b9198faae505cc05305eb0970e3b",
+  "views/53-desktop.png": "6a043cd595505e4aa2885eef4307b6d7b6d806ca84d16f7a4a69e02bf4e7a3be",
+  "views/53-mobile.png": "f87de2cb1b45bc7bc9a0bff72031c7632f6c52dcc3bc376bdb1c9cca180e6919",
+  "views/54-a4.png": "b70c5c590effff15f3fa52d4d00d102474d30e4baf6aff83b70e5aa3bfa457d9",
+  "views/54-desktop.png": "ed508ec83851f7dd0a3736b3062a2095fa0b398265dfab9ae96673033cceb9cc",
+  "views/54-mobile.png": "0433fdfaedbaad500ca421006ee6da792a24da883ef1c339dfa59891322628fd",
+  "views/55-a4.png": "85fa13fb7c5813b6ed16dc778bd4bd7dbe2019af960c53f6b05f00ab4cdcb9c8",
+  "views/55-desktop.png": "edbb2a02be0da99a108ecc589b82c5dbcc9efdeabba0fd8e830b16168fc05ca2",
+  "views/55-mobile.png": "4d71ba09cf03f77126bab58d682c4f22880558062a3418472dd332062a98938d",
+  "views/56-a4.png": "7bb7d9cf953e95bfb7bc65e7eaf03a6fb1031198b52da875b62a6980f0a923c8",
+  "views/56-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/56-mobile.png": "9671b6a91da452931a05e80cdd1c25113877a985481c1d1cc4ef9d51c230ad95",
+  "views/57-a4.png": "d2db115616412302b7874660903be03ddcaba9a14e62b3824301ee3825363e01",
+  "views/57-desktop.png": "e9f9e50cce57721c2463e65f372006994dbc35234ff2e791e3401b8ea95653a9",
+  "views/57-mobile.png": "e3877e778dd47e56d4349f5ecf4190875ea99422625f89169edba5f7a3d79996",
+  "views/58-a4.png": "97875f52c7bdaf65bee9515b9c30f6f3f4154838011e0d3e419028c6dcf68ecb",
+  "views/58-desktop.png": "f689d27cc991f43af1686d092c88745642d6aad3d0f200d9d79dc43ebba56b15",
+  "views/58-mobile.png": "9ef630b6c843915b72d9b8a8f1f10d726736fdbac20bb449e58d518036501b5a",
+  "views/59-a4.png": "d11536d3c1f01ceb159b0cc8446332938be4b69cad424277b6510d65b6dca4a5",
+  "views/59-desktop.png": "feef4cc6a0633d0eeb810c5876042136ee491a21fe6b1b5d39c2913a317ccbfe",
+  "views/59-mobile.png": "f59c18ad4f1109950e2c0125903b04700df2099572a31fd992fba1d4fa04fd2c",
+  "views/6-a4.png": "3f6722ce8949264db2b1e8c12893e65a1e45119a3117472cb975d253040ed4b7",
+  "views/6-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/6-mobile.png": "9ca286f95dda0aa537c9146786c5aa6e32aecad67447af9012f11b528553ca85",
+  "views/60-a4.png": "d5c9f554f33cadcdd0216e6117fea8b13ca15e366b16d3069a89162cc8c36048",
+  "views/60-desktop.png": "d56bb05a9aab8531a8714cfccd06c61ff4d0ceac818b4a9df4b8aac309f3dfce",
+  "views/60-mobile.png": "c9819ce4ea66ec847288088aa88de1dbc63438d0ad246a69f8ccd4b769715e47",
+  "views/61-a4.png": "14d428277c8338518eb3ba6a63c0dcb40d959ca9564f2a744fac036f96aeb351",
+  "views/61-desktop.png": "27afb5fd419179724242751e20e232cd208dbd298dba9d5ee25d6d5d06460b92",
+  "views/61-mobile.png": "256649242e6fe774598d9fbaaaf1ad33f1a77754d5ba994ebddbb12d4531f214",
+  "views/63-a4.png": "3f56fa15754888726ce13981196ce5d8dc8f9847b6b6156421bd59fcd112b925",
+  "views/63-desktop.png": "a932421c8971af06ea838a885662681b6f9ef8285186fa1f58e72ba024e4357a",
+  "views/63-mobile.png": "9f7abccd7a6a51bb25b7a7fd856af7b5d7ff771973581df067f0b2cdb4aa37fb",
+  "views/64-a4.png": "752082a67d4e9a961bd54affe98dc5b8ae16efa0d7da51841cf8361b275179e2",
+  "views/64-desktop.png": "3515cf9cf26bc5460098800582a3180ec63feb48a4169b2563f119a1a74d0441",
+  "views/64-mobile.png": "c7e10ed3ed129f2afd35b5c1a7703c95229a7e8a7f789408254a6a0535ed60a9",
+  "views/67-a4.png": "09d796645f0b6a119d124b591d7e92fc2603914c475bb65dff2a93005909d929",
+  "views/67-desktop.png": "b1cf27b816363aa7e2367ba1969b9b7fbeb345fdc0bd217799865abed3389f86",
+  "views/67-mobile.png": "24ac6a56ab1ee548f326239d39f12bd100d4369d905ae2905777bd60f1fc8b9c",
+  "views/68-a4.png": "a31269f588692697a2cbc501d1c7fca7ea41dad06564ba2b80647a9e6573ee3b",
+  "views/68-desktop.png": "ef2fda29abccd81bf001db4a57d44ab9de1d545aacae30d98fa6f1b15d2d5e73",
+  "views/68-mobile.png": "aaa1bb68e6da4eaf7de9d6367b9c819c1aaad13b97fd6d1ceef56754772d5eb6",
+  "views/69-a4.png": "16ad985b4bd8c38538be050d73aa854e89f04f3c263b5889682f7f1883f2900d",
+  "views/69-desktop.png": "169e6a757bf0f1e9fd0923d0b855cf34aea4a9535a5924941bd83c590e1eb4bb",
+  "views/69-mobile.png": "9671b6a91da452931a05e80cdd1c25113877a985481c1d1cc4ef9d51c230ad95",
+  "views/7-a4.png": "5e94d71fb1ab446a976978c888ca408f75fbf3e9aca5e00f9dbd19d5d4ce1f51",
+  "views/7-desktop.png": "ed508ec83851f7dd0a3736b3062a2095fa0b398265dfab9ae96673033cceb9cc",
+  "views/7-mobile.png": "681234fcba53e3136d42af6e7c0820ddbc9558c956f285121e688684df7f2b7a",
+  "views/70-a4.png": "1d3c5d164c6b017c47da569cec7ec878b34f63f3a9764552f94fa1c6338bb2ea",
+  "views/70-desktop.png": "969cf215d627abd0a2a04f945e81069440a795ddbdffa689cdaa825858bd0e74",
+  "views/70-mobile.png": "6adbc96ee28c3ecad5cf5a1e530874f788d3c98d096ab9b6104d8b611f385942",
+  "views/71-a4.png": "c2c3392202203a50d8cc35262d43766f66ccc8c99b9c8a5f0a9f99452171d5b6",
+  "views/71-desktop.png": "d8acf078dd5202b2a6b0fea1ccef0874007548ca6221e2b976aac94b63ca075b",
+  "views/71-mobile.png": "a82da54aba10e9a51c78e1cf5faccd1f7fc12097fa39223e9680821f264a4a00",
+  "views/73-a4.png": "fa9ed2376d6ff763de6a84cd9b75dcc02ab8c1fa4b4bcf87acf9d4bc55f8f978",
+  "views/73-desktop.png": "4a19dbec258868ae398b34ef4ff45b1927ba6ffce41b03211af12e16428e0887",
+  "views/73-mobile.png": "a42e7cfa96b7f9b49dbc4dd6800b8bab0e92d8efe1b823a8b9507924e8e606fb",
+  "views/76-a4.png": "44db7e4df77f180a85d9a127b2d738161686102b5745c23814d000c62ff55a71",
+  "views/76-desktop.png": "e79a98a279bb13507e2c0e475f23e87552f670505b40a8f2af7ed385b3505573",
+  "views/76-mobile.png": "e1f443ab7047139e79586d0c72be0bf29c0971ddbfdfb74bef1439a0afac087c",
+  "views/77-a4.png": "fc831a84903c6c3e79431e1aacbb0c535ae60bd4fbfc304d743423c3802f2aa4",
+  "views/77-desktop.png": "74bcb7d6af27be8dfbcd95d1d47fce05716961bcae60b53e9ad893852832511f",
+  "views/77-mobile.png": "9e7b88960ae05b5aeb1a2c5912d4bbf98795b036685aee3613c341011636ba96",
+  "views/78-a4.png": "5f91a19bd484c1f02b7b6b15c4b874cfef81bb649e4e1bfdbbb98eb766130c22",
+  "views/78-desktop.png": "e7a1bda9f8b42ec497b8f945588a65de4e3447d9c6972389f3db1128299f14f7",
+  "views/78-mobile.png": "894a4dc6c10e6298f3827eaf0a5aeba14360278447425e1eecc457ade1686f77",
+  "views/79-a4.png": "1f2e910def949bcfcb466290e36c290f43f3a4cc1d46ca4cdae7de6505ed83e8",
+  "views/79-desktop.png": "a2a5c52b824cd936d09563685886f85a729ad91b8af0342d44569f3b36e9ae69",
+  "views/79-mobile.png": "122f49a251a5cf9ef7765889668ee3f79ff14bc47a9c4d38f4bc61df1bc4ed69",
+  "views/8-a4.png": "7d52ee05682cdbc53e4961fe046c2a1fb62c04153023a909ec4bd1834e255902",
+  "views/8-desktop.png": "ed508ec83851f7dd0a3736b3062a2095fa0b398265dfab9ae96673033cceb9cc",
+  "views/8-mobile.png": "681234fcba53e3136d42af6e7c0820ddbc9558c956f285121e688684df7f2b7a",
+  "views/80-a4.png": "7d2b2400acbcf866dc768f97566d5ac81ee3eb307099c5e6f236c0aa3456db0c",
+  "views/80-desktop.png": "e7a1bda9f8b42ec497b8f945588a65de4e3447d9c6972389f3db1128299f14f7",
+  "views/80-mobile.png": "29c52149531dab16a78f9c02da7e11b549166076e172d32c80c34dd3afa8290f",
+  "views/81-a4.png": "825754ca50fab0c8431da259e59df9a078bb7a5f8ef32adce5dacf4819f10347",
+  "views/81-desktop.png": "4f5b71984e3139fe02f3a0111c212d200eb6373e32df771e6eb96d782c044df8",
+  "views/81-mobile.png": "df0c66ff27cda17ecb9e848d896512a548ba4d1ae4f199085c463816938380ab",
+  "views/82-a4.png": "d866456a4fa905f3d110ea27f909ffc48e29475f3d8632f57ae206a9c6bcce85",
+  "views/82-desktop.png": "0c96b89844c09348d8ef0811c17d90d752b62ae720de337c46bb95e903aa9ced",
+  "views/82-mobile.png": "64a8d3fa0cddacae7854c0ab1120c8f4cb104ae1c6b07e43131213e9c1f64386",
+  "views/83-a4.png": "6f77e5efbccdc39b696d9b30c572a1c6fe4a536a724695cde9c632ac5d087b3b",
+  "views/83-desktop.png": "8dc2c13a56fb7461d5f6445b09c950eed19e8abc8772c480da83ae98dbcc0935",
+  "views/83-mobile.png": "a6d62296d83bfa102d85677330dcec11fbe404e1a4a3acb4be2bb3d92db0cbed",
+  "views/84-a4.png": "5a5769ee14d06ab600fa2867bc99d83b5b098bf8e1ba3da0a0a607d008002796",
+  "views/84-desktop.png": "0590cd00c31eb6442d966cc566464223788d8744e305e0d5019597b8ffaed16c",
+  "views/84-mobile.png": "465553832265189245ffb772311439f3094ec3fd91fefcff522281593b4e18d3",
+  "views/85-a4.png": "ac23a4d05a99fb0ff96380519f2595b2437b61c9f5d6dd56406858357e4b49b5",
+  "views/85-desktop.png": "3291f86ecd54e9982b273baa61f643c26122d61bdc2425fb41fa3ea6c8992006",
+  "views/85-mobile.png": "e45af52929c543e35455708bc4574d9cfe410dcb5799f79369a2669cbb8953ce",
+  "views/86-a4.png": "e67dcf7dd7744638aaf57207614849f2ad91ebbe6e186ea59f65548d5a49f127",
+  "views/86-desktop.png": "4b18a53cd0da04b359e66e0d9b00bfd26ad68f97e4fb6c4db419fee1485bfb1a",
+  "views/86-mobile.png": "975d5c55bd7177485bd0127e0a5fc7baed32122149e5b4514395b461a2a66d9e",
+  "views/87-a4.png": "6124db09391a5faad90aea5f3412a27cfe317c91456691e8bc53243ced527691",
+  "views/87-desktop.png": "7506ab138364491098b079a3cfd2bd12132041e78bed2c4bcd202786f808e8de",
+  "views/87-mobile.png": "c75b8874db6678db0af4b5264c8da43b39f3876e488dad73c0d1321e3bed55be"
+ }
+}
