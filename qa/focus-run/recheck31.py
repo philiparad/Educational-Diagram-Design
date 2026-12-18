@@ -50,13 +50,15 @@ def shot(p,row,width):
     if tree and k!='bt-doc-cross-branch' and not shoham:
         assert not fig.locator('.dd-desc,.bt-mobile-tree,svg desc').count()
         fig.locator('details').evaluate('d=>d.open=true')
+        assert fig.locator('thead th').evaluate_all("hs=>hs.length===4 && hs.every(h=>{let r=document.createRange();r.selectNodeContents(h);return r.getClientRects().length===1 && h.scrollWidth<=h.clientWidth+1})")
         snapshot(fig,f'{base}-{width}-table.png')
         test['rows']=fig.locator('tbody tr').evaluate_all('ts=>ts.map(t=>[...t.cells].map(c=>c.textContent))')
         fig.locator('details').evaluate('d=>d.open=false')
     if rec:
         desc=fig.locator('.dd-desc:visible,.rec-mobile-description:visible')
         assert desc.locator('bdi[dir=ltr]').count()==2
-    if queue:assert card.locator('.example-initial bdi[dir=ltr] code').get_by_text('x = 4',exact=True).count() or 'x = 4' in card.locator('.example-initial').inner_text()
+    if queue:
+        assert card.locator('.example-initial code').evaluate_all("cs=>cs.some(c=>{let r=document.createRange();r.selectNodeContents(c);return c.textContent==='x = 4' && r.getClientRects().length===1})")
     if shoham:
         test['badTokens']=card.locator('pre code').evaluate_all("""codes=>codes.flatMap(c=>{
           const a=[]; const walker=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);
