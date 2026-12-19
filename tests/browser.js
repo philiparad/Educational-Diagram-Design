@@ -8,13 +8,19 @@ await page.goto('http://127.0.0.1:8765/');
 await page.waitForURL('**/examples/v2-gallery/index.html');
 await page.locator('edu-visual[data-ready="true"]').last().waitFor();
 assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),17);
-assert.equal(await page.locator('script[src*="v2.0.0-alpha.14"]').count(),1);
+const galleryTree=page.locator('edu-visual[type="binary-tree"]');
+assert.equal(await galleryTree.locator('g[data-tree-id] > circle').count(),5);
+await galleryTree.getByRole('button',{name:'הבא',exact:true}).click();
+assert.equal(await galleryTree.locator('g[data-tree-id] > circle[fill="#f6ded3"]').count(),1);
+await galleryTree.getByRole('button',{name:'איפוס',exact:true}).click();
+
+assert.equal(await page.locator('script[src*="v2.0.0-alpha.15"]').count(),1);
 await page.getByRole('link',{name:'סטודיו SVG קלאסי (V2)'}).click();
 await page.waitForURL('**/studio-classic.html');
 await page.goto('http://127.0.0.1:8765/studio-v1.3.0.html?bookmark=1#preview');
 await page.waitForURL('**/studio-classic.html?bookmark=1#preview');
 await page.locator('#preview svg').waitFor();
-assert.equal(await page.locator('script[src*="dist/v2.0.0-alpha.14/"]').count(),1);
+assert.equal(await page.locator('script[src*="dist/v2.0.0-alpha.15/"]').count(),1);
 assert.equal(await page.locator('script[src$="src/diagrams.js"]').count(),0);
 for(const type of await page.locator('#type option').evaluateAll(xs=>xs.map(x=>x.value))){
 await page.selectOption('#type',type);assert.equal(await page.locator('#preview svg').count(),1);
@@ -34,7 +40,7 @@ const download=page.waitForEvent('download');await page.click('#'+id);const d=aw
 assert.ok(fs.readFileSync('evidence/diagram.png').subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
 await page.click('#embed');
 const classicEmbed=await page.locator('#embed-code').inputValue();
-assert.match(classicEmbed,/dist\/v2\.0\.0-alpha\.14\/educational-diagrams\.js/);
+assert.match(classicEmbed,/dist\/v2\.0\.0-alpha\.15\/educational-diagrams\.js/);
 assert.doesNotMatch(classicEmbed,/dist\/v1\.3\.0\//);
 await page.screenshot({path:'evidence/hebrew-desktop.png',fullPage:true});await page.emulateMedia({media:'print'});assert.equal(await page.locator('#controls').isVisible(),false);await page.pdf({path:'evidence/a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
 await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth>e.clientWidth));await page.click('#fit');assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.click('#readable');assert.ok(await page.locator('#preview').evaluate(e=>e.scrollWidth>e.clientWidth));await page.screenshot({path:'evidence/mobile-hebrew.png',fullPage:true});
@@ -44,7 +50,7 @@ await page.setViewportSize({width:1200,height:900});
 await page.goto('http://127.0.0.1:8765/examples/integration.html');
 await page.locator('#array[data-ready="true"]').waitFor();
 assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
-assert.equal(await page.locator('script[src*="/dist/v2.0.0-alpha.14/educational-diagrams.js"]').count(),1);
+assert.equal(await page.locator('script[src*="/dist/v2.0.0-alpha.15/educational-diagrams.js"]').count(),1);
 assert.equal(await page.locator('script[src*="/dist/v1.3.0/"]').count(),0);
 assert.equal(await page.evaluate(()=>typeof customElements.get('edu-visual')),'function');
 assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.3.0'); // compatibility API, not bundle version
@@ -253,11 +259,11 @@ await page.locator('#preview edu-visual[data-ready="true"]').waitFor();
 assert.equal(await page.locator('#templates button').count(),16);
 
 const embed=await page.locator('#embed').inputValue();
-const pinned='https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js';
+const pinned='https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.15/educational-diagrams.js';
 assert.ok(embed.startsWith('<script defer src="'+pinned+'"></script>\n<edu-visual '));
 const host=await browser.newPage({viewport:{width:390,height:900}});
 try {
- await host.route(pinned,r=>r.fulfill({path:'dist/v2.0.0-alpha.14/educational-diagrams.js',contentType:'text/javascript'}));
+ await host.route(pinned,r=>r.fulfill({path:'dist/v2.0.0-alpha.15/educational-diagrams.js',contentType:'text/javascript'}));
  await host.setContent('<!doctype html><html lang="he" dir="rtl"><meta name="viewport" content="width=device-width">'+embed);
  await host.locator('edu-visual[data-ready="true"]').waitFor();
  const before=await host.locator('edu-visual svg').evaluate(e=>e.outerHTML);
@@ -351,12 +357,12 @@ const pageAudit=await browser.newContext();
 try {
  const check=await pageAudit.newPage(), requests=new Set();
  const old=/\/dist\/v1\.3\.0\/|\/src\/(?:gallery-assets|diagrams)\.js(?:[?#]|$)/;
- const loader='/dist/v2.0.0-alpha.14/educational-diagrams.js';
+ const loader='/dist/v2.0.0-alpha.15/educational-diagrams.js';
  for(const [pattern,asset] of [
   ['**/cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraph.css','node_modules/jsxgraph/distrib/jsxgraph.css'],
   ['**/cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js','node_modules/jsxgraph/distrib/jsxgraphcore.js'],
   ['**/cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js','node_modules/mathjax/es5/tex-svg.js'],
-  ['https://philiparad.github.io/Educational-Diagram-Design'+loader,'dist/v2.0.0-alpha.14/educational-diagrams.js']
+  ['https://philiparad.github.io/Educational-Diagram-Design'+loader,'dist/v2.0.0-alpha.15/educational-diagrams.js']
  ]) await check.route(pattern,r=>r.fulfill({path:asset}));
  check.on('request',req=>requests.add(req.url()));
  for(const file of html){

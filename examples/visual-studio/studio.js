@@ -1,7 +1,7 @@
 'use strict';
 window.addEventListener('DOMContentLoaded',()=>{
  const $=id=>document.getElementById(id),templates=window.EducationalStudioTemplates;
- const loader='<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js"></script>';
+ const loader='<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.15/educational-diagrams.js"></script>';
  const allowed=new Set(['mode','target','order','active-id','operations','word','solution-visibility']);
  let chosen=templates[0],current=null,valid=false;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
