@@ -5,7 +5,7 @@ An original client-only educational SVG studio inspired by the design and QA met
 ## Run
 Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease. The published studio and starter pages use the pinned V2 runtime, including their old bookmark URLs.
 
-Open [Classic SVG Studio](studio-v1.3.0.html) for the offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. It uses the V2 bundle with the compatibility API. Historically downloaded files and external embeds keep their own pins.
+Open [Classic SVG Studio](studio-classic.html) for the offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. It uses the V2 bundle with the compatibility API. Historically downloaded files and external embeds keep their own pins.
 
 ## Templates
 Array, matrix, linked list, stack, queue, complete binary tree (level order, max 7 nodes), recursion call chain, finite automaton, single UML class, one-stage probability tree, Venn diagram, linear flowchart. Structured templates use JSON; examples are loaded automatically. Stack and queue input starts at top/head respectively. For automata combine parallel transition labels into one edge. Dense automata may require manual review.

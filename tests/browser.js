@@ -10,7 +10,9 @@ await page.locator('edu-visual[data-ready="true"]').last().waitFor();
 assert.equal(await page.locator('edu-visual[data-ready="true"]').count(),17);
 assert.equal(await page.locator('script[src*="v2.0.0-alpha.14"]').count(),1);
 await page.getByRole('link',{name:'סטודיו SVG קלאסי (V2)'}).click();
-await page.waitForURL('**/studio-v1.3.0.html');
+await page.waitForURL('**/studio-classic.html');
+await page.goto('http://127.0.0.1:8765/studio-v1.3.0.html?bookmark=1#preview');
+await page.waitForURL('**/studio-classic.html?bookmark=1#preview');
 await page.locator('#preview svg').waitFor();
 assert.equal(await page.locator('script[src*="dist/v2.0.0-alpha.14/"]').count(),1);
 assert.equal(await page.locator('script[src$="src/diagrams.js"]').count(),0);
@@ -361,7 +363,7 @@ try {
   requests.clear();
   await check.goto('http://127.0.0.1:8765/'+file);
   assert.deepEqual([...requests].filter(u=>old.test(u)),[],file);
-  if(/cs-project-starter|integration|studio-v1/.test(file)){
+  if(/cs-project-starter|integration|studio-classic|studio-v1/.test(file)){
    assert.ok([...requests].some(u=>u.endsWith(loader)),file);
    if(/cs-project-starter/.test(file))assert.equal(await check.locator('edu-diagram[data-ready="true"]').count(),2,file);
   }
