@@ -1,11 +1,11 @@
-# Educational Diagram Design — V2 Gallery and stable V1.3.0
+# Educational Diagram Design — V2 Gallery
 
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
 ## Run
-Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease; existing documents and V1.3.0 URLs are unchanged.
+Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease. The published studio and starter pages use the pinned V2 runtime, including their old bookmark URLs.
 
-Open [V1.3.0 SVG Studio](studio-v1.3.0.html) for the stable offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. Existing production embeds stay pinned; moving the homepage does not migrate them.
+Open [Classic SVG Studio](studio-v1.3.0.html) for the offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. It uses the V2 bundle with the compatibility API. Historically downloaded files and external embeds keep their own pins.
 
 ## Templates
 Array, matrix, linked list, stack, queue, complete binary tree (level order, max 7 nodes), recursion call chain, finite automaton, single UML class, one-stage probability tree, Venn diagram, linear flowchart. Structured templates use JSON; examples are loaded automatically. Stack and queue input starts at top/head respectively. For automata combine parallel transition labels into one edge. Dense automata may require manual review.
@@ -56,7 +56,7 @@ Verify the bundle using `node scripts/build-v2.js --check`. Generate a developme
 
 ### V2 readiness · December 18, 2026
 
-See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and the original dependency failures. The dependency fixes are merged in Educational-HTML-QA after targeted local tests. Hosted CI was not used for that merge. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter loads V2 in compatibility mode; the [V1.3.0 starter](examples/cs-project-starter-v1.3.0.html) is still available. The [independent decision log](https://github.com/philiparad/Educational-Diagram-Design/blob/ef4d270cb3986da32c44eb0b9859df077b1ecbcb/qa/release/independent/decision-log.csv) covers the development copies only. The default change for new projects is not a stable V2 release or a migration of existing banks.
+See the [gallery and private QA follow-up](qa/gallery-review/README.md) for the print fix, 17 gallery decisions and the original dependency failures. The dependency fixes are merged in Educational-HTML-QA after targeted local tests. Hosted CI was not used for that merge. The [readiness report](qa/V2-READINESS-2026-12-18.md) supersedes the historical checkpoints below. Use the [CS starter](examples/cs-project-starter.html) and [authoring guidelines](docs/Educational_Diagram_Design_Guidelines.md). The starter loads V2 in compatibility mode; the [old starter URL](examples/cs-project-starter-v1.3.0.html) serves the same layout on the V2 bundle. The [independent decision log](https://github.com/philiparad/Educational-Diagram-Design/blob/ef4d270cb3986da32c44eb0b9859df077b1ecbcb/qa/release/independent/decision-log.csv) covers the development copies only. The default change for new projects is not a stable V2 release or a migration of existing banks.
 
 ### Historical V2 release verification
 

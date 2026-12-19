@@ -39,7 +39,7 @@ Keep external authoring guidelines synchronized through narrow, reviewed policy 
 
 ## Default for new computer science projects
 
-Use the [V2 CS Starter](../examples/cs-project-starter.html). The [V1.3.0 Starter](../examples/cs-project-starter-v1.3.0.html) remains available for maintenance. Do not use an unversioned URL or treat this prerelease default as blanket authorization to publish student material. If the needed semantics are unsupported, choose a separately verified alternative.
+Use the [V2 CS Starter](../examples/cs-project-starter.html). The [old starter URL](../examples/cs-project-starter-v1.3.0.html) remains valid and now also loads the pinned V2 bundle. Do not use an unversioned URL or treat this prerelease default as blanket authorization to publish student material. If the needed semantics are unsupported, choose a separately verified alternative.
 
 ## CS authoring and regression checklist · 2026-12-18
 
