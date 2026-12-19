@@ -32,7 +32,7 @@ Open [Gallery style](https://philiparad.github.io/Educational-Diagram-Design/exa
 
 For repeatable authoring, start with the matching gallery template, retain its geometry and styles, and replace the example's data and accessible description. Recompute numeric scales and guide lines from the real data; never reuse illustration coordinates as measurements. This pilot supports the upstream four-entity layout and a bounded scatter plot; it does not auto-convert existing documents. Keep JSXGraph for interactive mathematical plots. See the [source and license notes](examples/gallery-style/SOURCES.md).
 
-**Current embed:** use `dist/v1.3.0/educational-diagrams.js` for new Gallery Style embeds. Keep historical pins unchanged; use [the integration demo](examples/integration.html) to verify the new bundle. Interactive mathematical plots still use JSXGraph.
+**Legacy embed:** the immutable `dist/v1.3.0/educational-diagrams.js` remains available for maintenance. New Gallery Style embeds should use the pinned V2 bundle below. Interactive mathematical plots still use JSXGraph.
 
 
 ## V2.0.0-alpha.14 — default for new projects
@@ -46,7 +46,7 @@ The pinned V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-d
   lang="he" title="תור"></edu-visual>
 ```
 
-The bundle retains the legacy API and adds EducationalVisualFoundation, EducationalVisualRenderer, EducationalMathGallery, EducationalMathComponents and the edu-visual element. Math graphs still require separately loaded JSXGraph and MathJax. Node is required only for development tests and bundle generation, not in the browser.
+The [integration demo](examples/integration.html) loads the V2 bundle and demonstrates its compatible `<edu-diagram>` API. The compatibility API still reports its own interface version, 1.3.0; the script URL identifies the V2 bundle. The bundle retains the legacy API and adds EducationalVisualFoundation, EducationalVisualRenderer, EducationalMathGallery, EducationalMathComponents and the edu-visual element. Math graphs still require separately loaded JSXGraph and MathJax. Node is required only for development tests and bundle generation, not in the browser.
 
 - [V2 component gallery](examples/v2-gallery/index.html)
 - [Mathematical gallery](examples/math-gallery/index.html)

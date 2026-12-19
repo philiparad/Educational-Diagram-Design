@@ -36,7 +36,12 @@ await page.setViewportSize({width:1200,height:900});
 await page.goto('http://127.0.0.1:8765/examples/integration.html');
 await page.locator('#array[data-ready="true"]').waitFor();
 assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
-assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.3.0');
+assert.equal(await page.locator('script[src*="/dist/v2.0.0-alpha.14/educational-diagrams.js"]').count(),1);
+assert.equal(await page.locator('script[src*="/dist/v1.3.0/"]').count(),0);
+assert.equal(await page.evaluate(()=>typeof customElements.get('edu-visual')),'function');
+assert.equal(await page.evaluate(()=>EducationalDiagramIntegration.version),'1.3.0'); // compatibility API, not bundle version
+assert.equal(await page.locator('#manual svg[data-edd-style="gallery"]').count(),1);
+assert.equal(await page.getByRole('link',{name:'סטודיו התרשימים V2'}).getAttribute('href'),'visual-studio/');
 assert.equal(await page.locator('#array svg').getAttribute('data-edd-style'),'gallery');
 assert.equal(await page.locator('#array svg text').first().getAttribute('direction'),'rtl');
 await page.fill('#values','21,42');await page.click('#update');
@@ -55,7 +60,7 @@ assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth>e.cli
 await page.locator('#array [data-action="fit"]').click();assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.locator('#array [data-action="read"]').click();assert.ok(await page.locator('#array .viewport').evaluate(e=>e.scrollWidth>e.clientWidth));await page.locator('#array [data-action="plus"]').click();assert.ok(Number(await page.locator('#array').getAttribute('zoom'))>1.05);await page.locator('#array [data-action="read"]').click();assert.ok(await page.locator('#manual .edd-mounted-viewport').evaluate(e=>e.scrollWidth>e.clientWidth));await page.screenshot({path:'evidence/integration-mobile.png',fullPage:true});
 await page.emulateMedia({media:'print'});assert.equal(await page.locator('label[for="values"]').isVisible(),false);assert.equal(await page.locator('#status').isVisible(),false);assert.equal(await page.locator('#array .toolbar').isVisible(),false);await page.pdf({path:'evidence/integration-a4.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'});
 await page.goto('file://'+process.cwd()+'/examples/integration.html');await page.locator('#array[data-ready="true"]').waitFor();assert.equal(await page.locator('edu-diagram[data-ready="true"]').count(),4);
-assert.deepEqual(errors,[]);console.log('V1.2 integration QA passed');
+assert.deepEqual(errors,[]);console.log('V2 integration demo compatibility QA passed');
 
 await page.setViewportSize({width:1200,height:900});
 await page.goto('http://127.0.0.1:8765/examples/gallery-style/');
