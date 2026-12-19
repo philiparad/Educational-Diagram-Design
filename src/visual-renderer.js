@@ -27,7 +27,7 @@ function tree(data,o={}){
    return '<g data-tree-id="'+n.id+'" data-node-value="'+esc(JSON.stringify(n.value))+'">'+content.replace('<text ','<text data-semantic-value="true" ')+'</g>';
   }).join('');
   return edges+nodes;
- }).replace('<svg ','<svg data-semantic-kind="binary-tree" data-tree-root="0" data-tree-size="'+g.nodes.length+'" ');
+ }).replace('<svg ','<svg data-semantic-kind="binary-tree" data-tree-node-style="typed" data-tree-root="0" data-tree-size="'+g.nodes.length+'" ');
 }
 function probability(data,o={}){
  const g=F.probability(data);

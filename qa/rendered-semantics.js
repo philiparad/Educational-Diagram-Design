@@ -53,18 +53,22 @@ function binaryTree(svg){
  const fail=(code,detail)=>errors.push({code,detail});
  const root=svg.getAttribute('data-tree-root'),size=svg.getAttribute('data-tree-size');
  const groups=[...svg.querySelectorAll('g[data-tree-id]')];
+ const typed=svg.getAttribute('data-tree-node-style')==='typed'||
+   svg.getAttribute('data-edd-version')==='2.0.0-alpha.15';
  if(!/^[1-9][0-9]*$/.test(size||'')||Number(size)!==groups.length||groups.length>255)fail('TREE_SIZE',size);
  for(const g of groups){
   const id=g.getAttribute('data-tree-id');
   if(!id||positions.has(id)){fail('NODE_ID',id);continue;}
-  const rect=g.querySelector('rect'),labels=g.querySelectorAll('text[data-semantic-value="true"]');
-  const a=rect?['x','y','width','height'].map(k=>rect.hasAttribute(k)?Number(rect.getAttribute(k)):NaN):[];
-  if(a.length!==4||!a.every(Number.isFinite)||a[2]<=0||a[3]<=0){fail('NODE_GEOMETRY',id);continue;}
-  positions.set(id,{x:a[0]+a[2]/2,y:a[1],bottom:a[1]+a[3]});
+  const shape=g.querySelector('rect,circle'),circle=shape?.localName==='circle',labels=g.querySelectorAll('text[data-semantic-value="true"]');
+  const attrs=circle?['cx','cy','r']:['x','y','width','height'];
+  const a=shape?attrs.map(k=>shape.hasAttribute(k)?Number(shape.getAttribute(k)):NaN):[];
+  if(a.length!==attrs.length||!a.every(Number.isFinite)||a.slice(2).some(v=>v<=0)||shape.hasAttribute('transform')){fail('NODE_GEOMETRY',id);continue;}
+  positions.set(id,circle?{x:a[0],y:a[1]-a[2],bottom:a[1]+a[2],cy:a[1],rx:a[2],ry:a[2],circle}:{x:a[0]+a[2]/2,y:a[1],bottom:a[1]+a[3],cy:a[1]+a[3]/2,rx:a[2]/2,ry:a[3]/2,circle});
   try{
    if(!g.hasAttribute('data-node-value'))throw Error('Missing value');
    const value=JSON.parse(g.getAttribute('data-node-value'));
    if(!['string','number','boolean'].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Invalid scalar');
+   if((typed||circle)&&circle!==(typeof value==='number'))fail('TREE_NODE_SHAPE',id);
    nodes.push({id,value});
    if(labels.length!==1||labels[0].textContent!==String(value))fail('VISIBLE_VALUE_MISMATCH',id);
   }catch(e){fail('INVALID_NODE_METADATA',id);}
@@ -84,7 +88,16 @@ function binaryTree(svg){
   if(b.y<=a.bottom||(side==='L'?b.x>=a.x:b.x<=a.x))fail('TREE_POSITION_MISMATCH',from+' → '+to);
   try{
    const length=p.getTotalLength(),start=p.getPointAtLength(0),end=p.getPointAtLength(length);
-   if(length<=0||Math.hypot(start.x-a.x,start.y-a.bottom)>.5||Math.hypot(end.x-b.x,end.y-b.y)>.5||p.hasAttribute('transform'))fail('EDGE_ENDPOINT_MISMATCH',from+' → '+to);
+   const near=(p,x,y)=>Math.hypot(p.x-x,p.y-y)<=.5;
+   const atClip=(p,m,n)=>{
+    const dx=n.x-m.x,dy=n.cy-m.cy;
+    const fraction=m.circle?m.rx/Math.hypot(dx,dy):Math.min(m.rx/Math.abs(dx),m.ry/Math.abs(dy));
+    return near(p,m.x+fraction*dx,m.cy+fraction*dy);
+   };
+   const clipped=atClip(start,a,b)&&atClip(end,b,a);
+   // Old rectangle-only assets used vertical entry/exit; a circle always requires radial clipping.
+   const axial=!a.circle&&!b.circle&&near(start,a.x,a.bottom)&&near(end,b.x,b.y);
+   if(length<=0||!(clipped||axial)||p.hasAttribute('transform'))fail('EDGE_ENDPOINT_MISMATCH',from+' → '+to);
   }catch(e){fail('EDGE_GEOMETRY',from+' → '+to);}
   edges.push({from,to,role:side==='L'?'left':'right'});
  }
