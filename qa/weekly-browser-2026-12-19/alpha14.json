@@ -1,0 +1,134 @@
+{
+  "browser": "133.0.6943.0",
+  "engine": "chromium",
+  "bundle": "educational-diagrams.js",
+  "checks": [
+    {
+      "language": "he",
+      "state": "initial",
+      "status": "FAIL",
+      "observed": {
+        "logical": "1 / 10 — Factorial(3)",
+        "firstX": 304,
+        "totalX": 275.546875,
+        "count": "1",
+        "isolation": false,
+        "ready": "true"
+      }
+    },
+    {
+      "language": "he",
+      "state": "next",
+      "status": "FAIL",
+      "observed": {
+        "logical": "2 / 10 — Factorial(2)",
+        "firstX": 304,
+        "totalX": 275.546875,
+        "count": "2",
+        "isolation": false,
+        "ready": "true"
+      }
+    },
+    {
+      "language": "he",
+      "state": "reset",
+      "status": "FAIL",
+      "observed": {
+        "logical": "1 / 10 — Factorial(3)",
+        "firstX": 304,
+        "totalX": 275.546875,
+        "count": "1",
+        "isolation": false,
+        "ready": "true"
+      }
+    },
+    {
+      "language": "he",
+      "state": "svg-export",
+      "status": "PASS",
+      "observed": {
+        "matches": true,
+        "labels": [
+          [
+            "Factorial(3)",
+            "180",
+            "69",
+            "ltr",
+            "plaintext"
+          ],
+          [
+            "Top",
+            "180",
+            "30",
+            "ltr",
+            "plaintext"
+          ]
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "state": "initial",
+      "status": "FAIL",
+      "observed": {
+        "logical": "1 / 10 — Factorial(3)",
+        "firstX": 8,
+        "totalX": 28.4375,
+        "count": "1",
+        "isolation": false,
+        "ready": "true"
+      }
+    },
+    {
+      "language": "en",
+      "state": "next",
+      "status": "FAIL",
+      "observed": {
+        "logical": "2 / 10 — Factorial(2)",
+        "firstX": 8,
+        "totalX": 28.4375,
+        "count": "2",
+        "isolation": false,
+        "ready": "true"
+      }
+    },
+    {
+      "language": "en",
+      "state": "reset",
+      "status": "FAIL",
+      "observed": {
+        "logical": "1 / 10 — Factorial(3)",
+        "firstX": 8,
+        "totalX": 28.4375,
+        "count": "1",
+        "isolation": false,
+        "ready": "true"
+      }
+    },
+    {
+      "language": "en",
+      "state": "svg-export",
+      "status": "PASS",
+      "observed": {
+        "matches": true,
+        "labels": [
+          [
+            "Factorial(3)",
+            "180",
+            "69",
+            "ltr",
+            "plaintext"
+          ],
+          [
+            "Top",
+            "180",
+            "30",
+            "ltr",
+            "plaintext"
+          ]
+        ]
+      }
+    }
+  ],
+  "production_release_approval": false
+}
