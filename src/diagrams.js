@@ -27,7 +27,14 @@ function render(type,input,opts={}){
  }else if(type==='stack'||type==='recursion'){
  const a=list(input);H=a.length*65+110; a.forEach((v,i)=>{let y=65+i*65;box(260,y,240,50,i===0);txt(380,y+31,v);if(type==='recursion'&&i<a.length-1)line(380,y+50,380,y+62,true)});txt(380,42,type==='stack'?'Top':'Call order',13,'middle','caption');if(type==='recursion')txt(380,H-20,'Base case',13,'middle','caption');
  }else if(type==='tree'){
- const a=list(input);if(a.length>7)throw Error('Binary tree supports up to 7 nodes.');W=1000;H=340;const p=a.map((v,i)=>{let d=Math.floor(Math.log2(i+1)),j=i-(2**d-1);return [(j+.5)*W/2**d,70+d*105]});p.forEach(([x,y],i)=>{if(i){let [X,Y]=p[Math.floor((i-1)/2)];line(X,Y+28,x,y-28)}});p.forEach(([x,y],i)=>{circle(x,y,28,i===0?warm:'#ffffff');txt(x,y+5,a[i],a[i].length>5?9:16)});
+ const a=list(input);
+ if(a.length>7)throw Error('Binary tree supports up to 7 nodes.');
+ W=1000;H=340;
+ // The classic comma-separated input is untyped; only finite decimal numeric tokens are numbers.
+ const p=a.map((v,i)=>{const d=Math.floor(Math.log2(i+1)),j=i-(2**d-1),numeric=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v)&&Number.isFinite(Number(v));return {x:(j+.5)*W/2**d,y:70+d*105,numeric,w:Math.min(160,Math.max(66,v.length*8+24))};});
+ const port=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,t=a.numeric?28/Math.hypot(dx,dy):Math.min(dx?a.w/2/Math.abs(dx):Infinity,24/Math.abs(dy));return [a.x+t*dx,a.y+t*dy]};
+ p.forEach((b,i)=>{if(i){const a=p[Math.floor((i-1)/2)];line(...port(a,b),...port(b,a));}});
+ p.forEach(({x,y,numeric,w},i)=>{if(numeric)circle(x,y,28,i===0?warm:'#ffffff');else box(x-w/2,y-24,w,48,i===0);txt(x,y+5,a[i],a[i].length>6?12:16);});
  }else if(type==='automata'){
  const d=json();if(!Array.isArray(d.states)||d.states.length<2||d.states.length>5||new Set(d.states).size!==d.states.length||!d.states.includes(d.start)||!Array.isArray(d.accept)||d.accept.some(s=>!d.states.includes(s))||!Array.isArray(d.edges))throw Error('Invalid states/start/accept/edges');d.states.forEach(s=>{label(s);if(s.length>8)throw Error('State label too long')});W=1000;H=290;const p=s=>100+d.states.indexOf(s)*180;line(p(d.start)-75,145,p(d.start)-37,145,true);let seen=new Set();d.edges.forEach(e=>{if(!Array.isArray(e)||e.length!==3||!d.states.includes(e[0])||!d.states.includes(e[1])||!label(e[2])||e[2].length>12||e[2]==='ε')throw Error('Invalid transition');let key=e[0]+'\0'+e[1];if(seen.has(key))throw Error('Combine parallel transition labels.');seen.add(key);let x=p(e[0]),X=p(e[1]);let path=x===X?`M${x-20} 118 C${x-65} 25 ${x+65} 25 ${x+20} 118`: `M${x+(X>x?30:-30)} ${X>x?130:160} Q${(x+X)/2} ${X>x?45:245} ${X+(X>x?-35:35)} ${X>x?130:160}`;parts.push(`<path d="${path}" stroke="${muted}" stroke-width="1" fill="none" marker-end="url(#${marker})"/>`);txt((x+X)/2,x===X?57:X>x?77:220,e[2],14)});d.states.forEach(s=>{circle(p(s),145,34);if(d.accept.includes(s))circle(p(s),145,28);txt(p(s),151,s,16)});
  }else if(type==='uml'){

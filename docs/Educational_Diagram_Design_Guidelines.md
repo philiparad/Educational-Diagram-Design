@@ -1,11 +1,11 @@
 # Educational Diagram Design Guidelines — V2 for new authoring, V1.3.0 compatibility
-Default for new projects: V2.0.0-alpha.14. Existing deployments retain their approved pins. Student publication still requires complete applicable release evidence.
+Default for new projects: V2.0.0-alpha.15. Existing deployments retain their approved pins. Student publication still requires complete applicable release evidence.
 ## Technology selection
 Use EDD for static conceptual and data structure diagrams. Use JSXGraph for mathematical plots and interactive geometry; MathJax for mathematical notation. Mermaid remains appropriate for declarative automata and complex logical diagrams. Do not invent a diagram merely for decoration.
 ## Required integration
-For new projects use the immutable-by-policy distribution path `dist/v2.0.0-alpha.14/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
+For new projects use the immutable-by-policy distribution path `dist/v2.0.0-alpha.15/educational-diagrams.js` at https://philiparad.github.io/Educational-Diagram-Design/ (do not overwrite published versions). For offline or archival documents copy the same bundle into the document folder and use a relative script URL. No server, npm, API keys or React are required at runtime.
 ```html
-<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.14/educational-diagrams.js"></script>
+<script defer src="https://philiparad.github.io/Educational-Diagram-Design/dist/v2.0.0-alpha.15/educational-diagrams.js"></script>
 <edu-diagram type="array" data="4,8,2,9" title="מערך חד־ממדי" rtl></edu-diagram>
 ```
 Use JSON in single-quoted attributes for structured diagrams, escaping apostrophes and HTML special characters. Use setAttribute for dynamic input; never interpolate untrusted HTML. Keep source data and diagram output together.
@@ -29,7 +29,7 @@ For new documents enrolled in Educational-HTML-QA, declare `<meta name="edu-diag
 
 ## V2 authoring profile
 
-Use the V2 Studio and V2 Gallery for new projects. Pin V2.0.0-alpha.14. Use native `edu-visual` for interactive V2 diagrams or compatible `edu-diagram` for legacy types such as matrix and Venn. Copy Embed includes the pinned loader; use one loader per page. Preserve existing approved pins. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation.
+Use the V2 Studio and V2 Gallery for new projects. Pin V2.0.0-alpha.15. Use native `edu-visual` for interactive V2 diagrams or compatible `edu-diagram` for legacy types such as matrix and Venn. Copy Embed includes the pinned loader; use one loader per page. Preserve existing approved pins. Keep JSXGraph for mathematical graphs and geometry and MathJax for notation.
 
 V2 extends the candidate library with sparse binary trees, multistage probability, queue/stack traces, recursion, finite automaton simulation without epsilon transitions or automatic trap states, UML inheritance, branching flowcharts and statistical charts. Supported limits are implementation-specific; do not assume arbitrary graph layout or unsupported relationships. Check actual visual output, especially dense diagrams. Use Hebrew RTL for surrounding text and LTR for code and math. Retain existing institutional icon, palette and A4 requirements. No runtime Node, React, server or API key is required.
 
@@ -56,3 +56,6 @@ Use the [CS starter](../examples/cs-project-starter.html) with the pinned V2 bun
 ### Check the rendered label size
 
 A fitting SVG can still be unreadable. Measure the computed font size multiplied by its screen transform and inspect the text sizes in the actual PDF. The two short starter examples use local safeguards of 13 CSS pixels on screen and 10 points in A4 output. These are regression thresholds for these examples. Review longer values, translations, changed viewBoxes and exported files separately. The starter adjusts the displayed labels only for its two exact inputs after the pinned component renders. Do not apply those coordinates to unrelated data.
+
+### Binary tree labels (V2.0.0-alpha.15)
+Native binary trees use circles for finite JSON numbers (including integers and decimals). Strings, including a string such as `"3.5"`, and booleans use the existing rounded rectangles. Traversals, highlights, and SVG exports use the same rule. Classic comma-separated input has no JSON types, so finite decimal numeric tokens are treated as numbers. Other diagram families are unchanged. Previously published bundles remain unchanged.

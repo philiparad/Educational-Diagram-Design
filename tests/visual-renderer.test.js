@@ -98,3 +98,31 @@ assert.equal((rounded.match(/data-point=/g)||[]).length,2);
 assert.ok(!rounded.includes('51.8'));
 assert.match(R.render('flowchart',flow),/viewBox="0 0 [0-9]+ 256"/);
 assert.ok(!/NaN|Infinity/.test(R.render('uml',{classes,relations:[{child:'B',parent:'A'}]})));
+
+// Binary-tree node geometry follows the typed value, not its visible label.
+const typedTree={value:3.5,left:{value:'3.5',left:{value:false}},right:{value:-1.1234567891234567e-160,right:{value:4}}};
+const typed=R.render('binary-tree',typedTree,{activeId:0});
+assert.match(typed,/<g data-tree-id="0" data-node-value="3\.5"><circle[^>]*fill="#f6ded3"/);
+assert.match(typed,/<g data-tree-id="1" data-node-value="&quot;3\.5&quot;"><rect[^>]*rx="6"/);
+assert.match(typed,/<g data-tree-id="2" data-node-value="false"><rect/);
+assert.match(typed,/<g data-tree-id="3"[^>]*><circle/);
+assert.match(typed,/<g data-tree-id="4"[^>]*><circle/);
+assert.throws(()=>R.render('binary-tree',{value:Infinity}));
+const tg=F.treeLayout(typedTree);
+for(const n of tg.nodes){
+ assert.ok(n.y+(n.radius||24)<tg.height);
+ assert.ok(n.x-(n.radius||n.width/2)>0 && n.x+(n.radius||n.width/2)<tg.width);
+}
+for(const edge of tg.edges){
+ const a=tg.nodes[edge.from],b=tg.nodes[edge.to];
+ for(const [p,q] of [[a,b],[b,a]]){
+  const [x,y]=F.treePort(p,q);
+  if(p.radius)assert.ok(Math.abs(Math.hypot(x-p.x,y-p.y)-p.radius)<1e-8);
+  else assert.ok(Math.abs(Math.max(Math.abs(x-p.x)/(p.width/2),Math.abs(y-p.y)/24)-1)<1e-8);
+  assert.ok((b.y-a.y)>(a.radius||24)+(b.radius||24));
+ }
+}
+const legacyTree=require('../src/diagrams.js').render('tree','2.5,text,-3');
+assert.match(legacyTree,/<circle cx="500" cy="70" r="28"/);
+assert.match(legacyTree,/<rect x="217" y="151" width="66" height="48" rx="6"/);
+assert.match(legacyTree,/<circle cx="750" cy="175" r="28"/);

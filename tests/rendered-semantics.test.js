@@ -71,6 +71,7 @@ const {compareModels}=require('../qa/semantic-compare.js');
   await renderTree();await page.locator(selector).first().evaluate((e,[a,v])=>{if(a==='textContent')e.textContent=v;else e.setAttribute(a,v)},[attr,value]);
   const bad=await extract();assert.equal(bad.status,'FAIL');assert.ok(bad.errors.some(e=>e.code===code),JSON.stringify(bad.errors));
  }
+ await renderTree();await page.locator('[data-tree-id="1"] rect').evaluate(e=>{const c=e.ownerDocument.createElementNS(e.namespaceURI,'circle');c.setAttribute('cx',String(+e.getAttribute('x')+40));c.setAttribute('cy',String(+e.getAttribute('y')+24));c.setAttribute('r','24');e.replaceWith(c);});assert.ok((await extract()).errors.some(e=>e.code==='TREE_NODE_SHAPE'));
  await renderTree();await page.locator('[data-tree-to="2"]').evaluate(e=>e.remove());assert.ok((await extract()).errors.some(e=>e.code==='DISCONNECTED_TREE'));
  await renderTree();await page.locator('[data-tree-to="2"]').evaluate(e=>{const p=e.cloneNode(true);p.setAttribute('data-tree-from','3');e.parentNode.append(p)});assert.ok((await extract()).errors.some(e=>e.code==='MULTIPLE_PARENTS'));
  const mqData={queues:[{name:'q',values:[2,'4',true]},{name:'temp',values:[]},{name:'out',values:[9]}]};

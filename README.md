@@ -3,7 +3,7 @@
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
 ## Run
-Open `index.html` to reach the [V2.0.0-alpha.14 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease. The published studio and starter pages use the pinned V2 runtime, including their old bookmark URLs.
+Open `index.html` to reach the [V2.0.0-alpha.15 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease. The published studio and starter pages use the pinned V2 runtime, including their old bookmark URLs.
 
 Open [Classic SVG Studio](studio-classic.html) for the offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. It uses the V2 bundle with the compatibility API. Historically downloaded files and external embeds keep their own pins.
 
@@ -35,9 +35,9 @@ For repeatable authoring, start with the matching gallery template, retain its g
 **Legacy embed:** the immutable `dist/v1.3.0/educational-diagrams.js` remains available for maintenance. New Gallery Style embeds should use the pinned V2 bundle below. Interactive mathematical plots still use JSXGraph.
 
 
-## V2.0.0-alpha.14 — default for new projects
+## V2.0.0-alpha.15 — default for new projects
 
-The pinned V2 browser bundle is versioned at `dist/v2.0.0-alpha.14/educational-diagrams.js`. This prerelease is the default for new authoring and supports both the native V2 and compatible legacy components. It does not change existing embeds. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
+The pinned V2 browser bundle is versioned at `dist/v2.0.0-alpha.15/educational-diagrams.js`. This prerelease is the default for new authoring and supports both the native V2 and compatible legacy components. It does not change existing embeds. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>
@@ -64,4 +64,4 @@ The [Question Bank Inventory workflow](.github/workflows/bank-inventory.yml) cap
 
 ### Verified regression update — December 8, 2026
 
-Inventory run [47903422424](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424) passed all technical steps on commit `819fc72ff712b7755cd5744b884055e5ecfde7c4`: 499/499 independent desktop PNGs matched exactly; mobile capture and native A4 checks passed; 1,409 print pages across ten modes had no near-blank or edge-ink warnings. The earlier three pixel discrepancies and A4 rounding blocker are resolved in this run. Evidence artifact: [16099071533](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424/artifacts/16099071533). Inventory comparison covers 864 questions, 499 diagrams, and 353 extracted semantic models; repeatability is not independent semantic validation. The newer [Diagram QA run 47948360879](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47948360879) passed unit, deterministic build, all distribution syntax, and browser tests on `e466fff34f31cdeaba4cfa926dd8d5c4bb637000`. These are historical development runs. For the staged alpha.14 release, see the coordinated inventory, browser, and companion website checks on the release pull requests.
+Inventory run [47903422424](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424) passed all technical steps on commit `819fc72ff712b7755cd5744b884055e5ecfde7c4`: 499/499 independent desktop PNGs matched exactly; mobile capture and native A4 checks passed; 1,409 print pages across ten modes had no near-blank or edge-ink warnings. The earlier three pixel discrepancies and A4 rounding blocker are resolved in this run. Evidence artifact: [16099071533](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47903422424/artifacts/16099071533). Inventory comparison covers 864 questions, 499 diagrams, and 353 extracted semantic models; repeatability is not independent semantic validation. The newer [Diagram QA run 47948360879](https://github.com/philiparad/Educational-Diagram-Design/actions/runs/47948360879) passed unit, deterministic build, all distribution syntax, and browser tests on `e466fff34f31cdeaba4cfa926dd8d5c4bb637000`. These are historical development runs. For the staged alpha.15 release, see the coordinated inventory, browser, and companion website checks on the release pull requests.

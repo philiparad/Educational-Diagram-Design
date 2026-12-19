@@ -21,10 +21,29 @@ function tree(data){
  nodes.forEach(n=>n.x+=100-min);
  return {nodes,edges,width:Math.max(320,max-min+200),height:160+maxDepth*100};
 }
+function treeLayout(data){
+ const g=tree(data), rowSize=[];
+ for(const n of g.nodes){
+  if(!['string','number','boolean'].includes(typeof n.value)||(typeof n.value==='number'&&!Number.isFinite(n.value)))throw Error('Expected scalar tree values');
+  n.radius=typeof n.value==='number'?Math.max(24,Math.ceil((n.label.length*10+18)/2)):0;
+  rowSize[n.depth]=Math.max(rowSize[n.depth]||24,n.radius);
+ }
+ const centerY=[Math.max(70,rowSize[0]+22)];
+ for(let i=1;i<rowSize.length;i++)centerY[i]=centerY[i-1]+rowSize[i-1]+52+rowSize[i];
+ for(const n of g.nodes)n.y=centerY[n.depth];
+ g.height=centerY.at(-1)+rowSize.at(-1)+66;
+ return g;
+}
+// Clip each connector to the actual node boundary.
+function treePort(a,b){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const t=a.radius?a.radius/Math.hypot(dx,dy):Math.min(dx?(a.width/2)/Math.abs(dx):Infinity,24/Math.abs(dy));
+ return [a.x+dx*t,a.y+dy*t];
+}
 function renderTree(data,opts={}){
- const g=tree(data);let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+escape(opts.title||'Binary tree')+'" viewBox="0 0 '+g.width+' '+g.height+'" data-edd-style="gallery" font-family="'+tokens.font+'"><rect width="100%" height="100%" fill="'+tokens.paper+'"/>';
- for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to];svg+='<path d="M'+a.x+' '+(a.y+24)+' L'+b.x+' '+(b.y-24)+'" stroke="'+tokens.muted+'" fill="none"/>';}
- for(const n of g.nodes){const active=opts.activeId===n.id;svg+='<rect x="'+(n.x-n.width/2)+'" y="'+(n.y-24)+'" width="'+n.width+'" height="48" rx="6" fill="'+(active?tokens.highlight:'white')+'" stroke="'+(active?tokens.active:tokens.ink)+'"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="16" fill="'+tokens.ink+'" direction="ltr" unicode-bidi="plaintext">'+escape(n.label)+'</text>';}
+ const g=treeLayout(data);let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+escape(opts.title||'Binary tree')+'" viewBox="0 0 '+g.width+' '+g.height+'" data-edd-style="gallery" font-family="'+tokens.font+'"><rect width="100%" height="100%" fill="'+tokens.paper+'"/>';
+ for(const e of g.edges){const a=g.nodes[e.from],b=g.nodes[e.to],[x,y]=treePort(a,b),[X,Y]=treePort(b,a);svg+='<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+tokens.muted+'" fill="none"/>';}
+ for(const n of g.nodes){const active=opts.activeId===n.id,fill=active?tokens.highlight:'white',stroke=active?tokens.active:tokens.ink;svg+=(n.radius?'<circle cx="'+n.x+'" cy="'+n.y+'" r="'+n.radius+'"':'<rect x="'+(n.x-n.width/2)+'" y="'+(n.y-24)+'" width="'+n.width+'" height="48" rx="6"')+' fill="'+fill+'" stroke="'+stroke+'"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="16" fill="'+tokens.ink+'" direction="ltr" unicode-bidi="plaintext">'+escape(n.label)+'</text>';}
  return svg+'</svg>';
 }
 function linearSearch(values,target){if(!Array.isArray(values))throw Error('Expected array');const steps=[];for(let i=0;i<values.length;i++){const found=Object.is(values[i],target);steps.push({index:i,value:values[i],found,comparisons:i+1});if(found) return {steps,index:i};}return {steps,index:-1};}
@@ -141,5 +160,5 @@ function callTree(data){
  visit(0);snap('complete',null);
  return {nodes,edges,steps,width:Math.max(320,80+leaf*(cell+32)-32),height:140+maxDepth*110,result:data.result};
 }
-const api={tokens,tree,renderTree,linearSearch,probability,traversal,operations,recursion,callTree,simulateAutomaton,regression};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
+const api={tokens,tree,treeLayout,treePort,renderTree,linearSearch,probability,traversal,operations,recursion,callTree,simulateAutomaton,regression};if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualFoundation=api;
 })(globalThis);

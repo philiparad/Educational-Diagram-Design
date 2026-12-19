@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import fitz,sys
 out=Path(sys.argv[1])
 out.mkdir(exist_ok=True,parents=True)
-pin='dist/v2.0.0-alpha.14/educational-diagrams.js'
+pin='dist/v2.0.0-alpha.15/educational-diagrams.js'
 url='https://philiparad.github.io/Educational-Diagram-Design/'+pin
 with sync_playwright() as pw:
     browser=pw.chromium.launch()

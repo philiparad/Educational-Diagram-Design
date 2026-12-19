@@ -13,13 +13,21 @@ function label(x,y,s,size=16){return '<text x="'+x+'" y="'+y+'" text-anchor="mid
 function node(x,y,w,h,s,active){return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+label(x,y+5,s);}
 function line(x,y,X,Y,marker){return '<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+T.muted+'" fill="none"'+(marker?' marker-end="url(#'+marker+'-arrow)"':'')+'/>'}
 function tree(data,o={}){
- const g=F.tree(data);
- if(g.nodes.some(n=>!['string','number','boolean'].includes(typeof n.value)||(typeof n.value==='number'&&!Number.isFinite(n.value))))throw Error('Expected scalar tree values');
+ const g=F.treeLayout(data);
  return frame(g.width,g.height,o.title||'Binary tree',()=>{
-  const edges=g.edges.map(e=>{const a=g.nodes[e.from],b=g.nodes[e.to];return line(a.x,a.y+24,b.x,b.y-24).replace('<path ','<path data-tree-from="'+e.from+'" data-tree-to="'+e.to+'" data-tree-side="'+e.side+'" ');}).join('');
-  const nodes=g.nodes.map(n=>'<g data-tree-id="'+n.id+'" data-node-value="'+esc(JSON.stringify(n.value))+'">'+node(n.x,n.y,n.width,48,n.label,n.id===o.activeId).replace('<text ','<text data-semantic-value="true" ')+'</g>').join('');
+  const edges=g.edges.map(e=>{
+   const a=g.nodes[e.from],b=g.nodes[e.to],start=F.treePort(a,b),end=F.treePort(b,a);
+   return line(...start,...end).replace('<path ','<path data-tree-from="'+e.from+'" data-tree-to="'+e.to+'" data-tree-side="'+e.side+'" ');
+  }).join('');
+  const nodes=g.nodes.map(n=>{
+   const active=n.id===o.activeId;
+   const content=n.radius
+    ? '<circle cx="'+n.x+'" cy="'+n.y+'" r="'+n.radius+'" fill="'+(active?T.highlight:'white')+'" stroke="'+(active?T.active:T.ink)+'"/>'+label(n.x,n.y+5,n.label)
+    : node(n.x,n.y,n.width,48,n.label,active);
+   return '<g data-tree-id="'+n.id+'" data-node-value="'+esc(JSON.stringify(n.value))+'">'+content.replace('<text ','<text data-semantic-value="true" ')+'</g>';
+  }).join('');
   return edges+nodes;
- }).replace('<svg ','<svg data-semantic-kind="binary-tree" data-tree-root="0" data-tree-size="'+g.nodes.length+'" ');
+ }).replace('<svg ','<svg data-semantic-kind="binary-tree" data-tree-node-style="typed" data-tree-root="0" data-tree-size="'+g.nodes.length+'" ');
 }
 function probability(data,o={}){
  const g=F.probability(data);
