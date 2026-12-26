@@ -107,4 +107,3 @@ for i,im in enumerate(images): sheet.paste(im,((i%2)*760+(760-im.width)//2,(i//2
 sheet.save(OUT/"four-diagrams.png")
 (OUT/"results.json").write_text(json.dumps({"assertions":count,"original_exact":17,"new_diagrams":4,"A4_pages":print_pages,"page_errors":errors,"widths":[320,390,768,1366]},indent=2))
 print("PASS",count,"assertions;",print_pages,"A4 pages; 17 unchanged SVGs")
-
