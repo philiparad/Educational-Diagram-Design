@@ -375,8 +375,23 @@ const {compareModels}=require('../qa/semantic-compare.js');
   return [v('unknown',e,{}),v('array',e,null),v('queue',e,{schema:1,kind:'queue',nodes:[],edges:[]}),v('array',e,{schema:1,kind:'array',nodes:[{id:'0',value:9}],edges:[],ordered:['0']})];
  });
  assert.deepEqual(rejected.map(r=>r.status),['UNAVAILABLE','UNAVAILABLE','FAIL','FAIL']);
+
+ const fourFixtures=[
+ ['sequence',{participants:['A','B'],messages:[{from:'A',to:'B',kind:'call',label:'Get()'},{from:'B',to:'A',kind:'return',label:'5'}]},'[data-message-index="0"] text'],
+ ['layers',{layers:[{title:'Goal',lines:['Max(a)']},{title:'Loop',lines:['return max;']}]},'[data-layer-line="0"]'],
+ ['heatmap',{rows:['r1','r2'],columns:['c1','c2'],values:[[0,1],[2,3]],min:0,max:3},'[data-cell-value="0"] text'],
+ ['data-flow',{nodes:[{id:'a',label:'Input',kind:'source',stage:0,lane:0},{id:'b',label:'Filter',kind:'process',stage:1,lane:0},{id:'c',label:'Output',kind:'sink',stage:2,lane:0}],edges:[{from:'a',to:'b',label:'Input values'},{from:'b',to:'c',label:'Filtered values'}]},'[data-flow-from="a"] text']
+ ];
+ for(const [type,data,mutant] of fourFixtures){
+  const render=()=>page.evaluate(([t,d])=>{document.querySelector('main').innerHTML=EducationalVisualRenderer.render(t,d)},[type,data]);
+  await render();await unified(type,data);
+  await page.locator(mutant).first().evaluate(e=>e.textContent='wrong value');
+  assert.equal((await page.locator('main svg').evaluate((e,[t,d])=>EducationalRenderedSemantics.validate(t,e,d),[type,data])).status,'FAIL');
+  await render();
+ }
+
  const types=await page.evaluate(()=>EducationalRenderedSemantics.supportedTypes);
- assert.equal(types.length,16);assert.deepEqual([...coverage.keys()].sort(),[...types].sort());
+ assert.equal(types.length,20);assert.deepEqual([...coverage.keys()].sort(),[...types].sort());
  const fs=require('node:fs');fs.mkdirSync('evidence',{recursive:true});
  const report={schemaVersion:1,scope:'independent component regression fixtures',technicalStatus:'PASS',releaseStatus:'NEEDS_REVIEW',supported:types.length,verified:coverage.size,components:types.map(type=>({type,verifiedFixtures:coverage.get(type),status:'PASS'})),limitations:['Fixture coverage is not individual diagram or question-bank educational certification.','Visual inspection and independent question-specific expected data remain mandatory.']};
  fs.writeFileSync('evidence/semantic-coverage.json',JSON.stringify(report,null,2));

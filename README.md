@@ -3,7 +3,7 @@
 An original client-only educational SVG studio inspired by the design and QA methodology of [Diagram Design](https://github.com/cathrynlavery/diagram-design). The core renderer does not use upstream code. The optional gallery-style editor uses attributed Diagram Design SVG templates. No API keys, npm packages, or server required for the browser application.
 
 ## Run
-Open `index.html` to reach the [V2.0.0-alpha.15 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease. The published studio and starter pages use the pinned V2 runtime, including their old bookmark URLs.
+Open `index.html` to reach the [V2.0.0-alpha.16 Gallery](examples/v2-gallery/), now the default website entry point. For new projects, use the [V2 Studio](examples/visual-studio/) and the [V2 CS Starter](examples/cs-project-starter.html). V2 remains a prerelease. The published studio and starter pages use the pinned V2 runtime, including their old bookmark URLs.
 
 Open [Classic SVG Studio](studio-classic.html) for the offline editor with English/Hebrew UI, legacy diagram types and SVG, PNG, HTML and print exports. It uses the V2 bundle with the compatibility API. Historically downloaded files and external embeds keep their own pins.
 
@@ -37,7 +37,7 @@ For repeatable authoring, start with the matching gallery template, retain its g
 
 ## V2.0.0-alpha.15 — default for new projects
 
-The pinned V2 browser bundle is versioned at `dist/v2.0.0-alpha.15/educational-diagrams.js`. This prerelease is the default for new authoring and supports both the native V2 and compatible legacy components. It does not change existing embeds. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
+The pinned V2 browser bundle is versioned at `dist/v2.0.0-alpha.15/educational-diagrams.js`. This prior prerelease is retained for approved pinned integrations and supports both the native V2 and compatible legacy components. It does not change existing embeds. Copy the versioned file beside a compatible HTML document and load it with a deferred script:
 
 ```html
 <script defer src="educational-diagrams.js"></script>

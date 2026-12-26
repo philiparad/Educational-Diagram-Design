@@ -276,7 +276,80 @@ function recursionTree(data,o={}){
  return out;
  }).replace('<svg ','<svg data-semantic-kind="recursion-tree" data-recursion-step="'+step+'" data-recursion-phase="'+s.phase+'" data-recursion-active="'+(s.id??'')+'" data-call-count="'+visited.size+'" data-stack-length="'+s.stack.length+'" ');
 }
-function render(type,data,o={}){if(type==='recursion-tree')return recursionTree(data,o);if(type==='multi-queue')return multiQueue(data,o);if(type==='trace-table')return traceTable(data,o);if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
+
+const shortText=(v,n=60)=>typeof v==='string'&&v.trim().length>0&&Array.from(v).length<=n&&!/[\r\n\u0000-\u001f]/.test(v);
+const textWidth=s=>Array.from(s).length*13;
+const mixedLabel=(x,y,s,size=16)=>label(x,y,s,size).replace('direction="ltr"','direction="'+(/^[\s\u0590-\u05ff]*[\u0590-\u05ff]/.test(s)?'rtl':'ltr')+'"');
+function sequenceDiagram(d,o={}){
+ const ps=d?.participants,ms=d?.messages;
+ if(!Array.isArray(ps)||ps.length<2||ps.length>6||!ps.every(p=>shortText(p,32))||new Set(ps).size!==ps.length||!Array.isArray(ms)||!ms.length||ms.length>20||ms.some(m=>!m||!ps.includes(m.from)||!ps.includes(m.to)||m.from===m.to||!shortText(m.label,48)||!['call','return'].includes(m.kind)))throw Error('Invalid sequence diagram');
+ const step=o.step??ms.length-1;if(!Number.isInteger(step)||step<0||step>=ms.length)throw Error('Invalid sequence step');
+ const gap=Math.max(170,...ps.map(p=>textWidth(p)+40),...ms.map(m=>textWidth(m.label)+40)),W=gap*ps.length+24,H=96+ms.length*68;
+ const X=p=>12+gap*(ps.indexOf(p)+.5);
+ return frame(W,H,o.title||'Sequence diagram',id=>{
+ let s=ps.map(p=>'<g data-participant="'+esc(p)+'">'+node(X(p),38,gap-38,44,p,false)+'<path d="M'+X(p)+' 60 V'+(H-24)+'" stroke="'+T.muted+'" stroke-dasharray="5 5"/></g>').join('');
+ for(let i=0;i<=step;i++){const m=ms[i],x=X(m.from),xx=X(m.to),y=100+i*68,sg=Math.sign(xx-x),active=i===step;
+ s+='<g data-message-index="'+i+'" data-message-from="'+esc(m.from)+'" data-message-to="'+esc(m.to)+'" data-message-kind="'+m.kind+'"><path d="M'+(x+sg*3)+' '+y+' H'+(xx-sg*6)+'" fill="none" stroke="'+(active?T.active:T.muted)+'" stroke-width="'+(active?2:1.3)+'"'+(m.kind==='return'?' stroke-dasharray="6 4"':'')+' marker-end="url(#'+id+'-arrow)"/>'+mixedLabel((x+xx)/2,y-12,m.label,15)+'</g>';}
+ return s;
+ }).replace('<svg ','<svg data-semantic-kind="sequence" data-step="'+step+'" ');
+}
+function layersDiagram(d,o={}){
+ const ls=d?.layers;
+ if(!Array.isArray(ls)||!ls.length||ls.length>8||ls.some(l=>!l||!shortText(l.title,40)||!Array.isArray(l.lines)||!l.lines.length||l.lines.length>8||!l.lines.every(v=>shortText(v,65))))throw Error('Invalid layers');
+ const step=o.step??ls.length-1;if(!Number.isInteger(step)||step<0||step>=ls.length)throw Error('Invalid layer step');
+ const W=Math.max(380,...ls.flatMap(l=>[textWidth(l.title)+100,...l.lines.map(x=>textWidth(x)+100)]));
+ const heights=ls.map(l=>54+26*l.lines.length),H=36+heights.reduce((a,b)=>a+b+18,0);
+ return frame(W,H,o.title||'Progressive code layers',()=>{
+ let y=18,s='';
+ ls.forEach((l,i)=>{const h=heights[i];if(i<=step){const current=i===step;
+ s+='<g data-layer-index="'+i+'" data-layer-title="'+esc(l.title)+'"><rect x="20" y="'+y+'" width="'+(W-40)+'" height="'+h+'" rx="7" fill="'+(current?T.highlight:'white')+'" stroke="'+(current?T.active:T.muted)+'"/>'+mixedLabel(W/2,y+24,(i+1)+'. '+l.title,17);
+ l.lines.forEach((v,j)=>s+='<text data-layer-line="'+j+'" x="38" y="'+(y+49+j*26)+'" font-family="'+T.mono+'" font-size="15" direction="ltr" unicode-bidi="plaintext" xml:space="preserve">'+esc(v)+'</text>');s+='</g>';
+ }else{s+='<rect x="20" y="'+y+'" width="'+(W-40)+'" height="'+h+'" rx="7" fill="none" stroke="'+T.muted+'" stroke-dasharray="5 5"/>'+label(W/2,y+h/2,String(i+1),'16');}y+=h+18;});
+ return s;
+ }).replace('<svg ','<svg data-semantic-kind="layers" data-step="'+step+'" ');
+}
+function heatmapDiagram(d,o={}){
+ const rs=d?.rows,cs=d?.columns,v=d?.values;
+ if(!Array.isArray(rs)||!rs.length||rs.length>12||!rs.every(x=>shortText(x,24))||new Set(rs).size!==rs.length||!Array.isArray(cs)||!cs.length||cs.length>12||!cs.every(x=>shortText(x,24))||new Set(cs).size!==cs.length||!Array.isArray(v)||v.length!==rs.length||v.some(row=>!Array.isArray(row)||row.length!==cs.length||row.some(x=>!Number.isFinite(x)||Math.abs(x)>1e9)))throw Error('Invalid heatmap');
+ const min=d.min??Math.min(...v.flat()),max=d.max??Math.max(...v.flat());
+ if(!Number.isFinite(min)||!Number.isFinite(max)||min>max||v.flat().some(x=>x<min||x>max)||Math.abs(min)>1e9||Math.abs(max)>1e9)throw Error('Invalid heatmap range');
+ const colors=['#f5f5f5','#e5edf8','#c8d9ef','#f6ded3','#edb59f'],bin=x=>min===max?2:Math.min(4,Math.floor(5*(x-min)/(max-min)));
+ const w=Math.max(78,...cs.map(x=>textWidth(x)+24),...v.flat().map(x=>textWidth(String(x))+16)),left=Math.max(80,...rs.map(x=>textWidth(x)+28)),W=Math.max(420,left+w*cs.length+22),H=102+rs.length*48;
+ return frame(W,H,o.title||'Heatmap',()=>{
+ let s=cs.map((c,i)=>mixedLabel(left+(i+.5)*w,27,c,15).replace('<text ','<text data-heatmap-column="'+i+'" ')).join('');
+ rs.forEach((r,i)=>{s+=mixedLabel(left/2,60+i*48,r,15).replace('<text ','<text data-heatmap-row="'+i+'" ');v[i].forEach((x,j)=>{const x0=left+j*w,y=36+i*48; s+='<g data-cell-row="'+i+'" data-cell-column="'+j+'" data-cell-value="'+x+'"><title>'+esc(r+' / '+cs[j]+': '+x)+'</title><rect x="'+x0+'" y="'+y+'" width="'+(w-4)+'" height="44" rx="4" fill="'+colors[bin(x)]+'" stroke="'+T.muted+'"/>'+label(x0+(w-4)/2,y+27,String(x),15)+'</g>';});});
+ const yy=50+rs.length*48,sw=40;
+ if(min===max)return s+'<rect x="'+(W/2-20)+'" y="'+yy+'" width="40" height="15" fill="'+colors[2]+'" stroke="'+T.muted+'"/>'+label(W/2,yy+35,String(min),14);
+ for(let i=0;i<5;i++)s+='<rect x="'+(W/2-100+i*sw)+'" y="'+yy+'" width="40" height="15" fill="'+colors[i]+'" stroke="'+T.muted+'"/>';
+ return s+label(W/2-100,yy+35,String(min),14)+label(W/2+100,yy+35,String(max),14);
+ }).replace('<svg ','<svg data-semantic-kind="heatmap" data-min="'+min+'" data-max="'+max+'" ');
+}
+function dataFlowDiagram(d,o={}){
+ const ns=d?.nodes,es=d?.edges;
+ if(!Array.isArray(ns)||ns.length<2||ns.length>15||!Array.isArray(es)||!es.length||es.length>24||ns.some(n=>!n||!shortText(n.id,24)||!shortText(n.label,35)||!['source','process','store','sink'].includes(n.kind)||!Number.isInteger(n.stage)||n.stage<0||n.stage>5||!Number.isInteger(n.lane)||n.lane<0||n.lane>2))throw Error('Invalid data flow');
+ const by=new Map(ns.map(n=>[n.id,n])),cells=new Set(ns.map(n=>n.stage+':'+n.lane));
+ if(by.size!==ns.length||cells.size!==ns.length||es.some(e=>!e||!by.has(e.from)||!by.has(e.to)||by.get(e.to).stage!==by.get(e.from).stage+1||!shortText(e.label,35))||new Set(es.map(e=>e.from+'\u0000'+e.to)).size!==es.length)throw Error('Invalid data flow edge');
+ if(es.some(e=>by.get(e.from).kind==='sink'||by.get(e.to).kind==='source'))throw Error('Invalid source or sink direction');
+ const w=Math.max(160,...ns.map(n=>textWidth(n.label)+30)),gap=Math.max(w+70,...es.map(e=>textWidth(e.label)+90)),cols=1+Math.max(...ns.map(n=>n.lane)),W=Math.max(420,cols*gap+40);
+ const stages=1+Math.max(...ns.map(n=>n.stage)),rows=[56],X=n=>W/2+(n.lane-(cols-1)/2)*gap;
+ for(let i=0;i<stages-1;i++)rows.push(rows[i]+130+es.filter(e=>by.get(e.from).stage===i).length*34);
+ const H=rows.at(-1)+58;
+ return frame(W,H,o.title||'Data flow',id=>{
+ let s='';
+ for(let st=0;st<stages-1;st++){
+ const group=es.filter(e=>by.get(e.from).stage===st);
+ group.forEach((e,j)=>{const a=by.get(e.from),b=by.get(e.to),aa=X(a),bb=X(b),y=rows[st],yy=rows[st+1],rail=y+66+j*34;
+ const dx=bb;
+ s+='<g data-flow-from="'+esc(e.from)+'" data-flow-to="'+esc(e.to)+'" data-flow-label="'+esc(e.label)+'"><path d="M'+aa+' '+(y+24)+' V'+rail+' H'+dx+' V'+(yy-29)+'" stroke="'+T.muted+'" fill="none" marker-end="url(#'+id+'-arrow)"/>'+mixedLabel(aa===bb?Math.min(aa+Math.max(85,textWidth(e.label)/2+12),W-textWidth(e.label)/2-12):(aa+bb)/2,rail-9,e.label,14)+'</g>';
+ });
+ }
+ ns.forEach(n=>{const x=X(n),y=rows[n.stage],fill=n.kind==='process'?T.selected:n.kind==='store'?T.highlight:'white';
+ s+='<g data-flow-node="'+esc(n.id)+'" data-flow-kind="'+n.kind+'"><rect x="'+(x-w/2)+'" y="'+(y-24)+'" width="'+w+'" height="48" rx="'+(n.kind==='source'||n.kind==='sink'?24:5)+'" fill="'+fill+'" stroke="'+T.ink+'"/>'+mixedLabel(x,y+5,n.label,16)+'</g>';});
+ return s;
+ }).replace('<svg ','<svg data-semantic-kind="data-flow" ');
+}
+
+function render(type,data,o={}){if(type==="sequence")return sequenceDiagram(data,o);if(type==="layers")return layersDiagram(data,o);if(type==="heatmap")return heatmapDiagram(data,o);if(type==="data-flow")return dataFlowDiagram(data,o);if(type==='recursion-tree')return recursionTree(data,o);if(type==='multi-queue')return multiQueue(data,o);if(type==='trace-table')return traceTable(data,o);if(type==='linked-graph')return linkedGraph(data,o);if(type==='scatter')return scatter(data,o);if(type==='bar-chart')return bars(data,o);if(type==='flowchart')return flow(data,o);if(type==='automata')return automata(data,o);if(type==='uml')return uml(data,o);if(type==='recursion')return sequence('stack',data,{...o,title:o.title||'Recursion call stack'});if(type==='linked')return linked(data,o);if(type==='binary-tree')return tree(data,o);if(type==='probability-tree')return probability(data,o);if(['array','stack','queue','linked'].includes(type))return sequence(type,data,o);throw Error('Unknown V2 type: '+type);}
 const api={render,frame};
 if(typeof module!=='undefined')module.exports=api;else root.EducationalVisualRenderer=api;
 })(globalThis);

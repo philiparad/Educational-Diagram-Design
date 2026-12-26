@@ -780,8 +780,66 @@ function extract(svg){
  }
  return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:'linked-graph',nodes,edges,references},errors};
 }
+
+function newEducational(svg,expected,type){
+ const errors=[],fail=(code,detail)=>errors.push({code,detail}),groups=s=>[...svg.querySelectorAll(s)],attr=(e,k)=>e?.getAttribute(k),num=(e,k)=>Number(attr(e,k)),eq=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<.5;
+ const center=g=>{const r=g?.querySelector('rect');return r?[num(r,'x')+num(r,'width')/2,num(r,'y')+num(r,'height')/2]:[NaN,NaN]};
+ const text=g=>g?.querySelector('text')?.textContent;
+ const check=(condition,code,detail)=>{if(!condition)fail(code,detail)};
+ if(attr(svg,'data-semantic-kind')!==type)fail('NEW_KIND',type);
+ if(type==='sequence'){
+  const ps=expected.participants,ms=expected.messages,step=expected.step??ms?.length-1;
+  if(!Array.isArray(ps)||!Array.isArray(ms)||!Number.isInteger(step)||step<0||step>=ms.length)throw Error('Independent sequence model required');
+  const pg=groups('[data-participant]'),mg=groups('[data-message-index]'),centers=new Map();
+  check(pg.length===ps.length&&mg.length===step+1&&num(svg,'data-step')===step,'SEQUENCE_MESSAGE_COUNT',type);
+  pg.forEach((g,i)=>{const p=ps[i];check(attr(g,'data-participant')===p&&text(g)===p,'PARTICIPANT_LABEL',i);centers.set(p,center(g)[0])});
+  let last=-Infinity;
+  mg.forEach((g,i)=>{const m=ms[i],p=g.querySelector('path');if(!m||!p){fail('MESSAGE_MISSING',i);return;}
+   check(num(g,'data-message-index')===i&&attr(g,'data-message-from')===m.from&&attr(g,'data-message-to')===m.to&&attr(g,'data-message-kind')===m.kind&&text(g)===m.label,'MESSAGE_VALUE',i);
+   check(!!attr(p,'marker-end')&&!!attr(p,'stroke-dasharray')===(m.kind==='return'),'MESSAGE_STYLE',i);
+   const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength()),sg=Math.sign(centers.get(m.to)-centers.get(m.from));
+   check(eq(a.x,centers.get(m.from)+sg*3)&&eq(b.x,centers.get(m.to)-sg*6)&&eq(a.y,b.y)&&a.y>last,'MESSAGE_DIRECTION',i);last=a.y;
+  });
+ }else if(type==='layers'){
+  const ls=expected.layers,step=expected.step??ls?.length-1;
+  if(!Array.isArray(ls)||!Number.isInteger(step)||step<0||step>=ls.length)throw Error('Independent layers model required');
+  const gs=groups('[data-layer-index]');check(gs.length===step+1&&num(svg,'data-step')===step,'LAYER_COUNT',type);
+  gs.forEach((g,i)=>{const l=ls[i],lines=[...g.querySelectorAll('[data-layer-line]')];
+   check(!!l&&num(g,'data-layer-index')===i&&attr(g,'data-layer-title')===l.title&&text(g)===(i+1)+'. '+l.title,'LAYER_TITLE',i);
+   check(!!l&&lines.length===l.lines.length&&lines.every((e,j)=>num(e,'data-layer-line')===j&&e.textContent===l.lines[j]),'LAYER_LINES',i);
+  });
+ }else if(type==='heatmap'){
+  const {rows,columns,values}=expected;
+  if(!Array.isArray(rows)||!Array.isArray(columns)||!Array.isArray(values)||values.length!==rows.length||values.some(v=>v.length!==columns.length))throw Error('Independent heatmap model required');
+  const min=expected.min??Math.min(...values.flat()),max=expected.max??Math.max(...values.flat()),palette=['#f5f5f5','#e5edf8','#c8d9ef','#f6ded3','#edb59f'];
+  const rowLabels=groups('[data-heatmap-row]'),colLabels=groups('[data-heatmap-column]'),cells=groups('[data-cell-value]');
+  check(num(svg,'data-min')===min&&num(svg,'data-max')===max,'HEATMAP_RANGE',type);
+  check(rowLabels.length===rows.length&&rowLabels.every((e,i)=>num(e,'data-heatmap-row')===i&&e.textContent===rows[i]),'HEATMAP_ROW_LABELS',type);
+  check(colLabels.length===columns.length&&colLabels.every((e,i)=>num(e,'data-heatmap-column')===i&&e.textContent===columns[i]),'HEATMAP_COLUMN_LABELS',type);
+  check(cells.length===rows.length*columns.length,'HEATMAP_CELL_COUNT',type);
+  cells.forEach((g,k)=>{const i=Math.floor(k/columns.length),j=k%columns.length,v=values[i]?.[j],c=center(g),b=min===max?2:Math.min(4,Math.floor(5*(v-min)/(max-min)));
+   check(num(g,'data-cell-row')===i&&num(g,'data-cell-column')===j&&num(g,'data-cell-value')===v&&text(g)===String(v),'HEATMAP_VALUE',k);
+   check(attr(g.querySelector('rect'),'fill')===palette[b],'HEATMAP_COLOR',k);
+   check(eq(c[0],num(colLabels[j],'x')-2)&&eq(c[1],num(rowLabels[i],'y')-2),'HEATMAP_POSITION',k);
+  });
+ }else if(type==='data-flow'){
+  const ns=expected.nodes,es=expected.edges;
+  if(!Array.isArray(ns)||!Array.isArray(es))throw Error('Independent data flow model required');
+  const gs=groups('[data-flow-node]'),arrows=groups('[data-flow-from]'),map=new Map();
+  check(gs.length===ns.length&&arrows.length===es.length,'DATA_FLOW_COUNT',type);
+  gs.forEach((g,i)=>{const n=ns[i];if(!n){fail('DATA_FLOW_NODE',i);return;}check(attr(g,'data-flow-node')===n.id&&attr(g,'data-flow-kind')===n.kind&&text(g)===n.label,'DATA_FLOW_NODE',i);map.set(n.id,center(g));});
+  for(const n of ns)for(const m of ns){if(n.stage<m.stage)check(map.get(n.id)?.[1]<map.get(m.id)?.[1],'DATA_FLOW_STAGE',n.id);if(n.lane<m.lane)check(map.get(n.id)?.[0]<map.get(m.id)?.[0],'DATA_FLOW_LANE',n.id);}
+  const seen=new Set();
+  arrows.forEach((g,i)=>{const from=attr(g,'data-flow-from'),to=attr(g,'data-flow-to'),key=from+'\u0000'+to,edge=es.find(e=>e.from===from&&e.to===to),p=g.querySelector('path');
+   check(!!edge&&!seen.has(key)&&attr(g,'data-flow-label')===edge?.label&&text(g)===edge?.label&&!!attr(p,'marker-end'),'DATA_FLOW_EDGE',i);seen.add(key);
+   if(p&&map.has(from)&&map.has(to)){const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength()),u=map.get(from),v=map.get(to);check(eq(a.x,u[0])&&eq(a.y,u[1]+24)&&eq(b.x,v[0])&&eq(b.y,v[1]-29)&&a.y<b.y,'DATA_FLOW_DIRECTION',i);}
+  });
+ }
+ return {status:errors.length?'FAIL':'EXTRACTED',model:errors.length?null:{schema:1,kind:type},errors};
+}
+
 // Explicit coverage registry; unsupported or unreviewed cases fail closed.
-const supportedTypes=Object.freeze(['array','queue','stack','linked','linked-graph','binary-tree','multi-queue','recursion-tree','automata','probability-tree','scatter','bar-chart','uml','flowchart','trace-table','recursion']);
+const supportedTypes=Object.freeze(['array','queue','stack','linked','linked-graph','binary-tree','multi-queue','recursion-tree','automata','probability-tree','scatter','bar-chart','uml','flowchart','trace-table','recursion','sequence','layers','heatmap','data-flow']);
 function validate(type,target,expected){
  if(!supportedTypes.includes(type))return {status:'UNAVAILABLE',model:null,errors:[{code:'SEM_UNSUPPORTED',detail:String(type)}]};
  if(!expected||typeof expected!=='object')return {status:'UNAVAILABLE',model:null,errors:[{code:'SEM_EXPECTED_REQUIRED',detail:type}]};
@@ -789,6 +847,7 @@ function validate(type,target,expected){
   if(type==='recursion')return recursionChain(target,expected);
   const svg=target?.localName==='svg'?target:target?.shadowRoot?.querySelector('svg');
   if(!svg)return {status:'FAIL',model:null,errors:[{code:'SEM_MISSING_SVG',detail:type}]};
+  if(['sequence','layers','heatmap','data-flow'].includes(type))return newEducational(svg,expected,type);
   const direct={scatter, 'bar-chart':barChart,uml,flowchart,'trace-table':traceTable};
   if(Object.hasOwn(direct,type))return direct[type](svg,expected);
   const got=extract(svg);

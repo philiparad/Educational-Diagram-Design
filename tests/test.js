@@ -9,3 +9,5 @@ require('./visual-renderer.test.js');
 require('./math-components.test.js');
 
 require('./semantic-compare.test.js');
+
+require('./four-diagrams.test.js');
